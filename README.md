@@ -6,10 +6,10 @@ The full retail executable rebuilds byte for byte from C, C++ and assembly. The 
 
 ## At a glance
 
-- **5,969 of 6,550 game functions in C and C++** (91.13%), covering 1,305,420 of 1,984,640 game code bytes (65.78%). [Progress data](docs/progress/progress.json)
+- **5,971 of 6,550 game functions in C and C++** (91.16%), covering 1,308,080 of 1,984,640 game code bytes (65.91%). [Progress data](docs/progress/progress.json)
 - **215 function names with evidence**. The count includes entries marked `type:func` with an evidence comment, excluding `func_<address>` placeholders. [European symbol list](config/eu/symbol_addrs.txt)
 - **3 CodeWarrior PS2 builds and 15 compiler profiles**. The matching profiles use builds 3.0, 3.0.1 and 3.0.3. [Compiler profiles](config/mwcc_profiles.txt)
-- **11 findings and 12 open questions** about the code, the retail builds and what remains to be checked in play. [Findings](docs/discoveries.md) · [Open questions](docs/mysteries.md)
+- **12 findings and 13 open questions** about the code, the retail builds and what remains to be checked in play. [Findings](docs/discoveries.md) · [Open questions](docs/mysteries.md)
 
 ## Progress
 
@@ -25,6 +25,7 @@ Regenerate the map and counts after a passing build with `.venv/bin/python -I to
 
 ## Highlights from the findings
 
+- One position check compares X with Z, so swapping the inputs can change its answer. [The comparison](docs/discoveries.md#-swapping-two-positions-can-change-the-answer)
 - One path adjusts movement along each axis between two rotations. [Filtering a movement by axis](docs/discoveries.md#-filtering-a-movement-by-axis)
 - Two transforms at the same position can compare unequal. [How the engine checks for changes](docs/discoveries.md#-what-counts-as-a-change-of-position)
 - One rotation path saves an object's position before a turn and restores it afterwards. [Turning in place](docs/discoveries.md#-turning-in-place)

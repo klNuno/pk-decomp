@@ -1,6 +1,6 @@
 # Open questions
 
-Twelve questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirteen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -25,3 +25,4 @@ Twelve questions about the retail builds, game rules and unused content. Each is
 - [ ] <a name="question-10"></a>10. Which object takes the [turn-in-place path](discoveries.md#-turning-in-place) in a level? In the European PS2 build, break at `0x00139650`. Record the level, the action, the transform type at the address in `a0` and its XYZ values at offsets `0x40` to `0x48`. Watch that same address through `0x00139678` and `0x00139684`. A type 2 hit with a nonzero position would test both the reset and the restore. A hit on another type would only test the restore.
 - [ ] <a name="question-11"></a>11. Which objects use the [two scale operations](discoveries.md#-two-ways-to-scale-an-object) during play? Break at `0x00156A10` and `0x00157000` in the European PS2 build. For a type 3 transform at `a0` with a scale other than 1 and `f12` close to 1, record the caller and the scene. Compare the type and the floats at offsets `0x50` through `0x58` at that address before and after the call. Check whether a visible object changes size in the same frame.
 - [ ] <a name="question-12"></a>12. Which objects [adjust a movement by axis](discoveries.md#-filtering-a-movement-by-axis) during play? In the European PS2 build, break at `0x00147048` with different weights at offsets `0x48`, `0x4C` and `0x50` from `a0`. Record the scene and the three floats at `sp + 0xA0` before the call, at `0x00147050` and at `0x00147060`. Compare the position at offset `0x120` of the same object before and after the call at `0x00147068`.
+- [ ] <a name="question-13"></a>13. Does the [X against Z comparison](discoveries.md#-swapping-two-positions-can-change-the-answer) affect a visible movement? In the European build, break at `0x001489C4` and record both transforms. If execution reaches `0x0015177C`, compare the actual difference with the difference between the two Z coordinates. When those tests disagree at a tolerance of `0.0001f`, record the scene, the return value at `0x001489CC` and the object's next position.

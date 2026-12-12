@@ -22,6 +22,8 @@ The Raymap preset above identifies the GameCube game as an OpenSpace title. It d
 
 The [scale comparisons](discoveries.md#-two-ways-to-scale-an-object), [movement calculation](discoveries.md#-filtering-a-movement-by-axis) and [transform comparison](discoveries.md#-what-counts-as-a-change-of-position) also come from the European PS2 code. Connecting them to [changes in size](mysteries.md#question-11) or [movement in a level](mysteries.md#question-12) still requires a trace during play.
 
+The [X against Z test](discoveries.md#-swapping-two-positions-can-change-the-answer) was reproduced with synthetic positions in the European executable. The sources above do not establish a [visible effect in a level](mysteries.md#question-13).
+
 ## Game content
 
 | Topic | Known | Status | Source |

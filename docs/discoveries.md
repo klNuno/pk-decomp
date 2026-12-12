@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
 - A change in scale can count even when the position stays the same. [What counts as a change of position](#-what-counts-as-a-change-of-position)
+- One position check reuses X for the Z test. [Swapping two positions can change the answer](#-swapping-two-positions-can-change-the-answer)
 
 Compiler and build
 
@@ -184,6 +185,41 @@ for address in 0014BAF0 00151CC0; do
 done
 .venv/bin/python -I tools/fmatch.py asm func_0014BAF0
 ```
+
+</details>
+
+### 📖 Swapping two positions can change the answer
+
+Imagine two objects at (3, 4, 9) and (3, 4, 3), both twice their usual size. One engine check calls their positions equal in that order and different in reverse. It even rejects the first position when compared with itself. The last test uses X from the first position where we would expect Z.
+
+**Verification.** The comparison matches the European PS2 executable byte for byte. A local C test and a small interpreter for the retail instructions on these paths agreed on six synthetic examples. [Does this affect anything visible in play?](mysteries.md#question-13)
+
+<details><summary>Trace the X coordinate and reproduce the six comparisons</summary>
+
+Use A = (3, 4, 9) and B = (3, 4, 3). The table gives the return value of `0x0014F600` in European `SLES_507.73`. A return of 1 means equal.
+
+| Starting transforms | A, B | B, A | A, A |
+| --- | --- | --- | --- |
+| Both type 3, scale 2 | 1 | 0 | 0 |
+| Both type 2, no scaling | 0 | 0 | 1 |
+
+At `0x0014F61C` and `0x0014F63C`, [0x00155FF0](../src/text_140240/func_00155FF0.c) checks for types 3, 4, 6, 7 or 8. For each hit, [0x00156310](../src/text_140240/func_00156310.c) makes a temporary transform. Type 3 becomes type 2 and keeps its position. If either input required a copy, the caller selects [the tolerance check](../src/text_140240/func_001515B0.c) at `0x0014F674` with `0.0001f`. Otherwise it selects [the exact check](../src/text_140240/func_00151CC0.c) at `0x0014F684`.
+
+For type 2 the tolerance check requires all three absolute differences to fall strictly below the threshold. In order, it compares X with X, Y with Y and **X with Z**. At `0x001516DC`, `f3` takes the first X from offset `0x40`. It still holds X at `0x0015177C`, where the code subtracts the other position's Z, loaded at `0x00151770`. That makes the last difference 0 for A, B and 6 for B, A or A, A. The exact check compares corresponding coordinates. The tolerance check for types 5 through 8 also pairs corresponding matrix entries.
+
+To reproduce the table, prepare two 96-byte [transforms](../include/func_00156310.h) cleared to zero. Set the type at offset 0. Put the scale (2 for type 3, 1 for type 2) at offsets `0x10`, `0x24`, `0x38`, `0x50`, `0x54` and `0x58`. Write (X, Y, Z, 1) at `0x40` and 1 at `0x5C`. Pass their addresses in `a0` and `a1` to `0x0014F600` with a valid stack and read `v0` on return. The local interpreter covered only the instructions and finite values needed here. It did not run a level.
+
+After splitting the European executable, expect four matches. Inspect the two assembly callers in their generated `build/fmatch/func_<address>/target.s` files.
+
+```sh
+for address in 001515B0 00151CC0 00155FF0 00156310; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_0014F600
+.venv/bin/python -I tools/fmatch.py asm func_001488E0
+```
+
+With bit `0x1000` clear at object offset 8, the call at `0x001489C4` feeds the branch at `0x001489CC`. A nonzero result skips the call to [0x00150060](../src/text_140240/func_00150060.c) at `0x001489DC`. We have not observed which transform pairs reach this branch in a level.
 
 </details>
 
