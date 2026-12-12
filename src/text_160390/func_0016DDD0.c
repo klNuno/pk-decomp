@@ -17,7 +17,7 @@ typedef struct unk_func_0016DDD0_2 {
 
 s32 func_00169790();
 s32 func_00169A40();
-void func_0016BC10();
+void func_0016BC10(void);
 void func_0016E6E0();
 extern f32 D_0035F498;
 extern unk_func_0016DDD0_1 *D_0035FBC4;

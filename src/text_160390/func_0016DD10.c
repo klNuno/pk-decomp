@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0016BC10();
+void func_0016BC10(void);
 extern f32 D_0035F498;
 
 void func_0016DD10(void *arg0) {

@@ -54,3 +54,5 @@ The [two inverse transforms](discoveries.md#-same-position-half-a-turn-apart) ga
 The [64-quad limit](discoveries.md#-a-queue-with-room-for-64-quads) comes from the European PS2 executable. Six synthetic calls showed that a full buffer rejects another quad even with an empty current group. [Which objects use this buffer](mysteries.md#question-23) remains open.
 
 The [two startup images](discoveries.md#-two-images-alternate-at-startup) come from a trace of the European PS2 code. A synthetic loop reproduced the first 50 and 30 calls. [The text and timing on screen](mysteries.md#question-24) remain unverified.
+
+The [startup rectangle](discoveries.md#-both-startup-images-use-the-same-rectangle) comes from six pairs of drawing calls in the European executable. The separate height calculation passed six synthetic checks. [Its effect across video modes](mysteries.md#question-25) still needs a capture.

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0016BC10();
+void func_0016BC10(void);
 void func_00164010();
 extern s32 D_0035FB6C;
 

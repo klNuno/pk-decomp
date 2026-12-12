@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- The drawing calls use the same six points for either image. [Both startup images use the same rectangle](#-both-startup-images-use-the-same-rectangle)
 - Processing a group leaves its slots occupied. [A queue with room for 64 quads](#-a-queue-with-room-for-64-quads)
 - Four saved values can change a direction. [Same position, half a turn apart](#-same-position-half-a-turn-apart)
 - Each axis has its own limit. [A diagonal step can travel farther](#-a-diagonal-step-can-travel-farther)
@@ -205,7 +206,7 @@ The C test used the exact sine and cosine of zero and square root of one. For th
 
 ### 📖 Two images alternate at startup
 
-The European PS2 game picks one of five images and loads a second image common to all five choices. On the first pass through the startup loop, it asks to draw the first image 50 times and the second 30 times. One iteration skips the draw call before the first image returns. The file names suggest a blinking prompt in the selected language.
+The European PS2 game picks one of five images and loads a second image common to all five choices. On the first pass through the startup loop, it asks to draw the first image 50 times and the second 30 times. One iteration skips the draw call before the next request for the first image. The file names suggest a blinking prompt in the selected language.
 
 Status: 📖 Read in the code. A synthetic run reproduced the call sequence. The counts measure loop iterations. [What appears on screen and how long it stays there](mysteries.md#question-24) still need an in-game check.
 
@@ -233,6 +234,43 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
+```
+
+</details>
+
+### 📖 Both startup images use the same rectangle
+
+The [two startup images](#-two-images-alternate-at-startup) each contain 256 × 256 pixels. The game sends both to the same narrow strip, from 30 to 70 horizontally and about 87.8 to 90.9 vertically on a 0 to 100 scale. Changing the image ID leaves the six points in place.
+
+Status: 📖 Read in the European PS2 executable. We checked the arguments to the drawing calls. The final pixel size and [the effect of the height setting](mysteries.md#question-25) remain unverified on screen.
+
+<details>
+<summary>Two triangles and a separate height calculation</summary>
+
+[0x00172F80](../src/text_160390/func_00172F80.c) calls `0x00175010` at `0x001732F4` or `0x00173304`. After selecting an ID, the routine skips the drawing calls if the ID is negative. Otherwise it passes the ID to `0x00285E70` at `0x00175138`. Both paths pass 0, 100, 100, 0 to `0x00285148` at `0x001751D4`.
+
+Between `0x00175220` and `0x00175328`, pair each call to `0x00285A00` with the next call to `0x002858E0`. Read the floats in `f12` and `f13` after the instruction in each call's delay slot. We decoded these arguments from both the original and rebuilt executables. The pattern fits texture coordinates followed by positions for two triangles, A B C and A C D.
+
+| Corner | Texture coordinates | Position, rounded to one decimal |
+| --- | --- | --- |
+| A | 0, 0 | 30, 87.8 |
+| B | 1, 0 | 70, 87.8 |
+| C | 1, 1 | 70, 90.9 |
+| D | 0, 1 | 30, 90.9 |
+
+A separate setup step changes the vertical limit. Modes 0 and 3 call `0x001749B0`. If the file opens, that routine calls [0x0016BC10](../src/text_160390/func_0016BC10.c) at `0x00174A1C`. The branch at `0x0016BCF8` tests the byte at `0x007B8324` against 1. Only 1 takes the right shift at `0x0016BD0C` before subtracting one. The stores at `0x0016BD38` and `0x0016BD78` put the result in the low 11 bits at `0x007B0916`. The horizontal limit at `0x007B0912` uses the full width in either case.
+
+To repeat the synthetic test, stub [0x0016BED0](../src/text_160390/func_0016BED0.c) and [0x00189390](../src/text_180510/func_00189390.c) with empty functions. Set the width at `0x007B0778` to 640 and the height at `0x007B077C` to 480. Call `func_0016BC10()` with the mode byte set to 0, 1 and 2. Expect vertical limits of 479, 239 and 479. With height 481 and modes 0, 1 and 255, expect 480, 239 and 480. All six cases gave a horizontal limit of 639. These are synthetic inputs. They do not establish which modes the game uses.
+
+After the European split, compare the C routines and inspect the two assembly routines under `build/fmatch/func_001749B0/target.s` and `build/fmatch/func_00175010/target.s`.
+
+```sh
+for address in 0016BC10 0016BED0 00189390 00172F80; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_001749B0 || exit 1
+.venv/bin/python -I tools/fmatch.py asm func_00175010 || exit 1
 ```
 
 </details>

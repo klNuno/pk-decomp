@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_00162390();
-void func_0016BC10();
+void func_0016BC10(void);
 
 void func_00169760(void) {
     func_0016BC10();
