@@ -17,6 +17,7 @@ Versions and engine
 - The game's engine is mainly C, and its sound engine is C++. [The engine is mostly C, with a C++ sound engine](#-the-engine-is-mostly-c-with-a-c-sound-engine)
 - One rotation path saves and restores the position of the object it turns. [Turning in place](#-turning-in-place)
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
+- The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
 - A change in scale can count even when the position stays the same. [What counts as a change of position](#-what-counts-as-a-change-of-position)
 - One position check reuses X for the Z test. [Swapping two positions can change the answer](#-swapping-two-positions-can-change-the-answer)
@@ -126,6 +127,41 @@ done
 
 </details>
 
+### 📖 When three scale factors become one
+
+Two axes can differ by more than the engine's tolerance and still get the same scale. In one routine, X decides. If both Y and Z are close enough to X, the engine uses X for all three. Moving the middle value from X to Y can turn a uniform stretch into three different stretches.
+
+**Verification.** Both routines match the European PS2 executable byte for byte. A local C test and a small interpreter for the retail instructions agreed on six synthetic inputs. [Does a level use values this close together?](mysteries.md#question-14)
+
+<details><summary>Reproduce the scale test with an exact binary fraction</summary>
+
+Let d be 1/16384. Each step is about 0.000061, below the threshold of 0.0001. Two steps exceed it. All three values around 2 below are exactly representable as single-precision floats.
+
+| Input (X, Y, Z) | Output type | Stored scale |
+| --- | --- | --- |
+| (2, 2 − d, 2 + d) | 3 | (2, 2, 2) |
+| (2 − d, 2, 2 + d) | 4 | (2 − d, 2, 2 + d) |
+| (2 + d, 2 − d, 2) | 4 | (2 + d, 2 − d, 2) |
+| (2, 2, 2) | 3 | (2, 2, 2) |
+| (0, 0.0001f, 0) | 4 | (0, 0.0001f, 0) |
+| (0, 0, 0.0001f) | 4 | (0, 0, 0.0001f) |
+
+In European `SLES_507.73`, [0x00156DC0](../src/text_140240/func_00156DC0.c) subtracts Y from X at `0x00156DD4` and Z from X at `0x00156E20`. Both absolute differences must be strictly below `0.0001f` at `0x00156E04` and `0x00156E50`. The two boundary cases show why equality fails. When both tests pass, the call at `0x00156E74` passes X to [the uniform multiplier](../src/text_140240/func_00157000.c). Otherwise a type 2 input takes the three-axis path at `0x00156EB8`.
+
+For each row, start with a fresh 96-byte [transform](../include/func_00156310.h) cleared to zero. Set the first word to 2, the matrix at offset `0x10` to the identity and the four floats at `0x50` to 1. Pass its address in `a0` and the address of the three input floats in `a1` to `0x00156DC0` with a valid stack. Read the type, the diagonal at `0x10`, `0x24`, `0x38` and the three scales at `0x50` through `0x58`. The diagonal matched the stored scale in each case.
+
+After splitting the European executable, check both routines and the [rotation caller](../src/text_140240/func_00150580.c) that reapplies a saved scale at `0x00150820`.
+
+```sh
+for address in 00156DC0 00157000 00150580; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+```
+
+The interpreter covered only these paths and inputs. The rotation caller supplies a different starting transform from the synthetic examples. We have no trace of a visible change in play.
+
+</details>
+
 ### 📖 Filtering a movement by axis
 
 One movement calculation can keep the X component of a step and drop its Y component. The engine first turns the displacement into another frame of reference, adjusts each component separately and turns the result again. The two turns determine which direction the adjustment affects.
@@ -196,7 +232,7 @@ Imagine two objects at (3, 4, 9) and (3, 4, 3), both twice their usual size. One
 
 <details><summary>Trace the X coordinate and reproduce the six comparisons</summary>
 
-Use A = (3, 4, 9) and B = (3, 4, 3). The table gives the return value of `0x0014F600` in European `SLES_507.73`. A return of 1 means equal.
+Use A = (3, 4, 9) and B = (3, 4, 3). The table gives the return value of [0x0014F600](../src/text_140240/func_0014F600.c) in European `SLES_507.73`. A return of 1 means equal.
 
 | Starting transforms | A, B | B, A | A, A |
 | --- | --- | --- | --- |
@@ -209,17 +245,18 @@ For type 2 the tolerance check requires all three absolute differences to fall s
 
 To reproduce the table, prepare two 96-byte [transforms](../include/func_00156310.h) cleared to zero. Set the type at offset 0. Put the scale (2 for type 3, 1 for type 2) at offsets `0x10`, `0x24`, `0x38`, `0x50`, `0x54` and `0x58`. Write (X, Y, Z, 1) at `0x40` and 1 at `0x5C`. Pass their addresses in `a0` and `a1` to `0x0014F600` with a valid stack and read `v0` on return. The local interpreter covered only the instructions and finite values needed here. It did not run a level.
 
-After splitting the European executable, expect four matches. Inspect the two assembly callers in their generated `build/fmatch/func_<address>/target.s` files.
+After splitting the European executable, expect five matches. Inspect the remaining caller in `build/fmatch/func_001488E0/target.s`.
 
 ```sh
-for address in 001515B0 00151CC0 00155FF0 00156310; do
+for address in 0014F600 001515B0 00151CC0 00155FF0 00156310; do
     .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
 done
-.venv/bin/python -I tools/fmatch.py asm func_0014F600
 .venv/bin/python -I tools/fmatch.py asm func_001488E0
 ```
 
-With bit `0x1000` clear at object offset 8, the call at `0x001489C4` feeds the branch at `0x001489CC`. A nonzero result skips the call to [0x00150060](../src/text_140240/func_00150060.c) at `0x001489DC`. We have not observed which transform pairs reach this branch in a level.
+With bit `0x1000` clear at object offset 8, the call at `0x001489C4` feeds the branch at `0x001489CC`. A nonzero result skips the call to [0x00150060](../src/text_140240/func_00150060.c) at `0x001489DC`. The branch lands at `0x00148CB0`, past both calls to [0x00152040](../src/text_140240/func_00152040.c) at `0x00148B38` and `0x00148C9C`.
+
+We started the interpreter at `0x001489AC` with the two addresses in `s4` and `s3` and the object in `s5`. With the word at `s5 + 8` set to zero, each 1 in the table reached `0x00148CB0` and each 0 reached `0x001489DC`. With the word set to `0x1000`, all six pairs bypassed the comparison at `0x001489BC`. We stopped at those destinations. We have not observed which transform pairs reach this branch in a level.
 
 </details>
 

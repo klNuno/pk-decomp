@@ -24,6 +24,8 @@ The [scale comparisons](discoveries.md#-two-ways-to-scale-an-object), [movement 
 
 The [X against Z test](discoveries.md#-swapping-two-positions-can-change-the-answer) was reproduced with synthetic positions in the European executable. The sources above do not establish a [visible effect in a level](mysteries.md#question-13).
 
+The [three-axis scale test](discoveries.md#-when-three-scale-factors-become-one) comes from the European PS2 executable. Synthetic inputs show how it chooses a single value. [Which objects reach this case](mysteries.md#question-14) remains open.
+
 ## Game content
 
 | Topic | Known | Status | Source |
