@@ -1,24 +1,4 @@
-#include "common.h"
-
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_0016B220_0;
-
-typedef struct {
-    u8 pad_00[4];
-    s16 unk_04;
-    u8 pad_06[6];
-    s16 *unk_0C;
-} unk_func_0016B220_1;
-
-typedef struct {
-    u8 pad_00[4];
-    unk_func_0016B220_0 **unk_04;
-} unk_func_0016B220_2;
-
-extern unk_func_0016B220_2 *D_0035FB04;
+#include "func_0016CDF0.h"
 
 #define ACC(idx) \
     v = &verts[idx]; \

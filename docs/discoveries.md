@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- The game keeps the six extreme coordinates of indexed vertices. [A mesh can reuse its bounding box](#-a-mesh-can-reuse-its-bounding-box)
 - The European build bypasses an 8 × 16 copy loop. [The text routine skips its character copier](#-the-text-routine-skips-its-character-copier)
 - The drawing calls use the same six points for either image. [Both startup images use the same rectangle](#-both-startup-images-use-the-same-rectangle)
 - Processing a group leaves its slots occupied. [A queue with room for 64 quads](#-a-queue-with-room-for-64-quads)
@@ -235,6 +236,35 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
+```
+
+</details>
+
+### 📖 A mesh can reuse its bounding box
+
+A vertex far outside a triangle leaves its box unchanged if the triangle never references that vertex. The European game stores the smallest and largest coordinates it found. On later visits, one path can use those six numbers again without walking the triangle list.
+
+Status: 📖 Checked in the European executable and with synthetic geometry. We have yet to see [when the game refreshes the box](mysteries.md#question-27) or whether that affects what appears on screen.
+
+<details>
+<summary>Two fields at offset 0x2C serve different purposes</summary>
+
+[The lookup](../src/text_160390/func_0016CDE0.c) reads a pointer at mesh offset `0x2C`. [The initializer](../src/text_160390/func_0016CDF0.c) allocates a 96-byte record and stores its address there at `0x0016CF48`. Offset `0x2C` inside that [record](../include/func_0016CDF0.h) holds a flag. When the pointer at offset 4 of the object reached through `0x0035FB04` is nonzero, the call at `0x0016CE44` fills the box and the initializer sets the flag to 1. Otherwise it clears the flag and leaves both corners untouched.
+
+[The bounds calculation](../src/text_160390/func_0016B220.c) starts from the first indexed vertex. Each triangle contributes three signed 16-bit indices. The stores at `0x0016B470` through `0x0016B488` write the minima and maxima to the two outputs. The initializer passes record offsets `0x14` and `0x20` for those outputs.
+
+In `0x0018BE70`, the call at `0x0018BF68` looks up the record. A nonzero pointer skips initialization at `0x0018BF7C`. The branch at `0x0018BF8C` checks the flag. A nonzero flag skips the second bounds call at `0x0018BF9C`. Both paths pass the two corners to `0x00177F90` at `0x0018BFB0`. The caller does not repeat the vertex pointer check before the second bounds call. Whether that pointer can be absent there is unknown.
+
+To repeat the synthetic test, use an allocator that fills memory with byte `0x55`. Set the mesh triangle count to 1 and indices to (0, 1, 2). Supply vertices (2, 8, −3), (−4, 2, 7), (6, −1, 0) and (100, 100, 100). Call only the initializer and lookup with the initializer's first argument ranging from 0 through 9. With the vertex pointer available, all ten records held (−4, −1, −3) and (6, 8, 7). With the outer vertex pointer cleared, all ten retained the fill bytes in both corners. The lookup returned the allocated record in all 20 cases. These tests assume valid indices, a nonempty triangle list and successful allocations.
+
+After the European split, inspect the two branches in `build/fmatch/func_0018BE70/target.s`.
+
+```sh
+for address in 0016CDF0 0016CDE0 0016B220; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_0018BE70 || exit 1
 ```
 
 </details>

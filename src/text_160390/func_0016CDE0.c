@@ -1,5 +1,5 @@
-#include "common.h"
+#include "func_0016CDF0.h"
 
-s32 func_0016CDE0(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x2C);
+unk_func_0016CDF0_0 *func_0016CDE0(unk_func_0016B220_1 *arg0) {
+    return arg0->unk_2C;
 }
