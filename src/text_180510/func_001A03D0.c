@@ -33,7 +33,7 @@ void Erm_fn_v_UpdateLastError(s32, u8, s32, s32, s32, s32, s32, s32, char *, s32
 void func_0011CBB0(char *, char *, ...);
 s32 func_0012C370(void);
 void func_0012F5C0(void);
-void func_00164F50(char *, s32, s32);
+void func_00164F50(void *, s32, s32);
 s32 func_00169620(s16, s16);
 void func_00170010(void *);
 void func_001A0710(void *, s32);

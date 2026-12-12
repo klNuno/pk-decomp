@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- The European build bypasses an 8 × 16 copy loop. [The text routine skips its character copier](#-the-text-routine-skips-its-character-copier)
 - The drawing calls use the same six points for either image. [Both startup images use the same rectangle](#-both-startup-images-use-the-same-rectangle)
 - Processing a group leaves its slots occupied. [A queue with room for 64 quads](#-a-queue-with-room-for-64-quads)
 - Four saved values can change a direction. [Same position, half a turn apart](#-same-position-half-a-turn-apart)
@@ -234,6 +235,35 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
+```
+
+</details>
+
+### 📖 The text routine skips its character copier
+
+The European PS2 game contains code to copy characters one at a time in 8 × 16 blocks. Its only direct caller always skips that copy. A second path can still request text drawing, so the skipped code alone cannot explain missing text on screen.
+
+Status: 📖 Checked in the European executable and with synthetic inputs. [Which screens use the second path](mysteries.md#question-26) remains open.
+
+<details>
+<summary>Why a return value of zero skips the whole string</summary>
+
+[The text routine](../src/text_160390/func_00164F50.c) tests the word at `0x0035F458`. When it is zero, the call at `0x00164FA0` passes two output addresses to [0x00170080](../src/text_160390/func_00170080.c). That function returns immediately. Its delay slot at `0x00170084` sets the return value to zero without writing either output. The branch at `0x00164FA8` therefore jumps to `0x00165048` before either output is read.
+
+The skipped loop indexes a table at `0x003315A0` for bytes below 128 and stops at zero. It skips entries whose second halfword is −1. The call at `0x00165020` passes width 8 and height 16 to [the copier](../src/text_160390/func_001652C0.c). The loop advances X by 8 even for a skipped entry. With both `0x0035F458` and `0x0035FAAC` nonzero, the call at `0x00164F8C` instead forwards the string and coordinates to `0x00165070`. That routine has its own character loop and calls `0x0017C9B0` at `0x00165280`.
+
+To repeat the dispatch check, replace `0x00165070` with a call counter and keep the original zero return at `0x00170080`. Pass bytes 65 and 0 at (10, 5). Of the flag pairs (0, 0), (0, 1), (1, 0) and (1, 1), only the last reached the counter. None reached the copier.
+
+Test the copier directly with 96 consecutive 32-bit words starting at 1 and a zeroed destination of 264 words. Use byte strides 24 and 48, position (10, 5) and size 8 × 16. Each row `i` copies four words from index `6*i` to `65 + 12*i`. Changing X to 11 or width to 9 separately gave the same result because both values shift right by one. Height zero left the destination untouched.
+
+After the European split, inspect the branches in `build/fmatch/func_00164F50/target.s` and the return in `build/fmatch/func_00170080/target.s`.
+
+```sh
+for address in 00164F50 00170080 001652C0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00165070 || exit 1
 ```
 
 </details>

@@ -20,7 +20,7 @@ extern u8 D_0035FFAC;
 extern u8 D_005AB8A0[];
 
 void func_0011CBB0();
-void func_00164F50();
+void func_00164F50(void *, s32, s32);
 s32 func_001979A0();
 void func_00155FA0();
 void func_001565B0();

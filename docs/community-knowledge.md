@@ -56,3 +56,5 @@ The [64-quad limit](discoveries.md#-a-queue-with-room-for-64-quads) comes from t
 The [two startup images](discoveries.md#-two-images-alternate-at-startup) come from a trace of the European PS2 code. A synthetic loop reproduced the first 50 and 30 calls. [The text and timing on screen](mysteries.md#question-24) remain unverified.
 
 The [startup rectangle](discoveries.md#-both-startup-images-use-the-same-rectangle) comes from six pairs of drawing calls in the European executable. The separate height calculation passed six synthetic checks. [Its effect across video modes](mysteries.md#question-25) still needs a capture.
+
+The [8 × 16 character copier](discoveries.md#-the-text-routine-skips-its-character-copier) has one direct call site in the European executable. A constant zero return skips it. [Visible text from the other path](mysteries.md#question-26) still needs an in-game check.

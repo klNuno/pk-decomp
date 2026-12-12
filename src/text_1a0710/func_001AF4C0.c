@@ -38,7 +38,7 @@ f64 func_001274A8(f32);
 unk_001AF4C0_4 *func_00138760(s32);
 f32 func_00151360(f32);
 void func_00155EC0(s32, unk_001AF4C0_0 *);
-void func_00164F50(char *, s32, s32);
+void func_00164F50(void *, s32, s32);
 s32 func_001979C0(s32);
 s32 func_001AEC70(s32);
 void func_001B5370(unk_001AF4C0_2 *, unk_001AF4C0_0 *, unk_001AF4C0_0 *, unk_001AF4C0_0 *);

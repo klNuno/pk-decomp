@@ -1,6 +1,6 @@
 # Open questions
 
-Twenty-five questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Twenty-six questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -38,3 +38,4 @@ Twenty-five questions about the retail builds, game rules and unused content. Ea
 - [ ] <a name="question-23"></a>23. Which objects use the [64-quad buffer](discoveries.md#-a-queue-with-room-for-64-quads)? In the European PS2 build, break at `0x0016AF84` when `t2` reaches 64. Record the scene, the four points and both counters. Check whether the same geometry reaches another drawing path before the reset at `0x0016C254`.
 - [ ] <a name="question-24"></a>24. Does the [startup loop](discoveries.md#-two-images-alternate-at-startup) make a translated prompt blink? In the European PS2 build, capture the same screen in two languages. Compare the image at `0x00175138` on either side of count 50 and check what stays visible when the counter resets at `0x001A5FF0`.
 - [ ] <a name="question-25"></a>25. When does the European PS2 build [halve the height before setting the vertical limit](discoveries.md#-both-startup-images-use-the-same-rectangle)? Log the byte at `0x007B8324` and the height at `0x007B077C` when execution reaches `0x0016BCF8`. Compare the rectangle on screen across video modes and check whether the final pixel height changes.
+- [ ] <a name="question-26"></a>26. Which screens use the [second text path](discoveries.md#-the-text-routine-skips-its-character-copier) on the European PS2 build? At `0x00164F50`, record the caller and the words at `0x0035F458` and `0x0035FAAC`. Compare calls at `0x00164F8C` and `0x00165280` with captured frames.
