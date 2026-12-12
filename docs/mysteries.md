@@ -1,6 +1,6 @@
 # Open questions
 
-Twenty-eight questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Twenty-nine questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -41,3 +41,4 @@ Twenty-eight questions about the retail builds, game rules and unused content. E
 - [ ] <a name="question-26"></a>26. Which screens use the [second text path](discoveries.md#-the-text-routine-skips-its-character-copier) on the European PS2 build? At `0x00164F50`, record the caller and the words at `0x0035F458` and `0x0035FAAC`. Compare calls at `0x00164F8C` and `0x00165280` with captured frames.
 - [ ] <a name="question-27"></a>27. When does a mesh lose its [saved bounding box](discoveries.md#-a-mesh-can-reuse-its-bounding-box)? Track one mesh pointer across frames at `0x0018BF68`. Watch the record pointer and its flag separately, then check whether the triangle list or vertices changed before the next call at `0x0018BF9C`.
 - [ ] <a name="question-28"></a>28. What do the [two banks of script slots](discoveries.md#-four-script-commands-split-each-bank-into-three-and-twenty-slots) control in play? Break at `0x002434A4` and `0x002433DC`, record the scene and bank ID, then watch which routine next reads the changed fields.
+- [ ] <a name="question-29"></a>29. What uses the [level stored at offset 0x34](discoveries.md#-the-smaller-of-two-values-sets-a-level-from-1-to-14)? Stop at `0x00168098`, record the pointer and saved pair, then watch the next read of the level after the update. Compare records on opposite sides of a power of two.

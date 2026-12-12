@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- The game scans 400 slots and preserves some old levels. [The smaller of two values sets a level from 1 to 14](#-the-smaller-of-two-values-sets-a-level-from-1-to-14)
 - Scripts can reset twenty slots without touching the first three. [Four script commands split each bank into three and twenty slots](#-four-script-commands-split-each-bank-into-three-and-twenty-slots)
 - The game keeps the six extreme coordinates of indexed vertices. [A mesh can reuse its bounding box](#-a-mesh-can-reuse-its-bounding-box)
 - The European build bypasses an 8 × 16 copy loop. [The text routine skips its character copier](#-the-text-routine-skips-its-character-copier)
@@ -237,6 +238,34 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
+```
+
+</details>
+
+### 📖 The smaller of two values sets a level from 1 to 14
+
+A game routine scans 400 slots. For each eligible record, it derives a level from the smaller of two saved values. A pair of 64 and 256 gives level 6. Raising 256 alone makes no difference. Raising 64 to 65 gives level 7. A value of 0 or 1 on either side leaves the previous level intact.
+
+Status: 📖 Checked in the European executable and with synthetic records. [What the level controls](mysteries.md#question-29) remains open. The field names and any effect on screen are unknown.
+
+<details>
+<summary>Two passes restore saved values and apply strict thresholds</summary>
+
+The [initializer](../src/text_160390/func_001683A0.c) marks each slot with `0xC0DE0005` and clears its pointer. The [first pass](../src/text_160390/func_00168310.c), called at `0x00168054`, skips this marker and null pointers. It copies two unsigned 16-bit values from [record](../include/func_00168120.h) offsets `0x1C` and `0x1E` to `0x18` and `0x1A`, then clears the word at `0x38`.
+
+The [second pass](../src/text_160390/func_00168040.c) skips the same marker. It reads offset `0x34` at `0x0016808C` without repeating the null check. Only a nonzero word triggers the [update](../src/text_160390/func_00168120.c) at `0x00168098`. The update requires both restored values to exceed 1. It compares the results of a [threshold function](../src/text_160390/func_00168200.c) and adds one to the lower result. The stores at `0x0016818C` and `0x0016819C` both write offset `0x34`.
+
+For inputs of at least 2, the new level is the smallest positive integer n for which 2 raised to n covers the smaller input, capped at 14. The last threshold is strictly greater than 8,192. To repeat the arithmetic check, set the old level to 99, fix one input at 65,535 and sweep the other from 0 through 65,535. Swap the two inputs and repeat. All 131,072 calls agreed with the rule, including the two values that preserve 99 on each sweep.
+
+For the full scan, stub unrelated calls and have the size query return zero. Give slot i the tag i modulo 16, saved values i and 400 minus i, and level 99. Leave slot 398 marked empty and set the level of slot 42 to zero. The scan restored both values in slot 42 and kept its level at zero. Slot 399 retained 99 because its second value was 1. Finally, [cleanup](../src/text_160390/func_00168490.c) with argument `0x10F` cleared every slot tagged 15. The mask at `0x00168498` keeps only the low byte. This test assumes every unmarked slot has a valid pointer.
+
+After the European split, inspect the two passes in `build/fmatch/func_00168040/target.s`.
+
+```sh
+for address in 00168040 00168310 00168120 00168200 001683A0 00168490; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
 ```
 
 </details>

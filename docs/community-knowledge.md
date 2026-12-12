@@ -62,3 +62,5 @@ The [8 × 16 character copier](discoveries.md#-the-text-routine-skips-its-charac
 The [mesh bounds](discoveries.md#-a-mesh-can-reuse-its-bounding-box) come from triangle indices in the European PS2 executable. Synthetic tests confirmed that an unreferenced vertex left the box unchanged. [When the game recalculates those bounds](mysteries.md#question-27) remains open.
 
 The [four script commands](discoveries.md#-four-script-commands-split-each-bank-into-three-and-twenty-slots) have distinct write patterns in the European PS2 executable. Synthetic inputs confirmed which bytes change. [Their effect during play](mysteries.md#question-28) remains open.
+
+The [400-slot scan](discoveries.md#-the-smaller-of-two-values-sets-a-level-from-1-to-14) in the European PS2 executable derives a level from the smaller of two saved values. Synthetic records confirmed the thresholds. [What consumes that level](mysteries.md#question-29) remains unknown.

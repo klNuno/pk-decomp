@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_00168120.h"
 
 typedef struct unk_func_001653D0_0 {
     u8 pad_00[0x14];
@@ -37,8 +37,6 @@ void func_00166EE0();
 void func_00164400(s32, s32, s32, s32, s32);
 void func_0016FF20(s32, s32);
 extern s32 D_0035F45C;
-extern void *D_0035FB24;
-extern void *D_0035FB28;
 extern unk_func_001653D0_0 *D_0035FB04;
 extern s32 D_0035FAFC;
 extern f32 D_0036A148[];

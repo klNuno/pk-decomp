@@ -1,17 +1,4 @@
-#include "common.h"
-
-typedef struct {
-    u8 pad_00[0x18];
-    u16 unk_18;
-    u16 unk_1A;
-    u16 unk_1C;
-    u16 unk_1E;
-    u8 pad_20[0x18];
-    s32 unk_38;
-} unk_func_00168310_0;
-
-extern u32 *D_0035FB24;
-extern unk_func_00168310_0 **D_0035FB28;
+#include "func_00168120.h"
 
 void func_00168310(void) {
     s32 i;
