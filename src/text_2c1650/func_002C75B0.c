@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_002C1EE0.h"
 
 typedef struct unk_func_002C75B0_0 {
     u8 pad_00[0x6B74];
@@ -98,12 +98,11 @@ extern u8 D_007BC800[];
 extern u8 D_007BD000[];
 extern u32 D_0035F640;
 extern u32 (*D_0035F648)(u32);
-extern s32 D_0035F654;
+extern u8 D_0035F654[4];
 
 void *memcpy(void *, const void *, u32);
 void func_0011B418(void *, const void *, u32);
 void func_002CC730(void *, s32);
-void func_002C1EE0(void *, s32, s32, s32, s32, s32, s32, s32 *);
 
 void func_002C75B0(unk_func_002C75B0_0 *arg0) {
     u8 *temp4 = D_0032AAC0;
@@ -207,6 +206,6 @@ void func_002C75B0(unk_func_002C75B0_0 *arg0) {
     arg0->unk_6C50 = temp_6C50;
     arg0->unk_6C54 = temp_6C54;
     arg0->unk_6C58 = temp_6C58;
-    func_002C1EE0(arg0->unk_6C1C, 0, 1, 1, 0, 0, 3, &D_0035F654);
-    func_002C1EE0(arg0->unk_6C20, 0, 1, 1, 0, 0, 3, &D_0035F654);
+    func_002C1EE0(arg0->unk_6C1C, 0, 1, 1, 0, 0, 3, D_0035F654);
+    func_002C1EE0(arg0->unk_6C20, 0, 1, 1, 0, 0, 3, D_0035F654);
 }

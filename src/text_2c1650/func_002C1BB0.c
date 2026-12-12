@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_002C1EE0.h"
 
 typedef struct unk_func_002C1BB0_0 {
     u32 unk_00 : 15;
@@ -21,7 +21,6 @@ typedef struct unk_func_002C1BB0_2 {
     s32 unk_0C;
 } unk_func_002C1BB0_2;
 
-void func_002C1EE0();
 void *memcpy(void *, const void *, s64);
 extern u8 D_007B09E0[];
 extern u8 D_007B09F0[];

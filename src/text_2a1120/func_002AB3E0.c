@@ -1,9 +1,4 @@
-#include "common.h"
-
-typedef struct {
-    u64 unk_00;
-    u64 unk_08;
-} unk_func_002AB3E0_0;
+#include "func_002C1650.h"
 
 typedef struct {
     u8 unk_00;
@@ -14,13 +9,12 @@ typedef struct {
 
 void func_002AB4A0(s32, u64 *, u64 *);
 void func_002BFD60();
-void func_002C1650(s32, unk_func_002AB3E0_0 *);
 extern s32 D_007B0778[];
 extern u64 D_007B0908[];
 extern unk_func_002AB3E0_1 D_007B09D2[];
 
 void func_002AB3E0(s32 arg0) {
-    unk_func_002AB3E0_0 sp20;
+    unk_func_002C1650_1 sp20;
     u64 a;
     u64 b;
 

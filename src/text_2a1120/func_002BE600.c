@@ -1,5 +1,5 @@
 /* profile: opt_noprop */
-#include "common.h"
+#include "func_002C1650.h"
 
 typedef struct {
     u8 unk_00 : 1;
@@ -11,18 +11,6 @@ typedef struct {
     u8 unk_06 : 1;
     u8 unk_07 : 1;
 } unk_func_002BE600_0;
-
-typedef union {
-    u64 unk_00;
-    u8 unk_00_byte;
-} unk_func_002BE600_1;
-
-typedef struct {
-    u64 unk_00;
-    unk_func_002BE600_1 unk_08;
-} unk_func_002BE600_2;
-
-void func_002C1650(s32, unk_func_002BE600_2 *);
 
 extern u64 D_007B0820[];
 extern u64 D_007B0828[];
@@ -84,15 +72,15 @@ extern unk_func_002BE600_0 D_007B09D4[];
     if (arg0) { \
         const u64 *temp = (arg1); \
         sp20.unk_00 = *temp; \
-        sp20.unk_08.unk_00_byte = (arg2); \
+        *(u8 *)&sp20.unk_08 = (arg2); \
         func_002C1650(0xE, &sp20); \
         (arg0) = 0; \
     }
 
 void func_002BE600(void) {
-    unk_func_002BE600_2 sp20;
+    unk_func_002C1650_1 sp20;
 
-    sp20.unk_08.unk_00 = 0;
+    sp20.unk_08 = 0;
     sp20.unk_00 = 0;
     UNK_002BE600(sp20, D_007B09D2[0].unk_03, D_007B08B8, 0x1A)
     UNK_002BE600(sp20, D_007B09D2[0].unk_04, D_007B08C0, 0x1B)

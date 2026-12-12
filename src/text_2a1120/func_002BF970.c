@@ -1,5 +1,5 @@
 /* profile: opt_noprop */
-#include "common.h"
+#include "func_002C1EE0.h"
 
 typedef struct {
     u8 unk_00_0 : 3;
@@ -56,7 +56,6 @@ extern u8 D_007B0E4C[];
 
 void func_00297C20(void);
 u32 func_002CC5D0(void);
-void func_002C1EE0(unk_002BF970_3 *, s32, s32, s32, s32, s32, s32, s32);
 void *memcpy(void *, const void *, u64);
 
 void func_002BF970(void)

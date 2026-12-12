@@ -3,10 +3,10 @@
  "bytes": 2203184,
  "game_functions": 6550,
  "game_bytes": 1984640,
- "c_functions": 5952,
- "c_bytes": 1286112,
+ "c_functions": 5954,
+ "c_bytes": 1288308,
  "read_functions": 0,
- "c_percent_bytes": 64.8,
- "c_percent_functions": 90.87,
+ "c_percent_bytes": 64.91,
+ "c_percent_functions": 90.9,
  "library_functions": 1212
 }

@@ -1,5 +1,5 @@
 /* profile: opt_300_noprop */
-#include "common.h"
+#include "func_002C1EE0.h"
 
 typedef union {
     u64 unk_00;
@@ -123,7 +123,6 @@ extern u8 D_007B0E4C[];
 
 void func_00297C20(void);
 u32 func_002CC5D0(void);
-void func_002C1EE0(unk_func_002BFD60_4 *, s32, s32, s32, s32, s32, s32, s32);
 void *memcpy(void *, const void *, u64);
 
 #define UNK_APPEND(flag, src, index, dest) \
