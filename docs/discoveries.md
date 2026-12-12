@@ -18,6 +18,7 @@ Versions and engine
 - One rotation path saves and restores the position of the object it turns. [Turning in place](#-turning-in-place)
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
+- A type 8 conversion can read old stack data. [A position check reads its scratch space](#-a-position-check-reads-its-scratch-space)
 - The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
 - A change in scale can count even when the position stays the same. [What counts as a change of position](#-what-counts-as-a-change-of-position)
 - One position check reuses X for the Z test. [Swapping two positions can change the answer](#-swapping-two-positions-can-change-the-answer)
@@ -159,6 +160,37 @@ done
 ```
 
 The interpreter covered only these paths and inputs. The rotation caller supplies a different starting transform from the synthetic examples. We have no trace of a visible change in play.
+
+</details>
+
+### 📖 A position check reads its scratch space
+
+When the engine checks whether an object moved, a previous call's stack data could affect the answer. This can happen when the check converts a type 8 transform. The conversion reads rotation data from its output buffer before the check has put anything there. We have no evidence that a level sends this type through the check or that a player sees a difference.
+
+**Verification.** The read occurs in the European PS2 executable. A small interpreter followed the retail instructions with type 8 on each side in turn and stopped before the first unwritten word. It supplied no value for that word and predicted no comparison result. [Which objects reach this path?](mysteries.md#question-15)
+
+<details><summary>Trace the source and destination of the first load</summary>
+
+In European `SLES_507.73`, [0x0014F600](../src/text_140240/func_0014F600.c) reserves 0x100 bytes on the stack. Its register saves occupy the first 0x38 bytes. [0x00155FF0](../src/text_140240/func_00155FF0.c) selects types 3, 4, 6, 7 and 8 for conversion. The calls at `0x0014F630` and `0x0014F650` pass the original transform in `a1` and a temporary in `a0`.
+
+[0x00156310](../src/text_140240/func_00156310.c) reads the type from `a1` at `0x00156320` and copies `a0` to `s1` at `0x0015632C`. The table entry at `0x003482B0` sends type 8 to `0x001564B4`. Its first instruction loads `f12` from `s1 + 0x50`. Three more loads take the next three words from the same buffer for [0x00157260](../src/text_140240/func_00157260.c).
+
+To reproduce the address check, start at `0x0014F600` with `sp = 0x700000` and initialized transforms at `a0 = 0x600000` and `a1 = 0x600100`. Set their first words to the types below. Track stack writes from entry, including branch delay slots. At `0x001564B4`, compare the effective address with those writes.
+
+| Input types | Destination | First read | Written since entry? |
+| --- | --- | --- | --- |
+| 8 and 2 | 0x6FFF40 | 0x6FFF90 | No |
+| 2 and 8 | 0x6FFFA0 | 0x6FFFF0 | No |
+
+For a control, call `0x00156310` directly with both arguments pointing at the same initialized type 8 transform at `0x600000`. Put the floats (0, 0, 0, 1) at offset 0x50. The first read now comes from `0x600050`. All four floats reach `f12` through `f15` at `0x00157260`.
+
+Compare the four routines with the disc and inspect the loads in their generated `build/fmatch/func_<address>/target.s` files.
+
+```sh
+for address in 0014F600 00155FF0 00156310 00157260; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+```
 
 </details>
 

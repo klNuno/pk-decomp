@@ -26,6 +26,8 @@ The [X against Z test](discoveries.md#-swapping-two-positions-can-change-the-ans
 
 The [three-axis scale test](discoveries.md#-when-three-scale-factors-become-one) comes from the European PS2 executable. Synthetic inputs show how it chooses a single value. [Which objects reach this case](mysteries.md#question-14) remains open.
 
+The [type 8 stack read](discoveries.md#-a-position-check-reads-its-scratch-space) comes from a trace of European PS2 instructions with synthetic inputs. [Its occurrence in play](mysteries.md#question-15) remains unverified.
+
 ## Game content
 
 | Topic | Known | Status | Source |

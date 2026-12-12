@@ -1,6 +1,6 @@
 # Open questions
 
-Fourteen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifteen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -27,3 +27,4 @@ Fourteen questions about the retail builds, game rules and unused content. Each 
 - [ ] <a name="question-12"></a>12. Which objects [adjust a movement by axis](discoveries.md#-filtering-a-movement-by-axis) during play? In the European PS2 build, break at `0x00147048` with different weights at offsets `0x48`, `0x4C` and `0x50` from `a0`. Record the scene and the three floats at `sp + 0xA0` before the call, at `0x00147050` and at `0x00147060`. Compare the position at offset `0x120` of the same object before and after the call at `0x00147068`.
 - [ ] <a name="question-13"></a>13. Does the [X against Z comparison](discoveries.md#-swapping-two-positions-can-change-the-answer) affect a visible movement? In the European build, break at `0x001489C4` and record both transforms. If execution reaches `0x0015177C`, compare the actual difference with the difference between the two Z coordinates. When those tests disagree at a tolerance of `0.0001f`, record the scene, the return value at `0x001489CC` and the object's next position.
 - [ ] <a name="question-14"></a>14. Does the [three-axis scale test](discoveries.md#-when-three-scale-factors-become-one) discard a difference between Y and Z in play? Break at `0x00156DC0` in the European build. Record the scene, return address, input type at `a0` and the three floats at `a1`. Look for a call to `0x00157000` at `0x00156E74` where Y and Z differ by at least 0.0001. Compare the object's scale before and after the call.
+- [ ] <a name="question-15"></a>15. Does a level send type 8 through the [position check](discoveries.md#-a-position-check-reads-its-scratch-space)? In the European PS2 build, break at `0x001564B4` with `ra` equal to `0x0014F638` or `0x0014F658`. Record the scene, both transform addresses, the four words at `s1 + 0x50` and the result of `0x0014F600`. Check whether identical inputs ever give different results.
