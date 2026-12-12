@@ -1,11 +1,9 @@
-#include "common.h"
+#include "func_00195F80.h"
 
-void func_00153920(f32 *, u8 *);
-void func_001930E0(void *, s32, f32, f32 *, s32, s32);
+s32 func_00195F80(unk_func_001930E0_2 *arg0, unk_func_0012B150_1 *arg1, Matrix *arg2,
+                   s32 arg3, f32 arg4) {
+    Matrix combined;
 
-void func_00195F80(u8 ***arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
-    f32 sp60[24];
-
-    func_00153920(sp60, *arg0[0x1A] + 0x10);
-    func_001930E0(arg0, arg1, arg4, sp60, arg2, arg3);
+    func_00153920(&combined, &(*arg0->unk_68)->unk_10, arg2);
+    return func_001930E0(arg0, arg1, arg4, &combined, arg2, arg3);
 }

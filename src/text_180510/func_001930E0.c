@@ -1,33 +1,8 @@
-#include "common.h"
+#include "func_00195F80.h"
 
-typedef struct unk_func_001930E0_0 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_001930E0_0;
-
-typedef struct unk_func_001930E0_1 {
-    u8 pad_00[0x78];
-    f32 unk_78;
-    u8 pad_7C[0x28];
-    unk_func_001930E0_0 unk_A4;
-    f32 unk_B0;
-    unk_func_001930E0_0 unk_B4;
-    f32 unk_C0;
-    unk_func_001930E0_0 unk_C4;
-    f32 unk_D0;
-    unk_func_001930E0_0 unk_D4;
-    f32 unk_E0;
-} unk_func_001930E0_1;
-
-typedef struct unk_func_001930E0_2 {
-    u8 pad_00[0x68];
-    unk_func_001930E0_1 **unk_68;
-} unk_func_001930E0_2;
-
-void func_001559E0(unk_func_001930E0_0 *, f32 *, s32);
-s32 func_00155FF0(f32 *);
-f32 func_00156150(f32 *);
+void func_001559E0(unk_func_001930E0_0 *, Matrix *, unk_func_0012B150_1 *);
+s32 func_00155FF0(s32 *);
+f32 func_00156150(Matrix *);
 extern f32 D_0035F4FC;
 extern f32 D_0035F500;
 extern f32 D_0035F504;
@@ -44,13 +19,14 @@ extern f32 D_0035FEB0;
         } \
     }
 
-s32 func_001930E0(unk_func_001930E0_2 *arg0, s32 arg1, f32 arg2, f32 *arg3, s32 arg4, s32 arg5)
+s32 func_001930E0(unk_func_001930E0_2 *arg0, unk_func_0012B150_1 *arg1, f32 arg2,
+                   Matrix *arg3, Matrix *arg4, s32 arg5)
 {
     unk_func_001930E0_0 pos;
     unk_func_001930E0_1 *temp;
     f32 low = 0.0f;
 
-    if (func_00155FF0(arg3) != 0) {
+    if (func_00155FF0(&arg3->type) != 0) {
         arg2 *= func_00156150(arg3);
     }
     temp = *arg0->unk_68;

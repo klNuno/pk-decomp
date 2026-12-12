@@ -1,13 +1,9 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_00195F80.h"
 
 typedef struct {
     f32 unk_00, unk_04, unk_08;
 } unk_func_0012B150_0;
-
-typedef struct {
-    s32 unk_00[3];
-} unk_func_0012B150_1;
 
 typedef struct unk_func_0012B150_2 {
     s32 unk_00;
@@ -16,7 +12,7 @@ typedef struct unk_func_0012B150_2 {
     u8 pad_0C[8];
     struct unk_func_0012B150_2 *unk_14;
     u8 pad_18[0xC];
-    void *unk_24;
+    Matrix *unk_24;
     u8 pad_28[8];
     u8 unk_30;
     u8 pad_31[3];
@@ -31,7 +27,6 @@ unk_func_0012B150_0 *func_00155EE0(void *);
 s32 func_0015CA30(s32);
 void func_001687E0(s32, s32, f32 *, s32 *);
 s32 func_00192910(void *, unk_func_0012B150_0 *, unk_func_0012B150_0 *, s32);
-s32 func_00195F80(void *, unk_func_0012B150_1 *, void *, s32, f32);
 f32 func_001DCF00(void *);
 unk_func_0012B150_1 *func_001DCF10(void *);
 unk_func_0012B150_0 *func_001DCF70(void *);
