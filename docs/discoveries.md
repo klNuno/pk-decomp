@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- A correction can stop a step or reverse it. [When a movement correction reverses a step](#-when-a-movement-correction-reverses-a-step)
 - Distance can change the tilt of an object. [Same direction, different tilt](#-same-direction-different-tilt)
 - One height update ignores the previous height at its destination. [Which height starts the arc](#-which-height-starts-the-arc)
 - An exactly vertical Y axis can leave two rows of a matrix at zero. [When the Y axis points straight up](#-when-the-y-axis-points-straight-up)
@@ -195,6 +196,59 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 When a movement correction reverses a step
+
+A correction that stops movement along one axis can also send the object back the way it came. In a test with a four-unit step along X, a correction vector of length one stopped the step. Doubling that vector sent the object four units backwards.
+
+Status: 📖 Read in the code. Twelve synthetic cases agreed in C and in a local interpreter of the European PS2 instructions. We have no [in-game trace](mysteries.md#question-20) showing whether the game supplies vectors longer than one.
+
+<details>
+<summary>Two position updates, a flag and the inputs that reverse the step</summary>
+
+In European `SLES_507.73`, [0x0013CB20](../src/text_1201b0/func_0013CB20.c) reads a vector N at offset `0x6C` from the pointer returned by [0x00138800](../src/text_1201b0/func_00138800.c). That pointer is the object address plus `0x170`, so N starts at `0x1DC`. A zero vector skips the correction entirely.
+
+Let A and B be the positions at object offsets `0xC0` and `0x120`. [0x00155EE0](../src/text_140240/func_00155EE0.c) returns each transform's address plus `0x40`. With D = B − A, the dot product at `0x0013CC1C` uses N at its original length. The routine then normalizes N for the subtraction. For the nonzero inputs below, [0x00155DA0](../src/text_140240/func_00155DA0.c) writes B = A + D − (D · N) × (N / |N|) at the call at `0x0013CCF4`. This multiplies the component of D along N by 1 − |N|.
+
+The call at `0x0013CD00` then runs [0x0014ADD0](../src/text_140240/func_0014ADD0.c). It reads the updated positions and writes (B − A) divided by the input in `f12` to `0x3C` through `0x44`. The three divisions at `0x0014AE40`, `0x0014AE4C` and `0x0014AE58` have no guard against a zero divisor. These tests use nonzero divisors.
+
+For each run, set `a0 = 0x600000`, `sp = 0x700000` and `ra = 0`. Clear 576 bytes at `a0`. All offsets are relative to that address. Put the integer 2 at `0x0C`, `0x80` and `0xE0` to skip the extra check in `0x00138800` and select type 2 for both transforms. Write triples of floats A = (10, 20, 30), B = (14, 26, 28), (99, 99, 99) at `0x3C` and N = (n, 0, 0) at `0x1DC`. Run from `0x0013CB20` to return.
+
+| n | Input in f12 | B after correction | Result at 0x3C |
+| --- | --- | --- | --- |
+| 0 | 2 | (14, 26, 28) | (99, 99, 99) |
+| 0.5 | 2 | (12, 26, 28) | (1, 3, -1) |
+| 1 | 2 | (10, 26, 28) | (0, 3, -1) |
+| 2 | 2 | (6, 26, 28) | (-2, 3, -1) |
+| -2 | 2 | (6, 26, 28) | (-2, 3, -1) |
+| 2 | 4 | (6, 26, 28) | (-1, 1.5, -0.5) |
+
+A separate routine, [0x0014A970](../src/text_140240/func_0014A970.c), reads the vector at `0x3C` and moves B along the line through A and B. It tests each absolute component of D against 0.001 at `0x0014AA20`, `0x0014AA68` and `0x0014AABC`. If all three are smaller, it sets B to A. Otherwise it takes the dot product of the normalized direction with the stored vector and multiplies by `f12` at `0x0014AB80`.
+
+Repeat the setup with A = (0, 0, 0), B = (x, y, 0), the vector (v, 8, 0) at `0x3C` and `f12 = 2`. Start at `0x0014A970`. The diagonal in the fifth row exceeds 0.001 in length but passes all three component tests.
+
+| x | y | v | B on return |
+| --- | --- | --- | --- |
+| 4 | 0 | 3 | (6, 0, 0) |
+| 4 | 0 | -3 | (-6, 0, 0) |
+| -4 | 0 | 3 | (6, 0, 0) |
+| 4 | 0 | 0 | (0, 0, 0) |
+| 1/1024 | 1/1024 | 3 | (0, 0, 0) |
+| 1/512 | 0 | 3 | (6, 0, 0) |
+
+After `make split`, expect six matches and seven files at `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 0013CB20 0014ADD0 0014A970 00138800 00155EE0 00155DA0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00139B70
+```
+
+The caller at `0x00139B70` calls `0x0014A970` at `0x0013A9B8`. Later, bit `0x20` at object offset `0x08` gates the call to `0x0013CB20` at `0x0013AD34`. Both sites pass `f21` in `f12`. We checked the caller separately. The two tables describe independent tests and do not establish which objects take these paths.
 
 </details>
 

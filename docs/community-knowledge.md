@@ -44,3 +44,5 @@ The [vertical axis test](discoveries.md#-when-the-y-axis-points-straight-up) com
 The [height calculation](discoveries.md#-which-height-starts-the-arc) comes from the European PS2 executable. Nine synthetic cases cover the formula and the flag that skips the write. [Which move uses it](mysteries.md#question-18) remains open.
 
 The [orientation test](discoveries.md#-same-direction-different-tilt) comes from the European PS2 executable. Five synthetic cases show when the routine replaces its input Z axis. A [visible effect in play](mysteries.md#question-19) remains unconfirmed.
+
+The [movement correction](discoveries.md#-when-a-movement-correction-reverses-a-step) comes from the European PS2 executable. Twelve synthetic tests cover two ways to update a position. Whether the game ever supplies a vector long enough to [reverse a step](mysteries.md#question-20) remains open.

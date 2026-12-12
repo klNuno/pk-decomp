@@ -11,7 +11,7 @@ typedef struct unk_func_0013CB20_1 {
     unk_func_0013CB20_0 unk_6C;
 } unk_func_0013CB20_1;
 
-unk_func_0013CB20_1 *func_00138800();
+unk_func_0013CB20_1 *func_00138800(u8 *);
 unk_func_0013CB20_0 *func_00155EE0(void *);
 f32 func_001E60E0(f32);
 void func_00155DA0(void *, unk_func_0013CB20_0 *, unk_func_0013CB20_0 *);
@@ -28,7 +28,7 @@ void func_0013CB20(u8 *arg0, f32 arg1) {
     f32 len;
     f32 inv;
 
-    n = &func_00138800()->unk_6C;
+    n = &func_00138800(arg0)->unk_6C;
     if (0.0f == n->unk_00 && 0.0f == n->unk_04 && 0.0f == n->unk_08) {
         return;
     }
