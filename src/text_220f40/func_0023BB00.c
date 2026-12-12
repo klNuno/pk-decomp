@@ -1,16 +1,5 @@
 /* profile: o0_301_p */
-#include "common.h"
-
-typedef struct {
-    void *unk_00;
-    u8 pad_04[0xC];
-    u8 unk_10[0x50];
-} unk_func_0023BB00_0;
-
-typedef union {
-    f32 f[3];
-    u32 bits[3];
-} unk_func_0023BB00_1;
+#include "func_0023BB00.h"
 
 void *func_001979C0(void *);
 void func_00155EC0(void *, unk_func_0023BB00_1 *);
