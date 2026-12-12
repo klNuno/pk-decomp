@@ -189,6 +189,7 @@ Compare the four routines with the disc and inspect the loads in their generated
 ```sh
 for address in 0014F600 00155FF0 00156310 00157260; do
     .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 ```
 
