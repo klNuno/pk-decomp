@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- One height update ignores the previous height at its destination. [Which height starts the arc](#-which-height-starts-the-arc)
 - An exactly vertical Y axis can leave two rows of a matrix at zero. [When the Y axis points straight up](#-when-the-y-axis-points-straight-up)
 - A type 8 conversion can read old stack data. [A position check reads its scratch space](#-a-position-check-reads-its-scratch-space)
 - The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
@@ -193,6 +194,41 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 Which height starts the arc
+
+One movement routine takes an object's height from one transform and writes the result to another. Even a step of zero can change the destination height. In our test it went from 99 to 10. A flag can leave the destination untouched.
+
+Status: 📖 Read in the code. Nine synthetic cases agreed in C and in a local interpreter of the European PS2 instructions. We have no [in-game trace](mysteries.md#question-18) identifying the object or the move.
+
+<details>
+<summary>The two heights, the formula and a test with the write disabled</summary>
+
+In European `SLES_507.73`, [0x00148590](../src/text_140240/func_00148590.c) calls [0x00155EE0](../src/text_140240/func_00155EE0.c) twice. Each call returns a pointer to a position. The routine saves the first pointer at `0x001485D8` and ignores the second result. The load at `0x00148600` reads Z from the first position, at object offset `0xC8`. The [setter](../src/text_140240/func_00155E20.c) writes to the second transform at object offset `0x128` in the return delay slot at `0x00155E38`.
+
+Let `t` be the input in `f12`, `k` the float at object offset `0x10` and `v` the float at `0x44`. The arithmetic at `0x001485F4` through `0x0014860C` gives `Z_out = Z_in + (v - k * t) * t`. With positive `k` this traces a downward-opening parabola as the input varies. The test samples the formula independently at each point. It does not simulate consecutive frames.
+
+Start at `0x00148590` with `a0 = 0x600000`, `sp = 0x700000` and `ra = 0`. Clear 0x140 bytes at the object address. Set the words at `0x80` and `0xE0` to type 2. Write floats 2 at `0x10`, 6 at `0x44`, 10 at `0xC8` and (4, 5, 99) at `0x120`. Run to return for each input and read the three floats at `0x120`. X and Y stayed at 4 and 5.
+
+| Input t | 0 | 1 | 1.5 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| Destination Z | 10 | 14 | 14.5 | 10 | 2 |
+
+Repeat the input 1 with destination Z set to -7. The result is still 14. With the original 99 and bit `0x8000` set in the word at `0x0C`, the branch at `0x001485C4` skips the write and leaves 99. Finally, start with destination type 1 and Z set to 0. With the bit clear the setter changes the type to 2 and writes 14. With the bit set both fields stay unchanged.
+
+After `make split`, expect three matches. Inspect the four files at `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00148590 00155EE0 00155E20; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00139B70
+```
+
+The caller at `0x00139B70` computes a quotient in `f20` at `0x00139D28`. The calls at `0x0013A6B0` and `0x0013A7B4` both pass that register in `f12`. We checked these instructions separately. The tests started inside the callee and do not establish which inputs occur in play or their units.
 
 </details>
 
