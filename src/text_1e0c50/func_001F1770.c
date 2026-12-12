@@ -1,15 +1,15 @@
 /* profile: o0_p */
-#include "common.h"
+#include "eval.h"
 
 f32 func_001149C0(f32);
 
-f32 func_001F1770(f32 *arg0) {
+f32 func_001F1770(Vec *arg0) {
     f32 x;
     f32 y;
     f32 a;
 
-    x = arg0[0];
-    y = arg0[1];
+    x = arg0->x;
+    y = arg0->y;
     if (x) {
         a = func_001149C0(y / x);
     } else if (y < 0.0f) {

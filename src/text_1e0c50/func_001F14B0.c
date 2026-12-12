@@ -1,13 +1,13 @@
 /* profile: o0_301_p */
-#include "common.h"
+#include "eval.h"
 
 f32 func_00151360(f32);
 f32 func_001E60E0(f32);
 
-f32 func_001F14B0(f32 *arg0, u8 arg1) {
-    f32 x = arg0[0];
-    f32 y = arg0[1];
-    f32 z = arg0[2];
+f32 func_001F14B0(Vec *arg0, u8 arg1) {
+    f32 x = arg0->x;
+    f32 y = arg0->y;
+    f32 z = arg0->z;
 
     switch (arg1) {
     case 1:
@@ -26,6 +26,6 @@ f32 func_001F14B0(f32 *arg0, u8 arg1) {
     default:
         return 0.0f;
     case 7:
-        return func_001E60E0(func_00151360(arg0[0]) + func_00151360(arg0[1]) + func_00151360(arg0[2]));
+        return func_001E60E0(func_00151360(arg0->x) + func_00151360(arg0->y) + func_00151360(arg0->z));
     }
 }
