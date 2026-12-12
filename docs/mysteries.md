@@ -1,6 +1,6 @@
 # Open questions
 
-Eighteen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Nineteen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -31,3 +31,4 @@ Eighteen questions about the retail builds, game rules and unused content. Each 
 - [ ] <a name="question-16"></a>16. Can [a turn undo a stretch](discoveries.md#-a-turn-can-undo-a-stretch) in a level? Break at `0x00156EF4` in the European PS2 build and record the transform address in `a0`. At `0x0015071C`, look for the same address in `s0`. Compare the diagonal with the stored scale before the turn and record any visible size change.
 - [ ] <a name="question-17"></a>17. Does a level ever send an [exactly vertical Y axis](discoveries.md#-when-the-y-axis-points-straight-up) through the upright correction? In the European PS2 build, break at `0x001489EC` and record the three floats at `sp + 0x120`. If only the last is nonzero, inspect the first two rows at `s0 + 0x10` and `s0 + 0x20` at `0x00148B40`. Follow that transform to the renderer and check what appears on screen.
 - [ ] <a name="question-18"></a>18. Which objects use the [height calculation](discoveries.md#-which-height-starts-the-arc) during play? Break at `0x00148590` in the European PS2 build. Record the scene, `ra`, `a0`, `f12` and the word at `a0 + 0x0C`. Compare the heights at object offsets `0xC8` and `0x128` before and after the call. Check whether the destination reaches the screen before another update replaces it.
+- [ ] <a name="question-19"></a>19. Does the [orientation fallback](discoveries.md#-same-direction-different-tilt) visibly tilt an object in play? In the European PS2 build, break at `0x0014BE80` and save the scene, caller, object and addresses in `t0`, `t1` and `t2`. Record `f0` at `0x0014C08C` and any calls at `0x0014C0A0` and `0x0014C140`. Compare the returned axes and the rendered object across frames on either side of 0.2.

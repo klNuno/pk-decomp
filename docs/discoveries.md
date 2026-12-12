@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- Distance can change the tilt of an object. [Same direction, different tilt](#-same-direction-different-tilt)
 - One height update ignores the previous height at its destination. [Which height starts the arc](#-which-height-starts-the-arc)
 - An exactly vertical Y axis can leave two rows of a matrix at zero. [When the Y axis points straight up](#-when-the-y-axis-points-straight-up)
 - A type 8 conversion can read old stack data. [A position check reads its scratch space](#-a-position-check-reads-its-scratch-space)
@@ -194,6 +195,50 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 Same direction, different tilt
+
+An object can face the same way at two distances and still have a different tilt. In a test of the orientation routine, moving the two points apart from 0.125 to 0.25 units kept the Y axis fixed but turned the other two axes by 90 degrees.
+
+Status: 📖 Read in the code. Five synthetic inputs gave the same axes in C and in a local interpreter of the European PS2 instructions. We have no [in-game observation](mysteries.md#question-19) of a visible turn.
+
+<details>
+<summary>The distance test, the fallback axis and five inputs to try</summary>
+
+In European `SLES_507.73`, [0x0014BE80](../src/text_140240/func_0014BE80.c) subtracts the point at `a3` from the one at `a2`. It saves a copy before normalizing the difference for Y. It skips normalization if all three absolute components are below 0.001.
+
+The call to [0x00138EF0](../src/text_1201b0/func_00138EF0.c) at `0x0014C054` uses that original copy. For a unit input axis Z it removes the component along Z. At `0x0014C08C` the routine compares the remaining length in `f0` with 0.2. A strictly smaller value triggers a call at `0x0014C0A0` to [0x0014FDE0](../src/text_140240/func_0014FDE0.c), which supplies a replacement Z from the object's transform in these tests.
+
+The routine computes X as Y cross Z. If X is zero, it calls the same helper at `0x0014C140` and retries once. It normalizes X, computes Z as X cross Y and normalizes Z. Zero vectors stay zero.
+
+To reproduce, start at `0x0014BE80` with `sp = 0x700000`, `ra = a0 = 0` and `a1 = 0x600000`. Clear 512 bytes at `a1` before each run. All offsets below are relative to that address.
+
+1. Store the pointer `0x600040` at offset `0x24`. Write the integer transform type at `0x40`. Write floats 1, -1 and 1 at `0x50`, `0x68` and `0x74` respectively. This gives type 5 a Z axis of (0, 1, 0). Type 2 supplies (0, 0, 1).
+2. Point `a2`, `a3`, `t0`, `t1` and `t2` at offsets `0xC0`, `0xD0`, `0xE0`, `0xF0` and `0x100`. Write (d, 0, 0) at `a2` and the input Z at `t2` as triples of floats.
+3. Save the output addresses before running to return. Read X, Y and Z there. Y was (1, 0, 0) except in the fourth test, where all three outputs were zero.
+
+| d | Type | Input Z | Length tested | Output X | Output Z | Helper calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.125 | 5 | (0, 0, 1) | 0.125 | (0, 0, 1) | (0, 1, 0) | 1 |
+| 0.25 | 5 | (0, 0, 1) | 0.25 | (0, -1, 0) | (0, 0, 1) | 0 |
+| 0.5 | 5 | (1, 0, 0) | 0 | (0, 0, 1) | (0, 1, 0) | 1 |
+| 0 | 5 | (0, 0, 1) | 0 | (0, 0, 0) | (0, 0, 0) | 2 |
+| 0.125 | 2 | (0, 0, 1) | 0.125 | (0, -1, 0) | (0, 0, 1) | 1 |
+
+The third test shows why a long displacement can still trigger the fallback. The last shows why taking that branch need not change the result. These inputs avoid rounding close to the threshold.
+
+After `make split`, expect four matches and four files at `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 0014BE80 00138EF0 0014FDE0 001FD930; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+[0x001FD930](../src/text_1e0c50/func_001FD930.c) calls the routine at `0x001FDA18` and passes the axes to [0x0014F6B0](../src/text_140240/func_0014F6B0.c) at `0x001FDA40` and `0x001FDA68`. We checked this caller separately. The five tests began inside the orientation routine.
 
 </details>
 

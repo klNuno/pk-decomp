@@ -1,9 +1,7 @@
 /* profile: o0_301_p */
-#include "common.h"
+#include "func_0014BE80.h"
 
-typedef struct {
-    f32 unk_00, unk_04, unk_08;
-} unk_0019B510_0;
+typedef unk_func_0014BE80_0 unk_0019B510_0;
 
 typedef struct {
     u8 pad_00[0x60];
@@ -52,7 +50,6 @@ void func_001B5470(void *);
 void func_001559E0(unk_0019B510_0 *, unk_0019B510_1 *, unk_0019B510_0 *);
 void func_001FD890(void *, unk_0019B510_0 *);
 void *func_00155EE0(unk_0019B510_1 *);
-void func_001FD930(void *, void *, unk_0019B510_0 *);
 void func_001FFF00(void *);
 void func_001985A0(void *, void *, void *);
 void func_0019AF90(char *);

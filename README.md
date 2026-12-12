@@ -6,10 +6,10 @@ The full retail executable rebuilds byte for byte from C, C++ and assembly. The 
 
 ## At a glance
 
-- **5,978 of 6,550 game functions in C and C++** (91.27%), covering 1,311,544 of 1,984,640 game code bytes (66.08%). [Progress data](docs/progress/progress.json)
+- **5,979 of 6,550 game functions in C and C++** (91.28%), covering 1,312,652 of 1,984,640 game code bytes (66.14%). [Progress data](docs/progress/progress.json)
 - **215 function names with evidence**. The count includes entries marked `type:func` with an evidence comment, excluding `func_<address>` placeholders. [European symbol list](config/eu/symbol_addrs.txt)
 - **3 CodeWarrior PS2 builds and 15 compiler profiles**. The matching profiles use builds 3.0, 3.0.1 and 3.0.3. [Compiler profiles](config/mwcc_profiles.txt)
-- **17 findings and 18 open questions** about the code, the retail builds and what remains to be checked in play. [Findings](docs/discoveries.md) · [Open questions](docs/mysteries.md)
+- **18 findings and 19 open questions** about the code, the retail builds and what remains to be checked in play. [Findings](docs/discoveries.md) · [Open questions](docs/mysteries.md)
 
 ## Progress
 
@@ -42,7 +42,7 @@ Regenerate the map and counts after a passing build with `.venv/bin/python -I to
 | Page | What it holds |
 | --- | --- |
 | [docs/discoveries.md](docs/discoveries.md) | What the code and build reveal, with the evidence folded under each finding |
-| [docs/mysteries.md](docs/mysteries.md) | Eighteen open questions about versions, game rules and unused content |
+| [docs/mysteries.md](docs/mysteries.md) | Nineteen open questions about versions, game rules and unused content |
 | [docs/community-knowledge.md](docs/community-knowledge.md) | Published observations and claims, with their sources |
 | [disks/README.md](disks/README.md) | Supported disc dumps, Redump hashes and extraction commands |
 | [LICENSING.md](LICENSING.md) | Which files are covered by the tooling licence |

@@ -1,11 +1,7 @@
 /* profile: o0_301 */
-#include "common.h"
+#include "func_0014BE80.h"
 
-typedef struct unk_func_001F3160_0 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_001F3160_0;
+typedef unk_func_0014BE80_0 unk_func_001F3160_0;
 
 typedef struct unk_func_001F3160_1 {
     u8 pad_00[0x20];
@@ -20,16 +16,15 @@ typedef struct unk_func_001F3160_2 {
 } unk_func_001F3160_2;
 
 extern u32 D_005AB800[];
-unk_func_001F3160_2 *HIE_fn_hGetSuperObjectObject(s32);
+unk_func_001F3160_2 *HIE_fn_hGetSuperObjectObject(void *);
 void func_00155EC0(void *, unk_func_001F3160_0 *);
-void *func_001979C0(s32);
-s32 func_001E6A60(s32, s32);
-unk_func_001F3160_0 *func_001E6EC0(u8, s32);
-void func_001F2180(s32, void *, unk_func_001F3160_0 *, unk_func_001F3160_0 *, u32, u32);
-void func_001FD890(s32, unk_func_001F3160_0 *);
-void func_001FD930(s32, unk_func_001F3160_0 *, unk_func_001F3160_0 *);
+void *func_001979C0(void *);
+s32 func_001E6A60(s32, unk_func_0014BE80_1 *);
+unk_func_001F3160_0 *func_001E6EC0(u8, unk_func_0014BE80_1 *);
+void func_001F2180(void *, void *, unk_func_001F3160_0 *, unk_func_001F3160_0 *, u32, u32);
+void func_001FD890(void *, unk_func_001F3160_0 *);
 
-s32 func_001F3160(s32 arg0) {
+s32 func_001F3160(unk_func_0014BE80_1 *arg0) {
     s32 temp;
     unk_func_001F3160_0 sp50;
     unk_func_001F3160_0 sp60;
@@ -53,9 +48,9 @@ s32 func_001F3160(s32 arg0) {
     }
 
     func_00155EC0((void *)func_001979C0(arg0), &sp70);
-    ((s32 *)&sp50)[0] = ((s32 *)func_001E6EC0(1, arg0))[0];
-    ((s32 *)&sp50)[1] = ((s32 *)func_001E6EC0(1, arg0))[1];
-    ((s32 *)&sp50)[2] = ((s32 *)func_001E6EC0(1, arg0))[2];
+    ((u32 *)&sp50)[0] = func_001E6EC0(1, arg0)->bits[0];
+    ((u32 *)&sp50)[1] = func_001E6EC0(1, arg0)->bits[1];
+    ((u32 *)&sp50)[2] = func_001E6EC0(1, arg0)->bits[2];
     func_001F2180(arg0, (void *)func_001E6EC0(0, arg0), &sp50, &sp70,
                   (u32)func_001E6A60(3, arg0), (u32)func_001E6A60(4, arg0));
     func_001FD890(arg0, &sp50);

@@ -42,3 +42,5 @@ The [stretch and turn test](discoveries.md#-a-turn-can-undo-a-stretch) compares 
 The [vertical axis test](discoveries.md#-when-the-y-axis-points-straight-up) comes from three synthetic runs of the European PS2 instructions. Whether a level [reaches the two zero rows](mysteries.md#question-17) remains open.
 
 The [height calculation](discoveries.md#-which-height-starts-the-arc) comes from the European PS2 executable. Nine synthetic cases cover the formula and the flag that skips the write. [Which move uses it](mysteries.md#question-18) remains open.
+
+The [orientation test](discoveries.md#-same-direction-different-tilt) comes from the European PS2 executable. Five synthetic cases show when the routine replaces its input Z axis. A [visible effect in play](mysteries.md#question-19) remains unconfirmed.
