@@ -1,5 +1,5 @@
 /* profile: o0_301_p */
-#include "common.h"
+#include "func_00150580.h"
 
 typedef struct unk_func_0019FC70_0 {
     f32 unk_00;
@@ -23,7 +23,6 @@ void func_0011CBB0();
 void func_00164F50();
 s32 func_001979A0();
 void func_00155FA0();
-void func_00150580(f32, void *, void *);
 void func_001565B0();
 void func_0012C3E0();
 void func_00167A70(f32);
@@ -34,7 +33,7 @@ void func_0012C3C0();
 void func_0019FC70(s32 arg0, s32 arg1, s32 arg2) {
     char sp10[0x100];
     unk_func_0019FC70_1 sp110;
-    unk_func_0019FC70_0 sp170;
+    unk_func_00150580_0 sp170 __attribute__((aligned(16)));
     unk_func_0019FC70_0 sp180;
 
     func_0011CBB0(sp10, D_0034A010, D_0035FFA0);

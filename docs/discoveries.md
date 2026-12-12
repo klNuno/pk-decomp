@@ -15,6 +15,7 @@ Versions and engine
 
 - The GameCube release kept the symbols that help name functions in the PS2 executable. [The PS2 and GameCube versions share a code base](#-the-ps2-and-gamecube-versions-share-a-code-base)
 - The game's engine is mainly C, and its sound engine is C++. [The engine is mostly C, with a C++ sound engine](#-the-engine-is-mostly-c-with-a-c-sound-engine)
+- One rotation path saves and restores the position of the object it turns. [Turning in place](#-turning-in-place)
 
 Compiler and build
 
@@ -56,6 +57,36 @@ Status: 📖 Read in the code.
 The split finds 7,762 functions. Of those, 6,550 are counted as game and engine code and 1,212 fall in the estimated Sony SDK 2.3 and C runtime ranges. The ranges use 8-byte alignment (game code typically uses 16-byte alignment), Sony SDK tags and syscall stubs. Three stubs in those ranges are reconstructed in C, at `0x31A960`, `0x31A968` and `0x31A970`. [Progress counts](progress/progress.json) · [Counting tool](../tools/progress.py)
 
 The engine uses OpenSpace's C naming style. `SAV2_fn_bSaveAllOnDisk` and `WPG_fn_lShortestPath` each use a module prefix, `fn_` and a type letter. The C++ sound engine uses the `usnd` namespace and Metrowerks-mangled names such as `fs_vConstrString__Q24usnd11CProgInstrsFRQ24usnd16CProgExecContext`. [European symbol list](../config/eu/symbol_addrs.txt)
+
+</details>
+
+### 📖 Turning in place
+
+An object can turn without sliding back to the origin. One path in the European PS2 game saves all three position coordinates before a turn and writes them back afterwards. For a transform that starts with just a translation, the rotation helper alone would leave the position at zero.
+
+**Verification.** The relevant C functions rebuild byte for byte. The effect on an object follows from the code. [Which object uses this path during play?](mysteries.md#question-10)
+
+<details><summary>Follow the position through the three calls</summary>
+
+In [the caller at 0x00139560](../src/text_1201b0/func_00139560.c), take a nonzero angle with bit `0x80` clear at offset `0x0C` and bit `8` clear at offset `0x08`. The transform starts at offset `0xE0`. The addresses below are virtual addresses in European `SLES_507.73`.
+
+| Call site | What happens to a type 2 transform at (3, 4, 5) |
+| --- | --- |
+| `0x00139650` | [0x00155EC0](../src/text_140240/func_00155EC0.c) saves the coordinates at offsets `0x40`, `0x44` and `0x48`. |
+| `0x00139670` | [0x001508D0](../src/text_140240/func_001508D0.c) turns around the negative Z axis supplied by the caller. Case 2 changes the type to 5. [0x00157260](../src/text_140240/func_00157260.c) writes (0, 0, 0, 1) to the last row. The vector multiply at `0x00150BF0` reads that row, so its XYZ result is zero for a finite rotation. |
+| `0x0013967C` | [0x00155E80](../src/text_140240/func_00155E80.c) puts (3, 4, 5) back and sets the fourth component to 1. The new orientation remains. |
+
+The distinction matters when tracing a turn. In the same type 2 case, [0x00150580](../src/text_140240/func_00150580.c) saves and restores the entire last row internally. The example uses synthetic coordinates. It does not establish which transform types reach this caller in a level.
+
+To reproduce the code check after `make split`, run these commands from the repository root with the European disc extracted. Each comparison should print `MATCH`. Open the two generated `target.s` files to check the call sites and the vector loads at `0x00150BF0`.
+
+```sh
+for address in 00139560 00150580 001508D0 00155EC0 00155E80 00157260; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00139560
+.venv/bin/python -I tools/fmatch.py asm func_00150BF0
+```
 
 </details>
 

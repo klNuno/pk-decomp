@@ -1,9 +1,7 @@
 /* profile: o0_301_p */
-#include "common.h"
+#include "func_00150580.h"
 
-typedef struct {
-    f32 unk_00, unk_04, unk_08;
-} unk_func_001FD190_0;
+typedef unk_func_00150580_0 unk_func_001FD190_0;
 
 typedef struct {
     u8 pad_00[0x2C];
@@ -32,7 +30,6 @@ typedef struct {
 
 unk_func_001FD190_3 *HIE_fn_hGetSuperObjectObject(void *);
 void func_0014F6B0(void *, unk_func_001FD190_0 *, unk_func_001FD190_0 *, unk_func_001FD190_0 *);
-void func_00150580(void *, unk_func_001FD190_0 *, f32);
 f32 func_00151360(f32);
 void func_00155E80(void *, unk_func_001FD190_0 *);
 void *func_00155EE0(void *);
@@ -105,7 +102,7 @@ s32 func_001FD190(void *arg0, s32 arg1) {
     sp98.unk_00 = 0.0f;
     sp98.unk_04 = -1.0f;
     sp98.unk_08 = 0.0f;
-    func_00150580(temp1, &sp98, 0.017453292f * temp0->unk_04->unk_2C);
+    func_00150580(0.017453292f * temp0->unk_04->unk_2C, temp1, &sp98);
     func_00155FA0(temp3, temp1);
     temp2 = HIE_fn_hGetSuperObjectObject(arg0)->unk_08;
     if (temp2 != 0) {

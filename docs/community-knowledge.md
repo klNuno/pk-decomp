@@ -16,6 +16,10 @@ Published observations and claims about the PlayStation 2 release. The status de
 | May 2002 prototype | Hidden Palace released a May 2, 2002 CD-R prototype in 2021 as part of Project Deluge. It starts at a level select screen. During play, R1 + R2 opens a menu and L2 + R2 opens a graphics test menu that Select closes. [Menus in retail](mysteries.md#question-3) | Prototype notes | Hidden Palace release notes |
 | Engine | Raymap, a viewer for Ubi Soft's OpenSpace engine, includes a preset for the GameCube release. [Shared code](discoveries.md#-the-ps2-and-gamecube-versions-share-a-code-base) | Code | [Raymap settings](https://github.com/byvar/raymap/blob/master/Assets/Scripts/OpenSpace/General/Settings.cs) |
 
+### What the engine identification tells us
+
+The Raymap preset above identifies the GameCube game as an OpenSpace title. It does not identify a PS2 object or a level for the [turn-in-place path](discoveries.md#-turning-in-place). That finding comes from the European PS2 executable. A [trace during play](mysteries.md#question-10) could connect it to a visible action.
+
 ## Game content
 
 | Topic | Known | Status | Source |

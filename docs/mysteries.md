@@ -19,3 +19,7 @@ Nine questions about the retail builds, game rules and unused content. Each is s
 - [ ] <a name="question-7"></a>7. Which `M_*.HXD` playback orders go unused, and which levels or events were they written for?
 - [ ] <a name="question-8"></a>8. Which levels, objects or texts can be found in the data without appearing during play?
 - [ ] <a name="question-9"></a>9. Do PS2 levels or events reference the music parts absent from the GameCube files?
+
+## Movement
+
+- [ ] <a name="question-10"></a>10. Which object takes the [turn-in-place path](discoveries.md#-turning-in-place) in a level? In the European PS2 build, break at `0x00139650`. Record the level, the action, the transform type at the address in `a0` and its XYZ values at offsets `0x40` to `0x48`. Watch that same address through `0x00139678` and `0x00139684`. A type 2 hit with a nonzero position would test both the reset and the restore. A hit on another type would only test the restore.
