@@ -1,13 +1,7 @@
 /* profile: o0 */
-#include "common.h"
+#include "func_0024D860.h"
 
-typedef struct unk_func_001F8810_0 {
-    u8 pad_00[0x74];
-    u8 unk_74;
-    u8 unk_75;
-} unk_func_001F8810_0;
-
-f32 func_001F8810(unk_func_001F8810_0 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, s32 arg5) {
+f32 func_001F8810(unk_func_0024D860_1 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, s32 arg5) {
     f32 r = 0.0f;
 
     if (arg5 == 1) {

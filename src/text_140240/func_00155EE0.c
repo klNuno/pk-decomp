@@ -1,5 +1,5 @@
-#include "common.h"
+#include "func_00138800.h"
 
-s32 func_00155EE0(s32 arg0) {
-    return arg0 + 0x40;
+Vec *func_00155EE0(unk_func_00138800_2 *arg0) {
+    return &arg0->unk_40;
 }

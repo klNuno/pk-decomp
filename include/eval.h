@@ -15,6 +15,8 @@ typedef struct {
         f32 f;
         s32 i;
         s8 byte;
+        u16 half;
+        s16 signedHalf;
         Vec v;
         void *object;
     } value;

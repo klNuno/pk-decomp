@@ -1,9 +1,7 @@
 /* profile: o0 */
-#include "common.h"
+#include "func_0024D860.h"
 
-void func_001B4D70(s32);
-
-void func_001FD710(s32 arg0, u16 *arg1, u16 *arg2, u16 *arg3, s32 arg4, s32 arg5, u16 arg6) {
+void func_001FD710(unk_func_0024D860_1 *arg0, u16 *arg1, u16 *arg2, u16 *arg3, s32 arg4, s32 arg5, u16 arg6) {
     if (arg4 == 1) {
         func_001B4D70(arg0);
         if (arg5 != 0) {

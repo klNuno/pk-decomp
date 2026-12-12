@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 873" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="#1a1a19"/><text x="64" y="30" font-size="18" font-weight="600" fill="#f0efec">PK: Out of the Shadows, EU executable: 63.69 % of game code in C</text><text x="64" y="52" font-size="12" fill="#a9a79c">5931 of 6550 game functions (1,264,068 of 1,984,640 bytes), one row per 32 KB in address order; 1212 library functions apart</text><text x="56" y="78" text-anchor="end" font-size="9" fill="#a9a79c">100000</text><text x="56" y="122" text-anchor="end" font-size="9" fill="#a9a79c">120000</text><text x="56" y="166" text-anchor="end" font-size="9" fill="#a9a79c">140000</text><text x="56" y="210" text-anchor="end" font-size="9" fill="#a9a79c">160000</text><text x="56" y="254" text-anchor="end" font-size="9" fill="#a9a79c">180000</text><text x="56" y="298" text-anchor="end" font-size="9" fill="#a9a79c">1A0000</text><text x="56" y="342" text-anchor="end" font-size="9" fill="#a9a79c">1C0000</text><text x="56" y="386" text-anchor="end" font-size="9" fill="#a9a79c">1E0000</text><text x="56" y="430" text-anchor="end" font-size="9" fill="#a9a79c">200000</text><text x="56" y="474" text-anchor="end" font-size="9" fill="#a9a79c">220000</text><text x="56" y="518" text-anchor="end" font-size="9" fill="#a9a79c">240000</text><text x="56" y="562" text-anchor="end" font-size="9" fill="#a9a79c">260000</text><text x="56" y="606" text-anchor="end" font-size="9" fill="#a9a79c">280000</text><text x="56" y="650" text-anchor="end" font-size="9" fill="#a9a79c">2A0000</text><text x="56" y="694" text-anchor="end" font-size="9" fill="#a9a79c">2C0000</text><text x="56" y="738" text-anchor="end" font-size="9" fill="#a9a79c">2E0000</text><text x="56" y="782" text-anchor="end" font-size="9" fill="#a9a79c">300000</text><text x="56" y="826" text-anchor="end" font-size="9" fill="#a9a79c">320000</text><rect x="64.00" y="70" width="960.00" height="9" fill="#2c2b29"></rect>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 873" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="#1a1a19"/><text x="64" y="30" font-size="18" font-weight="600" fill="#f0efec">PK: Out of the Shadows, EU executable: 64.26 % of game code in C</text><text x="64" y="52" font-size="12" fill="#a9a79c">5940 of 6550 game functions (1,275,348 of 1,984,640 bytes), one row per 32 KB in address order; 1212 library functions apart</text><text x="56" y="78" text-anchor="end" font-size="9" fill="#a9a79c">100000</text><text x="56" y="122" text-anchor="end" font-size="9" fill="#a9a79c">120000</text><text x="56" y="166" text-anchor="end" font-size="9" fill="#a9a79c">140000</text><text x="56" y="210" text-anchor="end" font-size="9" fill="#a9a79c">160000</text><text x="56" y="254" text-anchor="end" font-size="9" fill="#a9a79c">180000</text><text x="56" y="298" text-anchor="end" font-size="9" fill="#a9a79c">1A0000</text><text x="56" y="342" text-anchor="end" font-size="9" fill="#a9a79c">1C0000</text><text x="56" y="386" text-anchor="end" font-size="9" fill="#a9a79c">1E0000</text><text x="56" y="430" text-anchor="end" font-size="9" fill="#a9a79c">200000</text><text x="56" y="474" text-anchor="end" font-size="9" fill="#a9a79c">220000</text><text x="56" y="518" text-anchor="end" font-size="9" fill="#a9a79c">240000</text><text x="56" y="562" text-anchor="end" font-size="9" fill="#a9a79c">260000</text><text x="56" y="606" text-anchor="end" font-size="9" fill="#a9a79c">280000</text><text x="56" y="650" text-anchor="end" font-size="9" fill="#a9a79c">2A0000</text><text x="56" y="694" text-anchor="end" font-size="9" fill="#a9a79c">2C0000</text><text x="56" y="738" text-anchor="end" font-size="9" fill="#a9a79c">2E0000</text><text x="56" y="782" text-anchor="end" font-size="9" fill="#a9a79c">300000</text><text x="56" y="826" text-anchor="end" font-size="9" fill="#a9a79c">320000</text><rect x="64.00" y="70" width="960.00" height="9" fill="#2c2b29"></rect>
 <rect x="64.00" y="81" width="960.00" height="9" fill="#2c2b29"></rect>
 <rect x="64.00" y="92" width="960.00" height="9" fill="#2c2b29"></rect>
 <rect x="64.00" y="103" width="960.00" height="9" fill="#2c2b29"></rect>
@@ -2532,11 +2532,11 @@
 <rect x="991.19" y="400" width="1.76" height="9" fill="#3fa35a"><title>func_001F7BA0 0x1F7BA0 60 bytes</title></rect>
 <rect x="993.06" y="400" width="30.94" height="9" fill="#3fa35a"><title>func_001F7BE0 0x1F7BE0 2060 bytes</title></rect>
 <rect x="64.00" y="411" width="29.41" height="9" fill="#3fa35a"><title>func_001F7BE0 0x1F7BE0 2060 bytes</title></rect>
-<rect x="93.53" y="411" width="30.94" height="9" fill="#4a4f57"></rect>
+<rect x="93.53" y="411" width="30.94" height="9" fill="#3fa35a"><title>func_001F83F0 0x1F83F0 1056 bytes</title></rect>
 <rect x="124.47" y="411" width="6.68" height="9" fill="#3fa35a"><title>func_001F8810 0x1F8810 228 bytes</title></rect>
 <rect x="131.50" y="411" width="5.62" height="9" fill="#3fa35a"><title>func_001F8900 0x1F8900 192 bytes</title></rect>
 <rect x="137.12" y="411" width="15.00" height="9" fill="#3fa35a"><title>func_001F89C0 0x1F89C0 512 bytes</title></rect>
-<rect x="152.12" y="411" width="32.81" height="9" fill="#4a4f57"></rect>
+<rect x="152.12" y="411" width="32.81" height="9" fill="#3fa35a"><title>func_001F8BC0 0x1F8BC0 1120 bytes</title></rect>
 <rect x="184.94" y="411" width="12.54" height="9" fill="#3fa35a"><title>func_001F9020 0x1F9020 428 bytes</title></rect>
 <rect x="197.59" y="411" width="9.61" height="9" fill="#3fa35a"><title>func_001F91D0 0x1F91D0 328 bytes</title></rect>
 <rect x="207.44" y="411" width="5.86" height="9" fill="#3fa35a"><title>func_001F9320 0x1F9320 200 bytes</title></rect>
@@ -2553,13 +2553,14 @@
 <rect x="326.03" y="411" width="8.91" height="9" fill="#3fa35a"><title>func_001FA2F0 0x1FA2F0 304 bytes</title></rect>
 <rect x="334.94" y="411" width="17.70" height="9" fill="#3fa35a"><title>func_001FA420 0x1FA420 604 bytes</title></rect>
 <rect x="352.75" y="411" width="12.89" height="9" fill="#3fa35a"><title>func_001FA680 0x1FA680 440 bytes</title></rect>
-<rect x="365.88" y="411" width="34.34" height="9" fill="#4a4f57"></rect>
+<rect x="365.88" y="411" width="34.34" height="9" fill="#3fa35a"><title>func_001FA840 0x1FA840 1172 bytes</title></rect>
 <rect x="400.56" y="411" width="12.89" height="9" fill="#3fa35a"><title>func_001FACE0 0x1FACE0 440 bytes</title></rect>
 <rect x="413.69" y="411" width="14.65" height="9" fill="#3fa35a"><title>func_001FAEA0 0x1FAEA0 500 bytes</title></rect>
 <rect x="428.69" y="411" width="11.60" height="9" fill="#3fa35a"><title>func_001FB0A0 0x1FB0A0 396 bytes</title></rect>
 <rect x="440.41" y="411" width="7.50" height="9" fill="#3fa35a"><title>func_001FB230 0x1FB230 256 bytes</title></rect>
 <rect x="447.91" y="411" width="15.82" height="9" fill="#3fa35a"><title>func_001FB330 0x1FB330 540 bytes</title></rect>
-<rect x="463.84" y="411" width="52.62" height="9" fill="#4a4f57"></rect>
+<rect x="463.84" y="411" width="25.31" height="9" fill="#3fa35a"><title>func_001FB550 0x1FB550 864 bytes</title></rect>
+<rect x="489.16" y="411" width="27.30" height="9" fill="#3fa35a"><title>func_001FB8B0 0x1FB8B0 932 bytes</title></rect>
 <rect x="516.81" y="411" width="6.21" height="9" fill="#3fa35a"><title>func_001FBC60 0x1FBC60 212 bytes</title></rect>
 <rect x="523.38" y="411" width="21.45" height="9" fill="#3fa35a"><title>func_001FBD40 0x1FBD40 732 bytes</title></rect>
 <rect x="544.94" y="411" width="4.22" height="9" fill="#3fa35a"><title>func_001FC020 0x1FC020 144 bytes</title></rect>
@@ -2624,7 +2625,7 @@
 <rect x="549.16" y="422" width="20.62" height="9" fill="#3fa35a"><title>func_002040B0 0x2040B0 704 bytes</title></rect>
 <rect x="569.78" y="422" width="31.52" height="9" fill="#3fa35a"><title>func_00204370 0x204370 1076 bytes</title></rect>
 <rect x="601.66" y="422" width="19.57" height="9" fill="#3fa35a"><title>func_002047B0 0x2047B0 668 bytes</title></rect>
-<rect x="621.34" y="422" width="45.94" height="9" fill="#4a4f57"></rect>
+<rect x="621.34" y="422" width="45.94" height="9" fill="#3fa35a"><title>func_00204A50 0x204A50 1568 bytes</title></rect>
 <rect x="667.28" y="422" width="12.07" height="9" fill="#3fa35a"><title>func_00205070 0x205070 412 bytes</title></rect>
 <rect x="679.47" y="422" width="9.14" height="9" fill="#3fa35a"><title>func_00205210 0x205210 312 bytes</title></rect>
 <rect x="688.84" y="422" width="21.33" height="9" fill="#3fa35a"><title>func_00205350 0x205350 728 bytes</title></rect>
@@ -2990,7 +2991,8 @@
 <rect x="609.16" y="477" width="10.78" height="9" fill="#3fa35a"><title>func_0022C8B0 0x22C8B0 368 bytes</title></rect>
 <rect x="619.94" y="477" width="11.95" height="9" fill="#3fa35a"><title>func_0022CA20 0x22CA20 408 bytes</title></rect>
 <rect x="632.12" y="477" width="22.85" height="9" fill="#3fa35a"><title>func_0022CBC0 0x22CBC0 780 bytes</title></rect>
-<rect x="655.09" y="477" width="81.21" height="9" fill="#4a4f57"></rect>
+<rect x="655.09" y="477" width="71.37" height="9" fill="#3fa35a"><title>func_0022CED0 0x22CED0 2436 bytes</title></rect>
+<rect x="726.81" y="477" width="9.49" height="9" fill="#4a4f57"></rect>
 <rect x="736.66" y="477" width="29.88" height="9" fill="#3fa35a"><title>func_0022D9B0 0x22D9B0 1020 bytes</title></rect>
 <rect x="766.66" y="477" width="10.66" height="9" fill="#3fa35a"><title>func_0022DDB0 0x22DDB0 364 bytes</title></rect>
 <rect x="777.44" y="477" width="24.14" height="9" fill="#3fa35a"><title>func_0022DF20 0x22DF20 824 bytes</title></rect>
@@ -3097,7 +3099,7 @@
 <rect x="700.56" y="499" width="8.32" height="9" fill="#3fa35a"><title>func_0023D4E0 0x23D4E0 284 bytes</title></rect>
 <rect x="709.00" y="499" width="1.05" height="9" fill="#3fa35a"><title>func_0023D600 0x23D600 36 bytes</title></rect>
 <rect x="710.41" y="499" width="1.05" height="9" fill="#3fa35a"><title>func_0023D630 0x23D630 36 bytes</title></rect>
-<rect x="711.81" y="499" width="27.42" height="9" fill="#4a4f57"></rect>
+<rect x="711.81" y="499" width="27.42" height="9" fill="#3fa35a"><title>func_0023D660 0x23D660 936 bytes</title></rect>
 <rect x="739.47" y="499" width="36.33" height="9" fill="#3fa35a"><title>func_0023DA10 0x23DA10 1240 bytes</title></rect>
 <rect x="776.03" y="499" width="5.62" height="9" fill="#3fa35a"><title>func_0023DEF0 0x23DEF0 192 bytes</title></rect>
 <rect x="781.66" y="499" width="12.19" height="9" fill="#3fa35a"><title>func_0023DFB0 0x23DFB0 416 bytes</title></rect>
@@ -3205,7 +3207,7 @@
 <rect x="701.03" y="521" width="14.30" height="9" fill="#3fa35a"><title>func_0024D4F0 0x24D4F0 488 bytes</title></rect>
 <rect x="715.56" y="521" width="3.05" height="9" fill="#3fa35a"><title>func_0024D6E0 0x24D6E0 104 bytes</title></rect>
 <rect x="718.84" y="521" width="7.97" height="9" fill="#3fa35a"><title>func_0024D750 0x24D750 272 bytes</title></rect>
-<rect x="726.81" y="521" width="35.04" height="9" fill="#4a4f57"></rect>
+<rect x="726.81" y="521" width="35.04" height="9" fill="#3fa35a"><title>func_0024D860 0x24D860 1196 bytes</title></rect>
 <rect x="761.97" y="521" width="7.03" height="9" fill="#3fa35a"><title>func_0024DD10 0x24DD10 240 bytes</title></rect>
 <rect x="769.00" y="521" width="4.10" height="9" fill="#3fa35a"><title>func_0024DE00 0x24DE00 140 bytes</title></rect>
 <rect x="773.22" y="521" width="3.05" height="9" fill="#3fa35a"><title>func_0024DE90 0x24DE90 104 bytes</title></rect>
