@@ -27,7 +27,7 @@ typedef struct unk_func_00146F80_2 {
 
 unk_func_00146F80_2 *func_00138800(unk_func_00146F80_1 *);
 void func_0014ABD0(unk_func_00146F80_1 *, f32 *);
-void func_00154B00(void *);
+void func_00154B00(void *, void *);
 void func_001553C0(f32 *, void *, f32 *);
 void func_00155DA0(void *, f32 *, f32 *);
 f32 *func_00155EE0(void *);
@@ -55,10 +55,13 @@ void func_00146F80(unk_func_00146F80_1 *arg0, void *arg1, void *arg2)
     void *a = arg0->unk_E0;
     f32 *x;
     f32 *y;
+    u32 flags;
 
     if (((arg0->unk_0C & 0x800) ? 1 : 0) != 0) {
-        func_00154B00(arg2);
-        arg0->unk_0C = updateFlags(&arg0->unk_0C);
+        func_00154B00(arg2, arg1);
+        /* The original stores the cleared flags twice. */
+        flags = updateFlags(&arg0->unk_0C);
+        arg0->unk_0C = flags;
     }
 
     x = func_00155EE0(b);

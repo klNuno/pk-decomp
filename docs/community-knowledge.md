@@ -48,3 +48,5 @@ The [orientation test](discoveries.md#-same-direction-different-tilt) comes from
 The [movement correction](discoveries.md#-when-a-movement-correction-reverses-a-step) comes from the European PS2 executable. Twelve synthetic tests cover two ways to update a position. Whether the game ever supplies a vector long enough to [reverse a step](mysteries.md#question-20) remains open.
 
 The [diagonal step](discoveries.md#-a-diagonal-step-can-travel-farther) comes from seven synthetic tests of the European PS2 movement code. A pair of quarter turns swapped the X and Y limits. [Which objects use those limits](mysteries.md#question-21) remains open.
+
+The [two inverse transforms](discoveries.md#-same-position-half-a-turn-apart) gave identical positions in eight synthetic tests of the European PS2 code. Only one updated the rotation quaternion for type 7. The immediate copy in the other routine's caller skips those four floats. [Later reads](mysteries.md#question-22) remain unverified.

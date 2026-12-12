@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- Four saved values can change a direction. [Same position, half a turn apart](#-same-position-half-a-turn-apart)
 - Each axis has its own limit. [A diagonal step can travel farther](#-a-diagonal-step-can-travel-farther)
 - A correction can stop a step or reverse it. [When a movement correction reverses a step](#-when-a-movement-correction-reverses-a-step)
 - Distance can change the tilt of an object. [Same direction, different tilt](#-same-direction-different-tilt)
@@ -197,6 +198,52 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 Same position, half a turn apart
+
+Two routines can put an object in exactly the same place and leave different answers to "which way is forward?" In one test, both produced the position (−4, −3, −2). A later direction calculation gave (1, 2, 3) with one result and (−1, −2, 3) with the other. The difference came from four numbers already in the output buffer.
+
+Status: 📖 Read in the code. Eight synthetic cases agreed in C and in a partial interpreter of the European PS2 instructions. We combined two routines for the test. The [actual caller](mysteries.md#question-22) copies only the matrix on the path we checked. We have no evidence of a visible turn in play.
+
+<details>
+<summary>Two inverse transforms, four rotation values and a test with a half turn</summary>
+
+In European `SLES_507.73`, [0x00154200](../src/text_140240/func_00154200.c) and [0x00154B00](../src/text_140240/func_00154B00.c) use the [same inverse calculation](../include/func_00154200.h). The difference is in case 7 of the jump tables at `0x003480E0` and `0x00348110`. With separate input and output buffers, both routines divide each of the first three rows by the square of its scale, transpose the resulting 3 × 3 matrix and use it to transform the negated position. Both set the output type to 8.
+
+The first routine enters case 7 at `0x00154690` and returns through `0x00154804` without writing output offsets `0x50` through `0x5F`. The second calls [0x00150C20](../src/text_140240/func_00150C20.c) at `0x00154F90` and [0x00157390](../src/text_140240/func_00157390.c) at `0x00154FA8` to extract a rotation quaternion. It saves those four floats at `0x00155134` through `0x00155144`. For type 8, [0x001553C0](../src/text_140240/func_001553C0.c) feeds those fields to [0x00157260](../src/text_140240/func_00157260.c) at `0x001556B4` to build the rotation used for a direction.
+
+To repeat the test, clear 768 bytes at `0x600000`. Use output O = `0x600000` and input I = `0x600100`. Write the integer 7 at I. For each sign s in {1, −1}, write these rows of floats at I + `0x10`, `0x20`, `0x30`, `0x40` and `0x50`, respectively.
+
+```text
+(2s,  0, 0, 0)
+( 0, 4s, 0, 0)
+( 0,  0, 8, 0)
+( 8, 12, 16, 1)
+( 2,  4, 8, 1)
+```
+
+At O + `0x50`, write either I₀ = (0, 0, 0, 1), the identity rotation, or Z = (0, 0, 1, 0), a half turn around Z. Run each inverse separately with `a0 = O` and `a1 = I`, resetting memory for each trial. For every call set `sp = 0x700000` and `ra = 0` and stop at return. Read the position at O + `0x40`. Then write (1, 2, 3) at `0x600200` and run `0x001553C0` with `a0 = 0x600220`, `a1 = O` and `a2 = 0x600200`. Read the direction at `0x600220`.
+
+| s | Initial rotation | Position from both | Direction after 0x00154200 | Direction after 0x00154B00 |
+| --- | --- | --- | --- | --- |
+| 1 | I₀ | (−4, −3, −2) | (1, 2, 3) | (1, 2, 3) |
+| 1 | Z | (−4, −3, −2) | (−1, −2, 3) | (1, 2, 3) |
+| −1 | I₀ | (4, 3, −2) | (1, 2, 3) | (−1, −2, 3) |
+| −1 | Z | (4, 3, −2) | (−1, −2, 3) | (−1, −2, 3) |
+
+After splitting the European executable, run the commands below. Inspect `build/fmatch/func_<address>/target.s` for each address.
+
+```sh
+for address in 00154200 00154B00 00150C20 00157390 001553C0 00157260 00146F80 001D62F0 001D6370; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_001D5600
+```
+
+The only direct call we found to `0x00154200` is at `0x001D56CC`. It writes to `0x70000100`. The next call at `0x001D56E0` goes to [0x001D62F0](../src/text_1c07d0/func_001D62F0.c), which calls [0x001D6370](../src/text_1c07d0/func_001D6370.c) four times to copy 64 bytes starting at `0x70000110`. The copy ends just before the quaternion at `0x70000150`. A separate [movement routine](../src/text_140240/func_00146F80.c) calls `0x00154B00` at `0x00146FD4` when bit `0x800` is set at object offset `0x0C`. The tests cover separate buffers and nonzero scales. They do not establish which types reach either call during play.
 
 </details>
 
