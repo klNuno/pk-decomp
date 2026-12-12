@@ -24,7 +24,7 @@ extern u8 D_005A8DB0[];
 extern u8 D_005A8DC0[];
 extern u8 D_005A8DD0[];
 
-void func_00193000(unk_func_00193000_2 *arg0, f32 arg1) {
+void func_00193000(f32 arg1, unk_func_00193000_2 *arg0) {
     unk_func_00193000_0 sp30;
     u8 *temp;
 
