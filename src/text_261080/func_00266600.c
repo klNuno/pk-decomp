@@ -3,7 +3,7 @@
 
 typedef struct {
     f32 unk_00, unk_04, unk_08, unk_0C, unk_10;
-    s32 unk_14;
+    s32 *unk_14;
     s32 unk_18;
     u8 unk_1C;
     u8 pad_1D[3];
@@ -19,10 +19,10 @@ extern u8 D_0035FF20;
 f32 func_00114D70(f32);
 f32 func_00115110(f32);
 void func_00167A70(f32);
-s32 func_0016BE80(s32);
-void func_0017AAD0(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+s32 func_0016BE80(void *);
+void func_0017AAD0(s32, s32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_0017C9A0(void);
-void func_00191070(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_00191070(s32, s32 *, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_001D2820(s32);
 void func_001D28B0(s32);
 f32 func_001E60E0(f32);
@@ -38,7 +38,7 @@ void func_00266600(s32 arg0) {
 
         temp0 = &D_00630D20[i];
         if (temp0->unk_18 > 0 && D_0035FF20 == temp0->unk_1C) {
-            s32 *temp14;
+            s32 **temp14;
             func_00167A70((f32)temp0->unk_18);
             D_0035FD60 = 1;
             temp14 = &temp0->unk_14;
