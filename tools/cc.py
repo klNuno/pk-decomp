@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import tempfile
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROFILES = os.path.join(ROOT, "config/mwcc_profiles.txt")
@@ -30,7 +31,7 @@ DATA_SECTIONS = (".data", ".rodata", ".sdata", ".sbss", ".bss", ".sdata2", ".sbs
 
 def profiles():
     out = {}
-    for line in open(PROFILES, encoding="utf-8"):
+    for line in Path(PROFILES).read_text(encoding="utf-8").splitlines():
         line = line.split("#", 1)[0].strip()
         if line:
             name, kit, flags = line.split(None, 2)
@@ -102,7 +103,7 @@ def jump_tables_only(elf, index):
 
 
 def prepare(obj, allow_data=False):
-    elf = Elf(open(obj, "rb").read())
+    elf = Elf(Path(obj).read_bytes())
     syms = elf.symbols()
     renames, data, tables = {}, [], []
     for i, name, s in elf.sections():
@@ -138,14 +139,17 @@ def prepare(obj, allow_data=False):
     for i, new in renames.items():
         v = elf.sh(i)
         v[0] = len(table)
-        v[8] = 4  # sh_addralign: the linker script places each function and table itself
+        # The script places the function and the first table. ld aligns subsequent
+        # tables within the same output section using their original sh_addralign.
+        if i not in tables[1:]:
+            v[8] = 4
         table += new.encode() + b"\0"
         elf.set_sh(i, v)
     st = elf.sh(elf.shstrndx)
     st[4], st[5] = len(elf.d), len(table)
     elf.set_sh(elf.shstrndx, st)
     elf.d += table
-    open(obj, "wb").write(elf.d)
+    Path(obj).write_bytes(elf.d)
     return 0
 
 

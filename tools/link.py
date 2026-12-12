@@ -54,20 +54,55 @@ def parse_chunk(path):
     return head, [tuple(f) for f in funcs]
 
 
+def table_sections(sections):
+    """Keep (size, alignment) for each jump table in linker input order."""
+    tables = {}
+    for _, name, sh in sections:
+        if name.startswith(".rodata."):
+            tables.setdefault(name[len(".rodata."):], []).append((sh[5], sh[8]))
+    return tables
+
+
+def table_span(fn, sections, blocks):
+    """Return the start, linked size (including internal padding) and retail capacity."""
+    if len(sections) != len(blocks):
+        raise ValueError(f"{fn}: jump table count differs (C {len(sections)}, retail {len(blocks)})")
+    start = end = blocks[0][0]
+    cursor = start
+    for (size, align), (addr, capacity) in zip(sections, blocks):
+        if addr != end:
+            raise ValueError(f"{fn}: its jump tables are not contiguous in the data asm")
+        if align:
+            cursor += -cursor % align
+        if cursor != addr:
+            raise ValueError(f"{fn}: jump table address 0x{cursor:X} differs from retail 0x{addr:X}")
+        if capacity is None or size > capacity:
+            raise ValueError(f"{fn}: jump table at 0x{addr:X} exceeds its known retail block")
+        cursor += size
+        end = addr + capacity
+    return start, cursor - start, end - start
+
+
+def data_blocks(paths):
+    return {name: (addr, size)
+            for path in paths
+            for name, addr, size, _ in parse_chunk(path)[1]}
+
+
 def c_functions(objs):
-    """{name: (obj, text size, jump table size or 0)} for every .text.<name> of the C objects."""
-    out, tables = {}, {}
+    """{name: (obj, text size, jump table sections)} for every .text.<name> of the C objects."""
+    out = {}
     for obj in objs:
-        elf = cc.Elf(open(obj, "rb").read())
-        for i, name, s in elf.sections():
+        with open(obj, "rb") as f:
+            sections = cc.Elf(f.read()).sections()
+        tables = table_sections(sections)
+        for i, name, s in sections:
             if name.startswith(".text."):
                 fn = name[len(".text."):]
                 if fn in out:
                     raise SystemExit(f"{fn} defined in {out[fn][0]} and {obj}")
-                out[fn] = (obj, s[5])
-            elif name.startswith(".rodata."):
-                tables[name[len(".rodata."):]] = s[5]
-    return {fn: (obj, size, tables.get(fn, 0)) for fn, (obj, size) in out.items()}
+                out[fn] = (obj, s[5], tables.get(fn, []))
+    return out
 
 
 def split(path, out_path, sect, flags, cut, build):
@@ -112,15 +147,15 @@ def main():
             if name not in cfuncs:
                 continue
             seen.add(name)
-            obj, csize, tsize = cfuncs[name]
+            obj, csize, tsections = cfuncs[name]
             if csize > size:
                 raise SystemExit(f"{name}: C is 0x{csize:X} bytes, the retail function 0x{size:X}")
             cut[name] = (f"{obj}(.text.{name})", name)
-            if tsize:
+            if tsections:
                 refs = sorted(set(JTBL.findall("".join(lines))))
                 if not refs:
                     raise SystemExit(f"{name}: C has a jump table, the retail function reads none")
-                tables[name] = (obj, tsize, refs)
+                tables[name] = (obj, tsections, refs)
         chunk = os.path.basename(path)[:-2]
         entries[chunk] = split(path, f"{ROOT}/{build}/gen/{chunk}.s", ".text", "ax", cut, build)
     # A C++ unit emits out-of-line copies of inline members (a destructor every caller inlined).
@@ -129,18 +164,12 @@ def main():
     missing = {f for f in set(cfuncs) - seen if not MANGLED.match(f)}
     if missing:
         raise SystemExit("C functions with no retail asm: " + ", ".join(sorted(missing)))
-    blocks = {}
-    for path in datas:
-        for name, addr, size, lines in parse_chunk(path)[1]:
-            blocks[name] = (addr, size)
-    for fn, (obj, tsize, refs) in tables.items():
-        span = sorted(blocks[r] for r in refs)
-        for (a, s), (b, _) in zip(span, span[1:]):
-            if a + s != b:
-                raise SystemExit(f"{fn}: its jump tables are not contiguous in the data asm")
-        start, end = span[0][0], span[-1][0] + span[-1][1]
-        if tsize > end - start:
-            raise SystemExit(f"{fn}: C jump tables are 0x{tsize:X} bytes, the retail ones 0x{end - start:X}")
+    blocks = data_blocks(datas)
+    for fn, (obj, tsections, refs) in tables.items():
+        try:
+            table_span(fn, tsections, [blocks[r] for r in refs])
+        except (KeyError, ValueError) as e:
+            raise SystemExit(f"jump table mismatch: {e}") from e
         data_cut[refs[0]] = (f"{obj}(.rodata.{fn})", None)
         for r in refs[1:]:
             data_cut[r] = (None, None)

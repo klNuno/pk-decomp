@@ -175,6 +175,13 @@ def disasm(data, addr, names):
     return rows
 
 
+def tables_match(data, span):
+    start, size, capacity = span
+    expected = retail(start, capacity)
+    return (len(data) == size and len(expected) == capacity
+            and data == expected[:size] and not any(expected[size:]))
+
+
 def cmd_diff(a):
     funcs, syms = index()
     if a.func not in funcs:
@@ -192,25 +199,34 @@ def cmd_diff(a):
     if r.returncode:
         print(("COMPILE ERROR\n" if r.returncode == 2 else "") + (r.stdout + r.stderr).strip())
         return 2
-    sections = {n: s for i, n, s in cc.Elf(open(obj, "rb").read()).sections()}
+    with open(obj, "rb") as f:
+        compiled = cc.Elf(f.read())
+    headers = compiled.sections()
+    sections = {n: s for i, n, s in headers if n.startswith(".text.")}
     if ".text." + a.func not in sections:
-        print(f"NO FUNCTION {a.func} in {a.cfile} (sections: {', '.join(n for n in sections if n.startswith('.text.'))})")
+        print(f"NO FUNCTION {a.func} in {a.cfile} (sections: {', '.join(sections)})")
         return 2
     csize = sections[".text." + a.func][5]
     # Link FUNC alone at its address; every other symbol is an absolute address from the asm.
-    defined = {n for n, v, sz, typ, bind, ndx in cc.Elf(open(obj, "rb").read()).symbols() if n and ndx}
+    defined = {n for n, v, sz, typ, bind, ndx in compiled.symbols() if n and ndx}
     ld = [f"_gp = 0x{GP:X};"]
     ld += [f"{n} = 0x{v:X};" for n, v in sorted(syms.items()) if n not in defined and "." not in n]
     ld += ["SECTIONS {", f"  .text 0x{addr:X} : {{ *(.text.{a.func}) }}"]
     table = None
-    if ".rodata." + a.func in sections:
+    tables = link.table_sections(headers).get(a.func)
+    if tables:
         # A switch jump table goes over the first retail jtbl_ block the function reads.
         lines = next(b[3] for b in link.parse_chunk(f"{ROOT}/asm/{REGION}/{chunk}.s")[1] if b[0] == a.func)
-        refs = sorted({syms[r] for r in link.JTBL.findall("".join(lines)) if r in syms})
+        refs = sorted(set(link.JTBL.findall("".join(lines))))
         if not refs:
             print(f"{a.func}: your C has a jump table, the retail function reads none (no switch here)")
             return 2
-        table = (refs[0], sections[".rodata." + a.func][5])
+        blocks = link.data_blocks(glob.glob(f"{ROOT}/asm/{REGION}/data/*.data.s"))
+        try:
+            table = link.table_span(a.func, tables, [blocks[r] for r in refs])
+        except (KeyError, ValueError) as e:
+            print(f"jump table mismatch: {e}")
+            return 1
         ld += [f"  .rodata 0x{table[0]:X} : {{ *(.rodata.{a.func}) }}"]
     ld += ["  /DISCARD/ : { *(*) }", "}"]
     script = os.path.join(work, "link.ld")
@@ -223,14 +239,20 @@ def cmd_diff(a):
             print("hint: the retail reaches that symbol with %hi/%lo, not $gp: an extern of 8 bytes or less is "
                   "small data for -sdatathreshold 8; declare it as an array (extern T x[];) or inside a struct")
         return 2
-    run([f"{CROSS}objcopy", "-O", "binary", "--only-section=.text", elf, out])
+    r = run([f"{CROSS}objcopy", "-O", "binary", "--only-section=.text", elf, out])
+    if r.returncode:
+        print("TEXT EXTRACTION ERROR\n" + r.stderr.strip())
+        return 2
     mine = open(out, "rb").read()
     target = retail(addr, size)
     pad = target[len(mine):]
     if table:
         tout = os.path.join(work, "table.bin")
-        run([f"{CROSS}objcopy", "-O", "binary", "--only-section=.rodata", elf, tout])
-        if open(tout, "rb").read() != retail(table[0], table[1]):
+        r = run([f"{CROSS}objcopy", "-O", "binary", "--only-section=.rodata", elf, tout])
+        if r.returncode:
+            print("TABLE EXTRACTION ERROR\n" + r.stderr.strip())
+            return 2
+        if not tables_match(open(tout, "rb").read(), table):
             print(f"jump table at 0x{table[0]:X} differs from the retail one (case order or count)")
             if mine == target[:len(mine)] and not any(pad):
                 return 1
