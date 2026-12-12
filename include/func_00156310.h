@@ -9,12 +9,19 @@ typedef union {
 } unk_func_00156310_0;
 
 typedef struct {
+    f32 x, y, z, w;
+} unk_func_00156310_2;
+
+typedef union {
+    unk_func_00156310_0 rows[4][4];
+    unk_func_00156310_2 vectors[4];
+    f32 matrix[4][4];
+} unk_func_00156310_3;
+
+typedef struct {
     s32 type;
     u8 pad_04[0xC];
-    union {
-        unk_func_00156310_0 rows[4][4];
-        f32 matrix[4][4];
-    } basis;
+    unk_func_00156310_3 basis;
     unk_func_00156310_0 unk_50[4];
 } unk_func_00156310_1;
 

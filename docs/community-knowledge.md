@@ -20,6 +20,8 @@ Published observations and claims about the PlayStation 2 release. The status de
 
 The Raymap preset above identifies the GameCube game as an OpenSpace title. It does not identify a PS2 object or a level for the [turn-in-place path](discoveries.md#-turning-in-place). That finding comes from the European PS2 executable. A [trace during play](mysteries.md#question-10) could connect it to a visible action.
 
+The [scale comparisons](discoveries.md#-two-ways-to-scale-an-object) also come from the European PS2 code. The GameCube preset gives no evidence about the PS2 scale threshold or [when an object changes size](mysteries.md#question-11).
+
 ## Game content
 
 | Topic | Known | Status | Source |

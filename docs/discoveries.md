@@ -16,6 +16,7 @@ Versions and engine
 - The GameCube release kept the symbols that help name functions in the PS2 executable. [The PS2 and GameCube versions share a code base](#-the-ps2-and-gamecube-versions-share-a-code-base)
 - The game's engine is mainly C, and its sound engine is C++. [The engine is mostly C, with a C++ sound engine](#-the-engine-is-mostly-c-with-a-c-sound-engine)
 - One rotation path saves and restores the position of the object it turns. [Turning in place](#-turning-in-place)
+- A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 
 Compiler and build
 
@@ -86,6 +87,38 @@ for address in 00139560 00150580 001508D0 00155EC0 00155E80 00157260; do
 done
 .venv/bin/python -I tools/fmatch.py asm func_00139560
 .venv/bin/python -I tools/fmatch.py asm func_00150BF0
+```
+
+</details>
+
+### 📖 Two ways to scale an object
+
+Imagine an object twice its usual size. Give one routine a scale of 1 and the object would return to its original size. Give the other routine the same value and it would stay twice as large. Both leave its position alone in this example.
+
+**Verification.** The European PS2 routines rebuild byte for byte. A local C test confirmed the numbers below on synthetic transforms. [Which objects use these paths in play?](mysteries.md#question-11)
+
+<details><summary>Compare the two scale operations and trace a caller</summary>
+
+Start each test with a fresh type 3 transform. Set the three diagonal entries of the upper left 3 by 3 matrix and the three scale values at offsets `0x50` through `0x58` to 2. Set the last row to (3, 4, 5, 1), the float at `0x5C` to 1 and all other matrix entries to zero. Read back the three diagonal entries and stored scales. Each cell below gives the value common to all six floats. In every test the XYZ position stayed (3, 4, 5).
+
+| Input | [Set scale at 0x00156A10](../src/text_140240/func_00156A10.c) | [Multiply scale at 0x00157000](../src/text_140240/func_00157000.c) |
+| --- | --- | --- |
+| 1 | 1 | 2 |
+| 1.00005 | 1 | 2 |
+| 1.0002 | 1.0002 | 2.0004 |
+| 3 | 3 | 6 |
+
+Both routines test whether the absolute difference from 1 is strictly below `0.0001f`. The first calls [0x00156310](../src/text_140240/func_00156310.c) in place at `0x00156A70`. Case 3 restores the identity basis and changes the type to 2. The second branches from `0x00157044` to the return at `0x001571A4`. Outside that tolerance, case 3 in each routine sets or multiplies the scale directly. The example covers type 3 only. For types 6 and 7 the first routine divides by the previous axis scales, which must be nonzero.
+
+One [caller](../src/text_180510/func_0019FC70.c) supplies (8, 8, 8) at `0x0019FD9C`. In the European executable, `0x001565B0` compares X with Y and Z. Equal components take the call at `0x00156674` with X in `f12`. This shows how the first routine gets a uniform scale. It does not show a reset during play.
+
+After splitting the European executable, run the comparisons below. Each should print `MATCH`. In the generated `build/fmatch/func_001565B0/target.s`, follow the two comparisons to the call at `0x00156674`. This intermediate function is still in assembly.
+
+```sh
+for address in 00156310 00156A10 00157000 0019FC70; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_001565B0
 ```
 
 </details>
