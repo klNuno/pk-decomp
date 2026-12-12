@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_0016AF30.h"
 
 typedef struct unk_func_0012F340_0 {
     s32 unk_00;
@@ -16,7 +16,6 @@ void func_00169A40(s32, s32 *);
 void func_00166A20(s32, s32);
 void func_00194120(s32 *, s32, s32);
 void func_00193980(s32, s16 *, s32, s32, s32);
-void func_00196020(s32, s16, s32);
 extern s32 D_0035F8D0;
 extern s32 D_0035F8D8;
 extern s16 D_00364E80[];
@@ -45,7 +44,7 @@ void func_0012F340(s32 arg0) {
     for (i = 0; i < 10; i++) {
         func_00194120(p1, 100, 1);
         func_00193980(*p1, p2, 0x30, 100, 1);
-        func_00196020(*p1, *p2, D_0035F8D8);
+        func_00196020((unk_func_0016AF30_2 *)*p1, *p2, D_0035F8D8);
         p1++;
         p2++;
     }

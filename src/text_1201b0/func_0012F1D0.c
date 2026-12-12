@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_0016AF30.h"
 
 typedef struct unk_func_0012F1D0_1 {
     u8 pad_00[0xE8];
@@ -18,16 +18,14 @@ void func_0012C4B0(void);
 void func_0012C500(void);
 f32 func_00167A50(void);
 void func_00167A70(f32);
-void func_0016AF30(s32, s32, s32);
-void func_00176550(s32);
+void func_00176550(void *);
 f32 func_00193410(void);
-void func_00196020(s32, s32, s32);
 s32 func_001BFB20(unk_func_0012F1D0_0 *);
 extern s16 D_0035F8D4;
 extern s32 D_0035F8D8;
 extern s16 D_00364E80[];
 
-void func_0012F1D0(s32 arg0, unk_func_0012F1D0_0 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_0012F1D0(s32 arg0, unk_func_0012F1D0_0 *arg1, s32 arg2, s32 arg3, unk_func_0016AF30_2 *arg4) {
     s32 flags2;
     u8 restore;
     f32 old;

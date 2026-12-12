@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- Processing a group leaves its slots occupied. [A queue with room for 64 quads](#-a-queue-with-room-for-64-quads)
 - Four saved values can change a direction. [Same position, half a turn apart](#-same-position-half-a-turn-apart)
 - Each axis has its own limit. [A diagonal step can travel farther](#-a-diagonal-step-can-travel-farther)
 - A correction can stop a step or reverse it. [When a movement correction reverses a step](#-when-a-movement-correction-reverses-a-step)
@@ -198,6 +199,44 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 A queue with room for 64 quads
+
+One path turns four corners into two triangles. Once 64 quads have used the buffer, the next one gets no space, even if the current group is empty. Processing a group moves the count to a second counter. It takes a separate reset to free the slots.
+
+Status: 📖 Read in the code. Six synthetic cases agreed in C and a partial interpreter of the European PS2 instructions. We have yet to identify [what uses these quads on screen](mysteries.md#question-23) or see a scene reach the limit. The limit applies to this buffer alone.
+
+<details>
+<summary>Four inputs, six vertices and two counters that share the limit</summary>
+
+In European `SLES_507.73`, [0x0012F1D0](../src/text_1201b0/func_0012F1D0.c) calls [0x0016AF30](../src/text_160390/func_0016AF30.c) at `0x0012F2E8`. The latter passes four points spaced 12 bytes apart to [0x0016AF60](../src/text_160390/func_0016AF60.c). Each point has three coordinates. The writer copies A, B, C, A, C, D into six 16-byte rows. [0x0016B130](../src/text_160390/func_0016B130.c) initializes 384 rows and assigns matching texture coordinates to the two triangles.
+
+At `0x0016AF80` the writer adds the current count at `0x0035FBA0` to the earlier count at `0x0035FBA4`. The unsigned comparison at `0x0016AF84` admits totals below 64. A successful call increments the current count, saves the fifth argument at `0x0035FBA8` and writes at `0x0036D490 + 96 × total`. On the path through `0x0016AEE8` to `0x0016AEFC`, the routine at `0x0016ABA0` clears the current count and transfers its old value into the earlier count. [0x0016C220](../src/text_160390/func_0016C220.c) clears both.
+
+To repeat the boundary check, give [the input structure](../include/func_0016AF30.h) four consecutive XYZ triples containing the floats 1 through 12. Set `unk_10` to the address of a pointer to the integer 37. Before each call, zero the 64 slots, set the saved integer to 17 and set the counters as below. Give `D_0035FB04` a writable object of at least `0x1E4` bytes. Call `func_0016AF30(0, &input, 0)`.
+
+| Current, earlier | Slot written | Current after | Saved integer |
+| --- | --- | --- | --- |
+| 0, 0 | 0 | 1 | 37 |
+| 63, 0 | 63 | 64 | 37 |
+| 2, 61 | 63 | 3 | 37 |
+| 64, 0 | none | 64 | 17 |
+| 1, 63 | none | 1 | 17 |
+| 0, 64 | none | 0 | 17 |
+
+The earlier count stays unchanged. Written rows start with 1, 4, 7, 1, 7 and 10. Even when full, the wrapper writes 1.0 at offset `0x1E0` of the object pointed to by `D_0035FB04` before the capacity check.
+
+After the European split, compare the C functions and inspect the counter transfer in `build/fmatch/func_0016ABA0/target.s`.
+
+```sh
+for address in 0016AF30 0016AF60 0012F1D0 0016B130 0016C220; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_0016ABA0
+```
 
 </details>
 

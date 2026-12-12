@@ -1,6 +1,6 @@
 # Open questions
 
-Twenty-two questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Twenty-three questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -35,3 +35,4 @@ Twenty-two questions about the retail builds, game rules and unused content. Eac
 - [ ] <a name="question-20"></a>20. Can a [movement correction](discoveries.md#-when-a-movement-correction-reverses-a-step) reverse a step in play? In the European PS2 build, break at `0x0013AD34` when bit `0x20` is set at `s4 + 0x08`. Save `s4`, the scene and the three floats at object offset `0x1DC`. Look for a length above one. Compare positions at `0xC0` and `0x120` before and after the call and check which position reaches the screen.
 - [ ] <a name="question-21"></a>21. Which objects use [separate movement limits for each axis](discoveries.md#-a-diagonal-step-can-travel-farther)? In the European PS2 build, break at `0x0013A8B8`. Record the scene, object in `s4`, limits at `s4 + 0x194`, transforms in `fp` and `s2`, and scale in `f20`. Compare straight and diagonal inputs with the same limits and scale. Check B at `s4 + 0x120` on return and again when the game draws the object.
 - [ ] <a name="question-22"></a>22. Does anything read the [rotation left in the output buffer](discoveries.md#-same-position-half-a-turn-apart)? In the European PS2 build, break at `0x001D56CC` when the word at `a1` is 7. After return, watch the 16 bytes at `0x70000150` until the next write. If a read occurs, record the scene, the instruction and where the values go. The immediate matrix copy stops at `0x7000014F`.
+- [ ] <a name="question-23"></a>23. Which objects use the [64-quad buffer](discoveries.md#-a-queue-with-room-for-64-quads)? In the European PS2 build, break at `0x0016AF84` when `t2` reaches 64. Record the scene, the four points and both counters. Check whether the same geometry reaches another drawing path before the reset at `0x0016C254`.

@@ -50,3 +50,5 @@ The [movement correction](discoveries.md#-when-a-movement-correction-reverses-a-
 The [diagonal step](discoveries.md#-a-diagonal-step-can-travel-farther) comes from seven synthetic tests of the European PS2 movement code. A pair of quarter turns swapped the X and Y limits. [Which objects use those limits](mysteries.md#question-21) remains open.
 
 The [two inverse transforms](discoveries.md#-same-position-half-a-turn-apart) gave identical positions in eight synthetic tests of the European PS2 code. Only one updated the rotation quaternion for type 7. The immediate copy in the other routine's caller skips those four floats. [Later reads](mysteries.md#question-22) remain unverified.
+
+The [64-quad limit](discoveries.md#-a-queue-with-room-for-64-quads) comes from the European PS2 executable. Six synthetic calls showed that a full buffer rejects another quad even with an empty current group. [Which objects use this buffer](mysteries.md#question-23) remains open.

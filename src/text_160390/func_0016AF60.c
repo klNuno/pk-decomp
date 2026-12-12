@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_0016AF30.h"
 
 typedef struct {
     f32 x;
@@ -21,7 +21,11 @@ extern u32 D_0035FBA4;
 extern s32 D_0035FBA8;
 extern unk_func_0016AF60_1 D_0036D490[];
 
-void func_0016AF60(unk_func_0016AF60_0 *arg0, unk_func_0016AF60_0 *arg1, unk_func_0016AF60_0 *arg2, unk_func_0016AF60_0 *arg3, s32 arg4) {
+void func_0016AF60(void *a, void *b, void *c, void *d, s32 arg4) {
+    unk_func_0016AF30_1 *arg0 = a;
+    unk_func_0016AF30_1 *arg1 = b;
+    unk_func_0016AF30_1 *arg2 = c;
+    unk_func_0016AF30_1 *arg3 = d;
     u32 n;
 
     n = D_0035FBA0 + D_0035FBA4;
