@@ -17,6 +17,8 @@ Versions and engine
 - The game's engine is mainly C, and its sound engine is C++. [The engine is mostly C, with a C++ sound engine](#-the-engine-is-mostly-c-with-a-c-sound-engine)
 - One rotation path saves and restores the position of the object it turns. [Turning in place](#-turning-in-place)
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
+- The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
+- A change in scale can count even when the position stays the same. [What counts as a change of position](#-what-counts-as-a-change-of-position)
 
 Compiler and build
 
@@ -119,6 +121,68 @@ for address in 00156310 00156A10 00157000 0019FC70; do
     .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_001565B0
+```
+
+</details>
+
+### 📖 Filtering a movement by axis
+
+One movement calculation can keep the X component of a step and drop its Y component. The engine first turns the displacement into another frame of reference, adjusts each component separately and turns the result again. The two turns determine which direction the adjustment affects.
+
+**Verification.** The European PS2 code matches the retail bytes. A local C test exercised the two turns and the adjustment with synthetic inputs. [Which objects use this in a level?](mysteries.md#question-12)
+
+<details><summary>Follow a step of (3, 4, 0) through four calls</summary>
+
+In [0x00146F80](../src/text_140240/func_00146F80.c), take the path with bit `0x800` clear at offset `0x0C`. [0x00155EE0](../src/text_140240/func_00155EE0.c) finds the positions of two transforms at object offsets `0x80` and `0xE0`. Subtracting the first position from the second gives the displacement. For this example, use (10, 20, 0) and (13, 24, 0).
+
+| European call site | Operation | Result |
+| --- | --- | --- |
+| `0x0014703C` | [0x001553C0](../src/text_140240/func_001553C0.c) turns the displacement a quarter turn around Z. | (-4, 3, 0) |
+| `0x00147048` | [0x0014ABD0](../src/text_140240/func_0014ABD0.c) multiplies the components by (0, 1, 1) from object offsets `0x48`, `0x4C` and `0x50`. | (0, 3, 0) |
+| `0x00147058` | The second call to 0x001553C0 turns back. | (3, 0, 0) |
+| `0x00147068` | [0x00155DA0](../src/text_140240/func_00155DA0.c) adds the displacement to the first position and writes the second. | (13, 20, 0) |
+
+To repeat the arithmetic, use a type 6 transform as the third argument of 0x00146F80. Set its first three XYZ rows to (0, 2, 0), (-2, 0, 0) and (0, 0, 2), with stored scales (2, 2, 2). [0x00156310](../src/text_140240/func_00156310.c) divides each row by its stored scale. For the second argument use type 5 with rows (0, -1, 0), (1, 0, 0) and (0, 0, 1). Both calls operate in place. The helper copies the input before writing X, so Y still uses the original X. Neither call adds a translation.
+
+The local test checked the first three results. The last row follows from the addition in the code. The example assumes nonzero scales and opposite rotations. It does not establish a world up axis, a specific character or the values used in a level.
+
+After `make split` with the European release, each comparison should print `MATCH`. Check the four call sites in `build/fmatch/func_00146F80/target.s`.
+
+```sh
+for address in 00146F80 0014ABD0 001553C0 00155DA0 00155EE0 00156310; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00146F80
+```
+
+</details>
+
+### 📖 What counts as a change of position
+
+Two transforms can describe the same position and still count as different in one engine check. The comparison looks at the transform type first. Depending on that type, it can also pick up a change in size or orientation.
+
+**Verification.** The comparison and its caller match the European executable. A local C test varied one field at a time. The effect of the result on gameplay remains unknown.
+
+<details><summary>Check which values the comparison reads</summary>
+
+At `0x0014BB00`, [0x0014BAF0](../src/text_140240/func_0014BAF0.c) passes transforms from offsets `0xE0` and `0x80` of the same object to [0x00151CC0](../src/text_140240/func_00151CC0.c). The caller inverts the result, so a return of 1 from the caller means a difference. Distinct types always compare unequal. For matching types the helper uses these rules.
+
+| Type | Values that must match |
+| --- | --- |
+| 1 | No further checks |
+| 2 | XYZ position at offsets `0x40` through `0x48` |
+| 3, 4 | XYZ scales at `0x50` through `0x58`, then XYZ position |
+| 5 through 8 | All 16 matrix floats at `0x10` through `0x4C` |
+
+The other type values return 0 from the helper. It uses floating-point equality without a tolerance. For each type from 1 through 8, start with two identical zero-filled transforms with that type set. Add 1 to just one of the 20 floats at offsets `0x10` through `0x5C` in the second copy, check the result, then restore the field. The local test covered all 160 changes with finite synthetic values. Some combinations are deliberately inconsistent with a real transform. They isolate which fields the code reads.
+
+After splitting the European executable, check both matches and the inversion at `0x0014BB0C` and `0x0014BB10` in `build/fmatch/func_0014BAF0/target.s`.
+
+```sh
+for address in 0014BAF0 00151CC0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_0014BAF0
 ```
 
 </details>
