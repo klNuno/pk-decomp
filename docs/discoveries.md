@@ -18,6 +18,7 @@ Versions and engine
 - One rotation path saves and restores the position of the object it turns. [Turning in place](#-turning-in-place)
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
+- The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - A type 8 conversion can read old stack data. [A position check reads its scratch space](#-a-position-check-reads-its-scratch-space)
 - The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
 - A change in scale can count even when the position stays the same. [What counts as a change of position](#-what-counts-as-a-change-of-position)
@@ -115,12 +116,12 @@ Start each test with a fresh type 3 transform. Set the three diagonal entries of
 
 Both routines test whether the absolute difference from 1 is strictly below `0.0001f`. The first calls [0x00156310](../src/text_140240/func_00156310.c) in place at `0x00156A70`. Case 3 restores the identity basis and changes the type to 2. The second branches from `0x00157044` to the return at `0x001571A4`. Outside that tolerance, case 3 in each routine sets or multiplies the scale directly. The example covers type 3 only. For types 6 and 7 the first routine divides by the previous axis scales, which must be nonzero.
 
-One [caller](../src/text_180510/func_0019FC70.c) supplies (8, 8, 8) at `0x0019FD9C`. In the European executable, `0x001565B0` compares X with Y and Z. Equal components take the call at `0x00156674` with X in `f12`. This shows how the first routine gets a uniform scale. It does not show a reset during play.
+One [caller](../src/text_180510/func_0019FC70.c) supplies (8, 8, 8) at `0x0019FD9C`. In the European executable, [0x001565B0](../src/text_140240/func_001565B0.c) compares X with Y and Z. Equal components take the call at `0x00156674` with X in `f12`. This shows how the first routine gets a uniform scale. It does not show a reset during play.
 
-After splitting the European executable, run the comparisons below. Each should print `MATCH`. In the generated `build/fmatch/func_001565B0/target.s`, follow the two comparisons to the call at `0x00156674`. This intermediate function is still in assembly.
+After splitting the European executable, run the comparisons below. Each should print `MATCH`. In the generated `build/fmatch/func_001565B0/target.s`, follow the two comparisons to the call at `0x00156674`.
 
 ```sh
-for address in 00156310 00156A10 00157000 0019FC70; do
+for address in 00156310 00156A10 00157000 0019FC70 001565B0; do
     .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_001565B0
@@ -160,6 +161,37 @@ done
 ```
 
 The interpreter covered only these paths and inputs. The rotation caller supplies a different starting transform from the synthetic examples. We have no trace of a visible change in play.
+
+</details>
+
+### 📖 A turn can undo a stretch
+
+Two objects can have the same size and position just before a turn, then end up different sizes. In a test with a turn of zero degrees, one transform went back to its earlier dimensions. The other kept the new ones. The difference was how the engine recorded the stretch.
+
+**Verification.** A C test and a partial interpreter of the European PS2 instructions agreed on the six states below. We chose the sequence of calls. [Does the game ever combine them this way?](mysteries.md#question-16)
+
+<details><summary>Compare two paths to the same matrix</summary>
+
+Start with two identical type 2 transforms. Set the matrix to the identity, its last row to (5, 6, 7, 1) and the four floats at offset 0x50 to 1. Use [0x001565B0](../src/text_140240/func_001565B0.c) to set both scales to (2, 3, 4). Now multiply the first by (3, 2, 1) with [0x00156DC0](../src/text_140240/func_00156DC0.c). Set the second directly to (6, 6, 4) with another call to `0x001565B0`. Finally pass each transform to [0x00150580](../src/text_140240/func_00150580.c) with angle 0 and axis (0, 0, 1).
+
+| Step | Type | First diagonal | First stored scale | Second diagonal | Second stored scale |
+| --- | --- | --- | --- | --- | --- |
+| Initial scale | 4 | (2, 3, 4) | (2, 3, 4) | (2, 3, 4) | (2, 3, 4) |
+| Stretch | 4 | (6, 6, 4) | (2, 3, 4) | (6, 6, 4) | (6, 6, 4) |
+| Zero turn | 7 | (2, 3, 4) | (2, 3, 4) | (6, 6, 4) | (6, 6, 4) |
+
+In European `SLES_507.73`, the setter writes the matrix diagonal at offsets 0x10, 0x24 and 0x38 and the stored scale at 0x50, 0x54 and 0x58 (`0x001566B8` through `0x001566E8`). The type 4 multiply at `0x00156EF4` through `0x00156F24` updates only the diagonal. The turn reads the stored factors at `0x00150740`, `0x00150770` and `0x0015079C` and applies them to the new rotation matrix. Both positions stayed (5, 6, 7).
+
+After `make split`, compare the four routines and inspect the addresses above in `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 001565B0 00156DC0 00150580 00157260; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
 
 </details>
 

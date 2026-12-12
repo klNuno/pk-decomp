@@ -28,6 +28,8 @@ The [three-axis scale test](discoveries.md#-when-three-scale-factors-become-one)
 
 The [type 8 stack read](discoveries.md#-a-position-check-reads-its-scratch-space) comes from a trace of European PS2 instructions with synthetic inputs. [Its occurrence in play](mysteries.md#question-15) remains unverified.
 
+The [stretch and turn test](discoveries.md#-a-turn-can-undo-a-stretch) compares two synthetic call sequences in the European PS2 build. We have no [level trace](mysteries.md#question-16) connecting the two operations.
+
 ## Game content
 
 | Topic | Known | Status | Source |
