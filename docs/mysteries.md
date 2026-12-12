@@ -1,6 +1,6 @@
 # Open questions
 
-Nine questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Ten questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
