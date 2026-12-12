@@ -1,6 +1,6 @@
 # Open questions
 
-Sixteen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Seventeen questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -29,3 +29,4 @@ Sixteen questions about the retail builds, game rules and unused content. Each i
 - [ ] <a name="question-14"></a>14. Does the [three-axis scale test](discoveries.md#-when-three-scale-factors-become-one) discard a difference between Y and Z in play? Break at `0x00156DC0` in the European build. Record the scene, return address, input type at `a0` and the three floats at `a1`. Look for a call to `0x00157000` at `0x00156E74` where Y and Z differ by at least 0.0001. Compare the object's scale before and after the call.
 - [ ] <a name="question-15"></a>15. Does a level send type 8 through the [position check](discoveries.md#-a-position-check-reads-its-scratch-space)? In the European PS2 build, break at `0x001564B4` with `ra` equal to `0x0014F638` or `0x0014F658`. Record the scene, both transform addresses, the four words at `s1 + 0x50` and the result of `0x0014F600`. Check whether identical inputs ever give different results.
 - [ ] <a name="question-16"></a>16. Can [a turn undo a stretch](discoveries.md#-a-turn-can-undo-a-stretch) in a level? Break at `0x00156EF4` in the European PS2 build and record the transform address in `a0`. At `0x0015071C`, look for the same address in `s0`. Compare the diagonal with the stored scale before the turn and record any visible size change.
+- [ ] <a name="question-17"></a>17. Does a level ever send an [exactly vertical Y axis](discoveries.md#-when-the-y-axis-points-straight-up) through the upright correction? In the European PS2 build, break at `0x001489EC` and record the three floats at `sp + 0x120`. If only the last is nonzero, inspect the first two rows at `s0 + 0x10` and `s0 + 0x20` at `0x00148B40`. Follow that transform to the renderer and check what appears on screen.

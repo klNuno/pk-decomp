@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- An exactly vertical Y axis can leave two rows of a matrix at zero. [When the Y axis points straight up](#-when-the-y-axis-points-straight-up)
 - A type 8 conversion can read old stack data. [A position check reads its scratch space](#-a-position-check-reads-its-scratch-space)
 - The engine can remove one component of a displacement between turns. [Filtering a movement by axis](#-filtering-a-movement-by-axis)
 - A change in scale can count even when the position stays the same. [What counts as a change of position](#-what-counts-as-a-change-of-position)
@@ -195,6 +196,40 @@ The C test used the exact sine and cosine of zero and square root of one. For th
 
 </details>
 
+### 📖 When the Y axis points straight up
+
+One routine tries to keep an object upright. If its local Y axis points straight up or down, the routine loses both horizontal axes. In a synthetic test the object kept its position, but the resulting matrix would map every point at the same local height to a single point. We have no evidence that a player sees this in a level.
+
+Status: 📖 Read in the code. Checked with three synthetic inputs on the European PS2 instructions. [Open question](mysteries.md#question-17)
+
+<details>
+<summary>How to reproduce the two zero rows</summary>
+
+The [caller](../src/text_140240/func_00149170.c) at `0x001491F0` passes three transforms to [0x001488E0](../src/text_140240/func_001488E0.c). The routine rebuilds two bases only when bit `0x1000` at object offset 8 is clear and the [position check](#-swapping-two-positions-can-change-the-answer) returns zero. The test starts just inside that branch and follows the first basis.
+
+After `make split`, expect five matches. Inspect the corresponding files at `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00149170 001488E0 00150060 00155EE0 00152040; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+In European `SLES_507.73`, start at `0x001489D4` with `sp = 0x700000` and `a0 = s0 = 0x600000`. At that address put a zeroed 96-byte [transform](../include/func_00156310.h) with type 5 in the first word. Write four floats per row. Set X at offset `0x10` to (1, 0, 0, 0), position at `0x40` to (5, 6, 7, 1) and the four values at `0x50` to 1. Use the rows below for Y and Z, with a fourth component of 0. Stop at `0x00148B40` before scaling.
+
+| Y at 0x20 | Z at 0x30 | Resulting X | Resulting Y | Divisions executed |
+| --- | --- | --- | --- | --- |
+| (0, 0, 1) | (0, -1, 0) | (0, 0, 0) | (0, 0, 0) | 0 |
+| (0, 0, -1) | (0, 1, 0) | (0, 0, 0) | (0, 0, 0) | 0 |
+| (0, 1, 0) | (0, 0, 1) | (1, 0, 0) | (0, 1, 0) | 2 |
+
+After [extracting the rows](../src/text_140240/func_00150060.c), the store at `0x001489EC` clears the vertical component of Y. If that leaves a zero vector, the branch at `0x00148A20` skips division by its length. The routine sets Z to (0, 0, 1) and takes the cross product of Y and Z to get X. A zero Y gives a zero X, so the branch at `0x00148AE4` skips the second division too. The control executes both divisions at `0x00148A30` and `0x00148AF8`.
+
+The call at `0x00148B38` [writes the rows](../src/text_140240/func_00152040.c) with the [existing position](../src/text_140240/func_00155EE0.c). In all three runs Z ended at (0, 0, 1) and the position stayed (5, 6, 7). The local interpreter covered only the instructions and exact values used here. It did not follow the second transform or the renderer.
+
+</details>
+
 ### 📖 A position check reads its scratch space
 
 When the engine checks whether an object moved, a previous call's stack data could affect the answer. This can happen when the check converts a type 8 transform. The conversion reads rotation data from its output buffer before the check has put anything there. We have no evidence that a level sends this type through the check or that a player sees a difference.
@@ -310,10 +345,10 @@ For type 2 the tolerance check requires all three absolute differences to fall s
 
 To reproduce the table, prepare two 96-byte [transforms](../include/func_00156310.h) cleared to zero. Set the type at offset 0. Put the scale (2 for type 3, 1 for type 2) at offsets `0x10`, `0x24`, `0x38`, `0x50`, `0x54` and `0x58`. Write (X, Y, Z, 1) at `0x40` and 1 at `0x5C`. Pass their addresses in `a0` and `a1` to `0x0014F600` with a valid stack and read `v0` on return. The local interpreter covered only the instructions and finite values needed here. It did not run a level.
 
-After splitting the European executable, expect five matches. Inspect the remaining caller in `build/fmatch/func_001488E0/target.s`.
+After splitting the European executable, expect six matches. Inspect the [caller](../src/text_140240/func_001488E0.c) in `build/fmatch/func_001488E0/target.s`.
 
 ```sh
-for address in 0014F600 001515B0 00151CC0 00155FF0 00156310; do
+for address in 0014F600 001515B0 00151CC0 00155FF0 00156310 001488E0; do
     .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_001488E0
