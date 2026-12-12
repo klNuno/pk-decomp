@@ -4,7 +4,7 @@
 void func_001681C0();
 s32 func_00274010();
 void func_0011CBB0();
-s32 func_001DA0C0();
+char *func_001DA0C0(char *);
 void func_001681D0();
 extern char D_0034B310[];
 extern char D_0034B318[];

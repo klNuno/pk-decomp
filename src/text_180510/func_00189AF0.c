@@ -39,8 +39,8 @@ extern u32 D_0035FDB0;
 extern unk_func_00189AF0_0 *D_0035FDDC;
 
 void memset(void *, s32, u32);
-s32 func_00273F50(char *);
-s32 func_001DA280(s32);
+char *func_00273F50(char *);
+s32 func_001DA280(char *);
 s32 func_001DA5E0(s32);
 void func_001DA550(s32, s32, s32);
 void *malloc(s32);

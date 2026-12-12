@@ -2,10 +2,10 @@
 
 void func_0010CC80();
 void func_00172C50();
-void func_001DA100();
+char *func_001DA100(char *);
 
-void func_001DA0C0(s32 arg0) {
+char *func_001DA0C0(char *path) {
     func_00172C50();
     func_0010CC80(0);
-    func_001DA100(arg0);
+    return func_001DA100(path);
 }

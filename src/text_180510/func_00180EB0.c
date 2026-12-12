@@ -1,8 +1,8 @@
 #include "common.h"
 
 void func_0011B418(char *);
-s32 func_00273F50(char *);
-s32 func_001DA280(s32);
+char *func_00273F50(char *);
+s32 func_001DA280(char *);
 s32 func_001DA5E0(s32);
 void func_001DA550(s32, s32, s32);
 s32 func_0018AC00(s32);

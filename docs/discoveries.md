@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - Processing a group leaves its slots occupied. [A queue with room for 64 quads](#-a-queue-with-room-for-64-quads)
 - Four saved values can change a direction. [Same position, half a turn apart](#-same-position-half-a-turn-apart)
 - Each axis has its own limit. [A diagonal step can travel farther](#-a-diagonal-step-can-travel-farther)
@@ -199,6 +200,40 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 Two images alternate at startup
+
+The European PS2 game picks one of five images and loads a second image common to all five choices. On the first pass through the startup loop, it asks to draw the first image 50 times and the second 30 times. One iteration skips the draw call before the first image returns. The file names suggest a blinking prompt in the selected language.
+
+Status: 📖 Read in the code. A synthetic run reproduced the call sequence. The counts measure loop iterations. [What appears on screen and how long it stays there](mysteries.md#question-24) still need an in-game check.
+
+<details>
+<summary>Five choices, two texture IDs and the skipped call at 80</summary>
+
+In European `SLES_507.73`, [0x001A5CA0](../src/text_1a0710/func_001A5CA0.c) enters this path when the word at `0x0035F530` is nonzero. It calls [0x00172F80](../src/text_160390/func_00172F80.c) with mode 0 at `0x001A5FA8`. [0x00133900](../src/text_1201b0/func_00133900.c) maps inputs 0 through 7 from `0x002843F0` to 0, 0, 1, 2, 4, 3, 0, 0. Other inputs select 0. The five names at `0x00349460` through `0x003494A0`, spaced 16 bytes apart, differ in their first letter. The shared name at `0x003494B0` has the same suffix.
+
+| Image | Loader | ID | Buffer | Modes |
+| --- | --- | --- | --- | --- |
+| Selected | [0x00175590](../src/text_160390/func_00175590.c) | `0x0035F4B4` | `0x0035FC34` | 0, 1, 3 |
+| Shared | [0x001753D0](../src/text_160390/func_001753D0.c) | `0x0035F4B8` | `0x0035FC38` | 2 |
+
+Mode 0 calls the selected loader at one of five sites from `0x0017327C` to `0x001732BC`, then the shared loader at `0x001732C8`. The [common code](../include/func_001753D0.h) requests `0x30000` bytes at a 128-byte boundary. That is 256 × 256 pixels with three bytes per pixel. The arguments to `0x00285920` include the OpenGL values for RGB (`0x1907`) and unsigned byte (`0x1401`). The calls alone cannot establish what the graphics driver displayed.
+
+For a loader check, start both IDs at −1 and both buffers at zero. Stub allocation with separate blocks of `0x30080` bytes starting one byte past a 128-byte boundary. Have [the open routine](../src/text_1c07d0/func_001DA280.c) return −1, then 7 on subsequent opens. Call the selected loader three times and the shared one once. With the ID generator assigning 10 then 11, the first failure keeps the allocation, the retry uses it and the third call skips the open. Expect two allocations, three opens and two transfers, each 127 bytes into its block. Calling [cleanup](../src/text_160390/func_00172F10.c) twice resets each ID to −1 once. The test used stand-ins for file, memory and graphics calls.
+
+For the loop check, start all three counters at zero. Return success from `0x0010AF60` with bytes 2 and 3 set to `FF FF` on reads 1 to 81 and `F7 FF` on read 82 to exit. After mode 0, the comparisons at `0x001A5FB0` and `0x001A5FD0` select mode 1 for counts 0–49 and mode 2 for 50–79. At 80, `0x001A5FF0` clears the counter. The increment at `0x001A6078` makes the next count 1. This explains why the first 50 calls need not repeat on later cycles. At `0x00175014` the draw routine selects the shared ID for a zero argument and the other ID otherwise. It skips a negative ID at `0x0017502C`. The loop exits to cleanup at `0x001A6104`.
+
+After the European split, compare the functions and inspect the ID selection in `build/fmatch/func_00175010/target.s`.
+
+```sh
+for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00175010
+```
 
 </details>
 

@@ -30,7 +30,7 @@ void func_00308600();
 char *strcpy(char *, const char *);
 void func_0011CED8();
 char *func_001DA090();
-s32 func_001DA0C0();
+char *func_001DA0C0(char *);
 void func_00307A80();
 void func_0030AC30();
 void func_00305830();

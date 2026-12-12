@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_001DA0C0();
-void func_001DA600(s32);
+char *func_001DA0C0(char *);
+s32 func_001DA600(char *);
 
-void func_001DA280(void) {
-    func_001DA600(func_001DA0C0());
+s32 func_001DA280(char *path) {
+    return func_001DA600(func_001DA0C0(path));
 }

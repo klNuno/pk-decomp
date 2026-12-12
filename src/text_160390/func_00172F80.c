@@ -1,3 +1,4 @@
+/* profile: opt_300 */
 #include "common.h"
 
 typedef struct unk_00172F80_0 {
@@ -43,17 +44,18 @@ extern s32 D_007B077C[];
 extern u8 D_007B8324[];
 extern u8 *D_007B8F58[];
 
-void func_00119548(s32);
+void func_00119548(void *);
 s32 func_00133900(void);
 void func_001749B0(char *);
 void func_00175010(s32);
 void func_001753D0(char *);
 void func_00175590(char *);
-void func_00285CC0(s32, s32);
+void func_00285CC0(s32, void *);
 
 extern char D_00349450[], D_00349460[], D_00349470[], D_00349480[];
 extern char D_00349490[], D_003494A0[], D_003494B0[];
-extern s32 D_0035F4B4, D_0035F4B8, D_0035FC34, D_0035FC38;
+extern s32 D_0035F4B4, D_0035F4B8;
+extern void *D_0035FC34, *D_0035FC38;
 
 void func_00172F80(s32 arg0) {
     func_00285CA0(1);
@@ -82,12 +84,12 @@ void func_00172F80(s32 arg0) {
     func_00285D00(1, 1, 1, 0);
     if (arg0 == 0) {
         if (D_0035F4B4 >= 0) {
-            func_00285CC0(4, (s32)&D_0035F4B4);
+            func_00285CC0(4, &D_0035F4B4);
             D_0035F4B4 = -1;
             func_00119548(D_0035FC34);
         }
         if (D_0035F4B8 >= 0) {
-            func_00285CC0(4, (s32)&D_0035F4B8);
+            func_00285CC0(4, &D_0035F4B8);
             D_0035F4B8 = -1;
             func_00119548(D_0035FC38);
         }

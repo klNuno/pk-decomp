@@ -2,19 +2,19 @@
 #include "common.h"
 
 typedef struct unk_func_0027D660_0 {
-    s32 unk_00;
+    char *unk_00;
     u8 pad_04[4];
     s32 unk_08;
     void *unk_0C;
 } unk_func_0027D660_0;
 
 s32 func_0010D8E0();
-s32 func_001DA0C0(s32);
+char *func_001DA0C0(char *);
 void func_001DA2B0(s32);
 void func_001DA2D0(s32, void *, s32);
 void func_001DA550(s32, s32, s32);
 s32 func_001DA5E0(s32);
-s32 func_001DA600(s32);
+s32 func_001DA600(char *);
 void *malloc(s32);
 void *memset(void *, s32, s32);
 extern unk_func_0027D660_0 D_0033FD30[];

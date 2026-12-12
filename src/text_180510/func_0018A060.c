@@ -5,8 +5,8 @@ typedef struct unk_func_0018A060_0 {
     s32 unk_100;
 } unk_func_0018A060_0;
 
-s32 func_00273F50(char *);
-s32 func_001DA280(s32);
+char *func_00273F50(char *);
+s32 func_001DA280(char *);
 void func_0011B418(char *);
 void func_001DA2D0(s32, s32 *, s32);
 void *malloc(u32);
