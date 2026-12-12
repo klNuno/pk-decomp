@@ -1,14 +1,12 @@
 /* profile: o0_301 */
-#include "common.h"
+#include "func_0015BF60.h"
 
 s32 *fn_p_stEvalTree(s32, s32 *, s32 *);
 u8 func_0015A7C0(s32);
 u8 func_0015A7F0(s32);
 u8 func_0015A750(s32);
 u8 func_0015A780(s32);
-u8 func_0015C100(u8, u8);
 u8 func_0015C190(u8, u8);
-u8 func_0015BF60(u8, u8);
 u8 func_0015BFF0(u8, u8);
 
 typedef union {
@@ -58,7 +56,7 @@ s32 *func_00204370(s32 arg0, s32 *arg1, s32 *arg2)
         if (temp3 > 0xF) {
             temp3 = 0;
         }
-        *arg2 = func_0015C100(temp2, temp3);
+        *arg2 = func_0015C100(temp2, temp3) & 0xFF;
         return arg1;
     case 0x90:
         arg1 = fn_p_stEvalTree(arg0, arg1, temp0.unk_00);
@@ -84,7 +82,7 @@ s32 *func_00204370(s32 arg0, s32 *arg1, s32 *arg2)
         if (temp3 > 0xF) {
             temp3 = 0;
         }
-        *arg2 = func_0015BF60(temp2, temp3);
+        *arg2 = func_0015BF60(temp2, temp3) & 0xFF;
         return arg1;
     case 0x92:
         arg1 = fn_p_stEvalTree(arg0, arg1, temp0.unk_00);

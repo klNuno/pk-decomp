@@ -1,7 +1,10 @@
-#include "common.h"
+#include "func_0028D360.h"
 
-void func_0028D360(s32, s32);
+typedef struct {
+    u32 unk_00;
+    unk_func_0028D360_0 *unk_04;
+} unk_func_002AA0C0_0;
 
-void func_002AA0C0(void *arg0) {
-    func_0028D360((*(s32 *)((u8 *)arg0 + 0)), (*(s32 *)((u8 *)arg0 + 4)));
+void func_002AA0C0(unk_func_002AA0C0_0 *arg0) {
+    func_0028D360(arg0->unk_00, arg0->unk_04);
 }

@@ -1,6 +1,6 @@
 # Open questions
 
-Twenty-nine questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirty questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -42,3 +42,4 @@ Twenty-nine questions about the retail builds, game rules and unused content. Ea
 - [ ] <a name="question-27"></a>27. When does a mesh lose its [saved bounding box](discoveries.md#-a-mesh-can-reuse-its-bounding-box)? Track one mesh pointer across frames at `0x0018BF68`. Watch the record pointer and its flag separately, then check whether the triangle list or vertices changed before the next call at `0x0018BF9C`.
 - [ ] <a name="question-28"></a>28. What do the [two banks of script slots](discoveries.md#-four-script-commands-split-each-bank-into-three-and-twenty-slots) control in play? Break at `0x002434A4` and `0x002433DC`, record the scene and bank ID, then watch which routine next reads the changed fields.
 - [ ] <a name="question-29"></a>29. What uses the [level stored at offset 0x34](discoveries.md#-the-smaller-of-two-values-sets-a-level-from-1-to-14)? Stop at `0x00168098`, record the pointer and saved pair, then watch the next read of the level after the update. Compare records on opposite sides of a power of two.
+- [ ] <a name="question-30"></a>30. Which events use the [two sign tests](discoveries.md#-one-positive-value-is-enough-but-it-takes-two-negatives)? In the European PS2 build, stop at `0x0020458C` and `0x002046BC`. Record the script position, indices and both pointers. Compare the next script branch when one pointer is null and when both records hold negative values.

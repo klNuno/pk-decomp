@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- Two script tests can both fail. [One positive value is enough but it takes two negatives](#-one-positive-value-is-enough-but-it-takes-two-negatives)
 - The game scans 400 slots and preserves some old levels. [The smaller of two values sets a level from 1 to 14](#-the-smaller-of-two-values-sets-a-level-from-1-to-14)
 - Scripts can reset twenty slots without touching the first three. [Four script commands split each bank into three and twenty slots](#-four-script-commands-split-each-bank-into-three-and-twenty-slots)
 - The game keeps the six extreme coordinates of indexed vertices. [A mesh can reuse its bounding box](#-a-mesh-can-reuse-its-bounding-box)
@@ -238,6 +239,32 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
+```
+
+</details>
+
+### 📖 One positive value is enough but it takes two negatives
+
+Two script commands test the same pair of records. If one record is missing and the other holds +2, command `0x8F` succeeds. Change +2 to -2 and both commands fail. Command `0x91` needs a negative value in each record. A zero paired with a negative also leaves both tests false.
+
+Status: 📖 Checked in the European executable and with synthetic pairs. [Which events use these tests](mysteries.md#question-30) and what the values represent remain unknown.
+
+<details>
+<summary>Follow the two script calls and check all 25 pairs</summary>
+
+The [script evaluator](../src/text_200eb0/func_00204370.c) takes the low byte of each of two arguments as an unsigned index and replaces any index above 15 with zero. It calls the [positive test](../src/text_140240/func_0015C100.c) at `0x0020458C` or the [negative test](../src/text_140240/func_0015BF60.c) at `0x002046BC`. Each result passes through a mask of `0xFF` before the evaluator stores it.
+
+Both tests look up pointers at `0x00367B20` and `0x00367B60` plus the same displacement, row times `0x104` plus column times four. The [pair setter](../src/text_140240/func_0015C2A0.c) writes both locations. For each present record the tests can read a signed word at [offset 0x18](../include/func_0015BF60.h). The branches at `0x0015C148` and `0x0015C15C` accept either positive word. At `0x0015BFA8` and `0x0015BFC4`, both negative comparisons must succeed.
+
+To repeat the check, give each table 16 rows and use row 15, column 15. Independently set each pointer to null or to a record holding -2, -1, 0 or +2. Across the 25 ordered pairs, `0x8F` returned one for nine pairs and `0x91` for four. The other twelve pairs gave two zeroes. This checks the helpers directly, without running a game script.
+
+After the European split, compare the four functions and read the branches in each `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00204370 0015C100 0015BF60 0015C2A0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
 ```
 
 </details>
