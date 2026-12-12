@@ -19,6 +19,7 @@ Versions and engine
 - A scale factor of 1 can undo an earlier change in size. [Two ways to scale an object](#-two-ways-to-scale-an-object)
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
+- Each axis has its own limit. [A diagonal step can travel farther](#-a-diagonal-step-can-travel-farther)
 - A correction can stop a step or reverse it. [When a movement correction reverses a step](#-when-a-movement-correction-reverses-a-step)
 - Distance can change the tilt of an object. [Same direction, different tilt](#-same-direction-different-tilt)
 - One height update ignores the previous height at its destination. [Which height starts the arc](#-which-height-starts-the-arc)
@@ -196,6 +197,47 @@ done
 ```
 
 The C test used the exact sine and cosine of zero and square root of one. For the turn, the interpreter started at `0x0015071C` with the transform in `s0`, `f20` set to 1 and `f21` through `f23` set to 0. It supplied the identity matrix at `sp + 0x50` for the return from [0x00157260](../src/text_140240/func_00157260.c) and stopped at `0x001508A0`. Neither test establishes a visible change in a level.
+
+</details>
+
+### 📖 A diagonal step can travel farther
+
+With a limit of one unit on each axis, a straight step stopped after one unit. A diagonal step reached one unit along X and another along Y, about 1.41 units in total. Turning the axes also changed which direction allowed the longer step when the limits differed.
+
+Status: 📖 Read in the code. Seven synthetic inputs gave the same positions in C and in a partial interpreter of the European PS2 instructions. We have no [gameplay trace](mysteries.md#question-21) identifying the objects that use this rule or showing a speed advantage for the player.
+
+<details>
+<summary>How to reproduce the axis limits and swap X and Y</summary>
+
+In European `SLES_507.73`, [0x001472C0](../src/text_140240/func_001472C0.c) takes two positions A and B at object offsets `0xC0` and `0x120` through [0x00155EE0](../src/text_140240/func_00155EE0.c). At `0x00147388`, [0x001553C0](../src/text_140240/func_001553C0.c) transforms B − A using the incoming `a2`. Three calls to [0x00138800](../src/text_1201b0/func_00138800.c) return the object address plus `0x170`. The limits start another `0x24` bytes into that block.
+
+The comparisons at `0x00147438`, `0x001474B4` and `0x00147530` use the absolute X, Y and Z components. For the nonnegative limits and scales below, each component keeps its sign and stops at its own limit times the scale in `f12`. The call at `0x00147590` applies the incoming `a1` transform. At `0x001475A0`, [0x00155DA0](../src/text_140240/func_00155DA0.c) adds the result to A and writes B.
+
+For each row, clear 768 bytes at `a0 = 0x600000`. Set `sp = 0x700000`, `ra = 0`, `a1 = a0 + 0x240` and `a2 = a0 + 0x2A0`. Write the integer 2 at object offsets `0x0C`, `0x80` and `0xE0`. This leaves bit `0x800` clear and skips the call to `0x00154B00`. Write triples of floats A = (10, 20, 30), B and the limits at `0xC0`, `0x120` and `0x194` respectively.
+
+Write the type as an integer at both `a1` and `a2`. Type 2 leaves the displacement unchanged. For type 5, write the three rows (0, 1, 0), (-1, 0, 0), (0, 0, 1) at offsets `0x10`, `0x20`, `0x30` from `a2`. At the same offsets from `a1`, use (0, -1, 0), (1, 0, 0), (0, 0, 1). Run from `0x001472C0` to return.
+
+| B before | Limits | Scale in f12 | Type | B after |
+| --- | --- | --- | --- | --- |
+| (14, 20, 30) | (1, 1, 1) | 1 | 2 | (11, 20, 30) |
+| (14, 24, 30) | (1, 1, 1) | 1 | 2 | (11, 21, 30) |
+| (14, 24, 30) | (1, 2, 1) | 1 | 2 | (11, 22, 30) |
+| (14, 24, 30) | (1, 2, 1) | 1 | 5 | (12, 21, 30) |
+| (6, 24, 29.5) | (1, 2, 1) | 2 | 2 | (8, 24, 29.5) |
+| (14, 24, 34) | (1, 2, 3) | 0 | 2 | (10, 20, 30) |
+| (9, 18, 24) | (1, 2, 3) | 1 | 2 | (9, 18, 27) |
+
+To compare the code and inspect the caller after splitting the European executable, run these commands and open `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 001472C0 00155EE0 001553C0 00138800 00155DA0 0014ADD0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00139B70
+```
+
+At `0x0013A8A0` the caller tests bit `0x200` at object offset `0x08`. If set, it calls the limiter at `0x0013A8B8`. Both paths reach [0x0014ADD0](../src/text_140240/func_0014ADD0.c) at `0x0013A8C4` with the same object and `f20` as the divisor. The zero-scale test stops before that division.
 
 </details>
 

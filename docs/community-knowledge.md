@@ -46,3 +46,5 @@ The [height calculation](discoveries.md#-which-height-starts-the-arc) comes from
 The [orientation test](discoveries.md#-same-direction-different-tilt) comes from the European PS2 executable. Five synthetic cases show when the routine replaces its input Z axis. A [visible effect in play](mysteries.md#question-19) remains unconfirmed.
 
 The [movement correction](discoveries.md#-when-a-movement-correction-reverses-a-step) comes from the European PS2 executable. Twelve synthetic tests cover two ways to update a position. Whether the game ever supplies a vector long enough to [reverse a step](mysteries.md#question-20) remains open.
+
+The [diagonal step](discoveries.md#-a-diagonal-step-can-travel-farther) comes from seven synthetic tests of the European PS2 movement code. A pair of quarter turns swapped the X and Y limits. [Which objects use those limits](mysteries.md#question-21) remains open.
