@@ -219,3 +219,4 @@ func_002EBC20 = 0x2EBC20; // type:func  separate function after the tail jump of
 func_002EC970 = 0x2EC970; // type:func  separate function after the tail jump of func_002EC950
 func_002ED3C0 = 0x2ED3C0; // type:func  separate function after the tail jump of func_002ED390
 __floatdisf = 0x1241E8; // type:func  s64-to-float runtime, MWCC emits this call for an (f32) cast of an s64 and the game calls 0x1241E8 at those sites
+__udivdi3 = 0x124990; // type:func  MWCC emits __udivdi3 for u64 division at 0x19D1F8. The callee divides unsigned 64-bit operands and returns the quotient in v0.
