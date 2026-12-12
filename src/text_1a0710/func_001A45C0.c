@@ -1,16 +1,11 @@
 /* profile: o0_301 */
-#include "common.h"
+#include "func_001A4190.h"
 
-typedef struct {
-    u8 pad_00[4];
-    s32 unk_04;
-} unk_func_001A45C0_0;
+u8 func_001A4310(void *);
+u8 func_001A45A0(void *);
+void func_001A4520(void *, u8);
 
-u8 func_001A4310(s32);
-u8 func_001A45A0(s32);
-void func_001A4520(s32, u8);
-
-void func_001A45C0(unk_func_001A45C0_0 *arg0, u8 arg1) {
+void func_001A45C0(unk_func_001A4190_0 *arg0, u8 arg1) {
     s32 temp;
 
     temp = arg1 + func_001A4310(arg0->unk_04);

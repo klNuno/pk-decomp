@@ -1,8 +1,8 @@
 /* profile: o0 */
-#include "common.h"
+#include "func_001A4190.h"
 
-void func_001A41C0(s32);
+u8 func_001A41C0(void *);
 
-void func_001A4190(void *arg0) {
-    func_001A41C0((*(s32 *)((u8 *)arg0 + 4)));
+u8 func_001A4190(unk_func_001A4190_0 *arg0) {
+    return func_001A41C0(arg0->unk_04);
 }

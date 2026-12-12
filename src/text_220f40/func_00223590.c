@@ -1,31 +1,21 @@
 /* profile: o0_301 */
-#include "common.h"
+#include "eval.h"
+#include "func_001A4190.h"
 
-typedef struct unk_func_00223590_0 {
-    union {
-        s32 unk_00;
-        f32 unk_00_f32;
-    } unk_00;
-    u8 pad_04[8];
-    s32 unk_0C;
-} unk_func_00223590_0;
-
-s32 *fn_p_stEvalTree(s32, s32 *, unk_func_00223590_0 *);
 s32 func_0019D550(f32);
-void func_001A45C0(s32, u8);
 
-s32 *func_00223590(s32 arg0, s32 *arg1, s32 arg2) {
-    unk_func_00223590_0 sp30;
-    s32 var_s0;
-    u8 var_s1;
+s32 *func_00223590(s32 arg0, s32 *arg1, void *arg2) {
+    Result input;
+    s32 amount;
+    u8 value;
 
-    arg1 = fn_p_stEvalTree(arg0, arg1, &sp30);
-    if (sp30.unk_0C == 8) {
-        var_s0 = func_0019D550(sp30.unk_00.unk_00_f32);
+    arg1 = fn_p_stEvalTree(arg0, arg1, &input);
+    if (input.type == 8) {
+        amount = func_0019D550(input.value.f);
     } else {
-        var_s0 = sp30.unk_00.unk_00;
+        amount = input.value.i;
     }
-    var_s1 = var_s0;
-    func_001A45C0(arg2, var_s1);
+    value = amount;
+    func_001A45C0(arg2, value);
     return arg1;
 }

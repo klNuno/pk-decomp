@@ -14,6 +14,7 @@ typedef struct {
     union {
         f32 f;
         s32 i;
+        s8 byte;
         Vec v;
         void *object;
     } value;
