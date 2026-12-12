@@ -60,3 +60,5 @@ The [startup rectangle](discoveries.md#-both-startup-images-use-the-same-rectang
 The [8 × 16 character copier](discoveries.md#-the-text-routine-skips-its-character-copier) has one direct call site in the European executable. A constant zero return skips it. [Visible text from the other path](mysteries.md#question-26) still needs an in-game check.
 
 The [mesh bounds](discoveries.md#-a-mesh-can-reuse-its-bounding-box) come from triangle indices in the European PS2 executable. Synthetic tests confirmed that an unreferenced vertex left the box unchanged. [When the game recalculates those bounds](mysteries.md#question-27) remains open.
+
+The [four script commands](discoveries.md#-four-script-commands-split-each-bank-into-three-and-twenty-slots) have distinct write patterns in the European PS2 executable. Synthetic inputs confirmed which bytes change. [Their effect during play](mysteries.md#question-28) remains open.

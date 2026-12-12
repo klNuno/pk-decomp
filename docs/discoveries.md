@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- Scripts can reset twenty slots without touching the first three. [Four script commands split each bank into three and twenty slots](#-four-script-commands-split-each-bank-into-three-and-twenty-slots)
 - The game keeps the six extreme coordinates of indexed vertices. [A mesh can reuse its bounding box](#-a-mesh-can-reuse-its-bounding-box)
 - The European build bypasses an 8 × 16 copy loop. [The text routine skips its character copier](#-the-text-routine-skips-its-character-copier)
 - The drawing calls use the same six points for either image. [Both startup images use the same rectangle](#-both-startup-images-use-the-same-rectangle)
@@ -236,6 +237,39 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
+```
+
+</details>
+
+### 📖 Four script commands split each bank into three and twenty slots
+
+A script can reset twenty slots and leave the first three intact. Another command writes the same value into those first three without touching the other twenty. Both operations have a version that acts on a single bank and another that updates both banks even when their flags are off.
+
+Status: 📖 Checked in the European executable and with synthetic inputs. We have yet to identify [what these slots control in play](mysteries.md#question-28).
+
+<details>
+<summary>How to trace the four commands and compare the bytes they change</summary>
+
+The [script dispatcher](../src/text_240fa0/func_002432C0.c) takes the command from two words before its input pointer. Commands `0x2D1` and `0x2D6` evaluate one selector as an unsigned byte. Values above 15 fall back to entry zero. The [lookup table](../include/func_00160510.h) starts at `0x00367AC0` with a stride of `0x104` bytes on PS2. Its first field points to an object whose signed halfword at offset 2 selects the bank. A null pointer or a zero flag in the array at `0x0035F9F0` stops the write. These routines assume the bank ID is valid. The selector check does not enforce that assumption.
+
+| Command | Call site | Relay | Destination |
+| --- | --- | --- | --- |
+| `0x2D1` | `0x002434A4` | [0015B350](../src/text_140240/func_0015B350.c) | [Write three slots in one bank](../src/text_160390/func_001605B0.c) |
+| `0x2D2` | `0x002434BC` | [0015B340](../src/text_140240/func_0015B340.c) | [Write three slots in both banks](../src/text_160390/func_00160510.c) |
+| `0x2D6` | `0x002433DC` | [0015B450](../src/text_140240/func_0015B450.c) | [Reset twenty slots in one bank](../src/text_160390/func_00160D30.c) |
+| `0x2D7` | `0x002433EC` | [0015B440](../src/text_140240/func_0015B440.c) | [Reset twenty slots in both banks](../src/text_160390/func_00160C90.c) |
+
+The two banks start at `0x00369280` and occupy `0x33C` bytes each. Each slot spans 36 bytes. The first pair of commands copies the word at `0x005AB800` to offset 4 of slots 0 through 2. The second pair starts at bank offset `0x6C`. In each remaining slot it clears five words at offsets `0, 4, 0xC, 0x14, 0x1C` and three individual bytes at `8, 0x10, 0x18`. Other bytes retain their values.
+
+To repeat the 24 synthetic cases, fill both banks with byte `0x55` before each call and use `0x12345678` for the copied word. Map selectors 0 and 15 to objects with bank IDs 0 and 1 respectively. Leave selector 1 null. For each command, stub the evaluator to return 0, 15, 16, −1 and 1 with both flags set, then 15 with both flags cleared. Compare all 1,656 bytes after each call. The single-bank commands changed banks 0, 1, 0 and 0 in the first four cases and left both unchanged in the last two. The other commands never called the evaluator and changed both banks in all six cases.
+
+After the European split, compare the nine functions and inspect the calls in `build/fmatch/func_002432C0/target.s`.
+
+```sh
+for address in 002432C0 0015B350 001605B0 0015B340 00160510 0015B450 00160D30 0015B440 00160C90; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
 ```
 
 </details>
