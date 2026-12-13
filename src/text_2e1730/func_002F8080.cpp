@@ -1,16 +1,7 @@
-#include "common.h"
-
-class unk_func_002F8080_0 {
-public:
-    u8 pad_00[4];
-    virtual void unk_vf08();
-    virtual void unk_vf0C();
-    virtual void unk_vf10(s32);
-};
+#include "func_00309510.h"
 
 extern "C" {
-extern unk_func_002F8080_0 *D_0036071C;
-void func_0030A440(...);
+void func_0030A440(void *);
 
 void func_002F8080(void) {
     if (D_0036071C != 0) {

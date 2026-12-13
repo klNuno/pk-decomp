@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A short read can leave the end flag clear](#-a-short-read-can-leave-the-end-flag-clear).
 - [A missing slot returns zero but an invalid ID leaves the output alone](#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone).
 - [Three trees travel with one record](#-three-trees-travel-with-one-record). Each copy resets its starting pointer.
 - A repeat lookup skips insertion and returns the original value address. [A repeated key keeps its first entry](#-a-repeated-key-keeps-its-first-entry)
@@ -306,6 +307,37 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A short read can leave the end flag clear
+
+Request three four-byte items from a ten-byte range. The reader can return two items and leave the end flag clear because two bytes remain. With an eight-byte range it returns the same count and sets the flag. Whether [any game file hits this boundary](mysteries.md#question-38) remains open.
+
+<details>
+<summary>Trace the item count and the optional flag in the European build</summary>
+
+On the eight-byte allocation path in [the setup code](../src/text_2e1730/func_002F8950.cpp), the call at `0x002F8B6C` passes the object at offset `0x70` to [the wrapper constructor](../src/text_3017a0/func_003079A0.c). The wrapper table at `0x0035EF90` points to [the callback](../src/text_3017a0/func_003078A0.cpp) at offset 8. For the receiver [constructed earlier](../src/text_3017a0/func_00309510.cpp) at the call at `0x002F8AF0`, the table at `0x0035F050` supplies these two methods.
+
+- At `0x003078DC`, the callback calls [the reader](../src/text_3017a0/func_00309400.cpp) through offset 12. It passes the item size as an unsigned halfword and the requested count as a word. When the request exceeds the remaining range, the reader rounds down to whole items. It advances by the size times the count actually returned.
+- If the fourth argument points to an output, the call at `0x003078F8` uses offset 8. [The test](../src/text_3017a0/func_003092F0.c) compares the new position with the limit as unsigned words. The callback writes 0 or 1, then replaces the requested count at `0x00307920` if it changed.
+
+After splitting the European executable, check the callback and both tables.
+
+```sh
+.venv/bin/python -I tools/fmatch.py diff func_003078A0 src/text_3017a0/func_003078A0.cpp || exit 1
+.venv/bin/python -I tools/fmatch.py asm func_003078A0 || exit 1
+.venv/bin/python -I - <<'PY'
+from pathlib import Path
+from struct import unpack_from
+exe = Path("extract/eu/SLES_507.73").read_bytes()
+assert unpack_from("<II", exe, 0x25F018) == (0x3078A0, 0x307940)
+assert unpack_from("<II", exe, 0x25F0D8) == (0x3092F0, 0x309400)
+print("Four table entries verified")
+PY
+```
+
+A host test connected the callback to both methods through simulated dispatch. The underlying stream supplied every whole item requested. Starting at zero, the test covered limits 0 through 16, requests of 0 through 5 four-byte items and both choices of flag output (204 cases). The example assumes a valid position and no arithmetic overflow. The table entries establish a possible call path. No gameplay trace was recorded.
 
 </details>
 

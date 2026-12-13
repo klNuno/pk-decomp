@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+A [short read](discoveries.md#-a-short-read-can-leave-the-end-flag-clear) left the end flag clear in a synthetic ten-byte range. [Occurrence in game files](mysteries.md#question-38) remains unverified.
+
 The European PS2 [128-entry reader](discoveries.md#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone) maps 54 IDs to stored values and clears the output for 74 others. Four out-of-range tests left the output unchanged. [Usage during play](mysteries.md#question-37) remains open.
 
 The European PS2 [record insertion](discoveries.md#-three-trees-travel-with-one-record) copies three trees. Synthetic checks covered empty and populated trees with a substitute for one recursive helper. The [events that populate them](mysteries.md#question-36) remain unknown.

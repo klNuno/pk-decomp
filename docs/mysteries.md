@@ -1,6 +1,6 @@
 # Open questions
 
-Thirty-seven questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirty-eight questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -50,3 +50,4 @@ Thirty-seven questions about the retail builds, game rules and unused content. E
 - [ ] <a name="question-35"></a>35. Which sound data uses [the same key twice](discoveries.md#-a-repeated-key-keeps-its-first-entry)? Break at `0x00300EDC` in the European build. Record the scene, the result pointer at `sp + 0x80` and the flag at `sp + 0x84`. For a repeated pointer with flag 0, compare the key at node offset `0x0C` with the earlier request and check whether the value at `0x10` changed between calls.
 - [ ] <a name="question-36"></a>36. Which game events create a [record with three trees](discoveries.md#-three-trees-travel-with-one-record)? Stop at `0x002F3CB4` and record the scene, caller and three root pointers at offsets `0x08`, `0x18` and `0x28` from `s1`. Trace the first read of each copied tree after insertion.
 - [ ] <a name="question-37"></a>37. Which scenes use the [128-entry reader](discoveries.md#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone)? Break at `0x002C1D30` in the European build. Record the caller, the ID in `a0` and the output at `a1` before and after the call. Check whether any ID falls outside 0 through 127 before attributing a retained value to this path.
+- [ ] <a name="question-38"></a>38. Does any file produce a [short read with the end flag clear](discoveries.md#-a-short-read-can-leave-the-end-flag-clear)? Break at `0x003078DC` and record item size, count, position and limit. Check the returned count at `0x003078E8` and the optional flag before `0x00307914`. Identify the file and scene before attributing a visible effect to this path.

@@ -13,7 +13,9 @@ void func_00307A00();
 void func_00307A60();
 void func_00308B80();
 
-void func_0030A440(unk_func_0030A440_0 *arg0) {
+void func_0030A440(void *storage) {
+    unk_func_0030A440_0 *arg0 = storage;
+
     if (arg0->unk_48 != 0) {
         func_00308BE0(arg0->unk_48);
     }

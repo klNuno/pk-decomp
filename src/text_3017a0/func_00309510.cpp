@@ -1,10 +1,4 @@
-#include "common.h"
-
-class unk_func_00309510_2 {
-public:
-    virtual void unk_vf08();
-    virtual s32 unk_vf0C();
-};
+#include "func_00309510.h"
 
 typedef struct unk_func_00309510_1 {
     void *unk_00;
@@ -14,7 +8,7 @@ typedef struct unk_func_00309510_1 {
 typedef struct unk_func_00309510_0 {
     unk_func_00309510_1 *unk_00;
     void *unk_04;
-    unk_func_00309510_2 **unk_08;
+    unk_Q_0 *unk_08;
     s32 unk_0C;
     s32 unk_10;
     s32 unk_14;
@@ -29,7 +23,7 @@ extern u8 D_0035F050[];
 extern u8 D_0035F06C[];
 extern u8 D_0035F120[];
 
-unk_func_00309510_0 *func_00309510(unk_func_00309510_0 *volatile arg0, s32 arg1, unk_func_00309510_2 **arg2, s32 arg3) {
+unk_func_00309510_0 *func_00309510(unk_func_00309510_0 *volatile arg0, s32 arg1, unk_Q_0 *arg2, s32 arg3) {
     unk_func_00309510_0 *p;
 
     if ((s16)arg1) {
@@ -49,7 +43,7 @@ unk_func_00309510_0 *func_00309510(unk_func_00309510_0 *volatile arg0, s32 arg1,
     arg0->unk_0C = arg3;
     arg0->unk_10 = 0;
     arg0->unk_14 = 0;
-    arg0->unk_14 = (*arg0->unk_08)->unk_vf0C();
+    arg0->unk_14 = arg0->unk_08->unk_00->unk_vf0C();
     return arg0;
 }
 
