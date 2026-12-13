@@ -1,6 +1,6 @@
 # Open questions
 
-Fifty-six questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifty-seven questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -97,3 +97,4 @@ Fifty-six questions about the retail builds, game rules and unused content. Each
 ## Saved vector values
 
 - [ ] <a name="question-56"></a>56. Does [slot 13](discoveries.md#-slot-13-saves-z-outside-the-vector) use values saved by slot 50 in play? Watch writes to `0x00360218` and both saved floats from `0x00633308`. Check for a call at `0x0025D53C` before the flag clears and log any record returned at `0x0025F8A0`.
+- [ ] <a name="question-57"></a>57. Which routines read [the first vector saved by slot 16](discoveries.md#-slot-16-keeps-the-first-vector-while-replacing-its-duplicate) in play? Break at `0x00261F64` and, for a nonzero return pointer, watch the three floats at offset `0x20` until the record is reused.

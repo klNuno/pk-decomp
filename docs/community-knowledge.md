@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+[Slot 16](discoveries.md#-slot-16-keeps-the-first-vector-while-replacing-its-duplicate) keeps the first vector at record offset `0x20` while a helper rewrites its duplicate. [What uses that copy in play](mysteries.md#question-57) remains open.
+
 [Slot 13](discoveries.md#-slot-13-saves-z-outside-the-vector) keeps the original Z outside the flattened vector. A second field can hold a value saved by slot 50. [Their use together](mysteries.md#question-56) remains unconfirmed in play.
 
 Dispatch slot 65 passes [a fixed second vector](discoveries.md#-type-12-replaces-a-copy-of-the-second-vector) to the type 12 record writer. [The scenes that use it](mysteries.md#question-55) remain unknown.

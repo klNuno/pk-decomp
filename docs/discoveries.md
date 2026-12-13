@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Slot 16 keeps the first vector while replacing its duplicate](#-slot-16-keeps-the-first-vector-while-replacing-its-duplicate).
 - [Slot 13 saves Z outside the vector](#-slot-13-saves-z-outside-the-vector).
 - [Type 12 replaces a copy of the second vector](#-type-12-replaces-a-copy-of-the-second-vector).
 - [Error registration stops when the counter is already 255](#-error-registration-stops-when-the-counter-is-already-255).
@@ -326,6 +327,44 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Slot 16 keeps the first vector while replacing its duplicate
+
+[Slot 16](../src/text_261080/func_00261F00.c) copies the second vector first, then passes both vectors in their original order. On success the record initially holds two copies of the first vector. A helper replaces one of them with a vector calculated from the second input. [What reads the remaining copy in play?](mysteries.md#question-57)
+
+<details>
+<summary>Distinguish the two stack addresses from the four record fields</summary>
+
+After splitting the European executable, run these commands from the repository root.
+
+```sh
+grep '0034EA20' asm/eu/data/data_324580.data.s
+grep -E '0025CE(10|14|18|20|24)|0025D5(C0|C4|C8|CC|D0)|002591(8C|94|9C)|002592(4C|60|74|78|7C|80)' asm/eu/text_240fa0.s
+for unit in func_00261F00 func_00266E40 func_002674B0
+do
+    .venv/bin/python -I tools/fmatch.py diff "$unit" "src/text_261080/$unit.c"
+    .venv/bin/python -I tools/fmatch.py asm "$unit"
+done
+grep -E '00261F04|00261F14|00261F18|00261F20|00261F28|00261F2C|00261F30|00261F34|00261F38|00261F3C|00261F40|00261F44|00261F48|00261F4C|00261F50|00261F54|00261F58|00261F5C|00261F60|00261F64|00261F78|00261F80|00261F84|00261F88|00261F90|00261FA4|00261FA8|00261FAC|00261FB0' build/fmatch/func_00261F00/target.s
+grep -E '00266ED0|00266EE8|00266F28|00266F30|00266F38|00266F40|00266F48|00266F54|00266F5C|00266F64|00266F6C|00266FCC|00266FD0|00267338|00267450|00267458|00267460|00267464|00267468|0026746C' build/fmatch/func_00266E40/target.s
+grep -E '002674D4|002674E8|002674F8' build/fmatch/func_002674B0/target.s
+```
+
+In the European executable, table entry `0x0034E9E0 + 16 × 4` points to `0x0025D5C0`. Follow the call at `0x0025D5CC`. First, `a2` points to `sp + 0x30` for the three floats read through `a1`. Only after the last store does `a1` change to `sp + 0x20` for the three floats read through `a0`.
+
+At `0x00261F5C` the [writer](../src/text_261080/func_00266E40.c) receives type `0x2201C700`, the first copy in `a1`, the second in `a2`, the input word in `a3`, the input float and two copies of the value at `0x00633308`. The top nibble is 2, so the call at `0x00267468` runs on success. Its three pointers refer to the following [record](../include/func_00266D90.h) fields.
+
+| Record offset | Before the helper | After the helper returns |
+| --- | --- | --- |
+| `0x30` | Second vector | Unchanged input |
+| `0x10` | First vector | First output, stores at `0x0025924C`, `0x00259260` and `0x00259274` |
+| `0x40` | Output destination | Second output, stores from `0x00259278` through `0x00259280` |
+
+The copy at record offset `0x20` stays intact. The helper receives no pointer to it. If the [slot search](../src/text_261080/func_002674B0.c) fails at capacity, the writer returns null before these copies and the branch at `0x00261F64` skips the remaining stores.
+
+For a host test, start with an empty table, input float 2 and vectors (2, 2, 3) and (4, −5, 9). Set the floats at `0x00633308` and `0x0063330C` to 5 and 11. Set those at `0x006332F8` and `0x006332FC` to 20 and 30. Replace `0x00127318` and `0x001273A8` with functions returning zero. Have `0x00259170` check its three pointers and write distinct markers to the two outputs. Expect (2, 2, 3) at `0x20`, 5 at both `0x54` and `0x58`, (11 − 5) / 2 at both `0x64` and `0x60`, 20 at `0x74` and −(30 − 20) / 2 at `0x68`. The markers test destinations only. This simulation does not reproduce the helper's arithmetic, test division by zero or identify a scene.
 
 </details>
 
