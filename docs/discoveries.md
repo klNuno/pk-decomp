@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Three index formats share one copy size](#-three-index-formats-share-one-copy-size).
 - [One script command clears every record](#-one-script-command-clears-every-record).
 - [Reversing a pair selects the same cell](#-reversing-a-pair-selects-the-same-cell).
 - [Only the last release signals the semaphore](#-only-the-last-release-signals-the-semaphore).
@@ -310,6 +311,40 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Three index formats share one copy size
+
+When the game queues a drawing command with three indices, it copies 12 bytes for all three formats below. On replay, the smallest format uses only the first three bytes. We have yet to identify [which scenes use each format](mysteries.md#question-42) or see the result on screen.
+
+<details>
+<summary>Compare the queued copy with the three index loops in the European build</summary>
+
+The entries at `0x0034079C` and `0x0034010C` point to [the queue writer](../src/text_2a1120/func_002A5D20.c) and [the index reader](../src/text_2810d0/func_00286360.c). The writer multiplies the count by four at `0x002A5DE0` for these formats. It calls [the copy routine](../src/text_2810d0/func_0029DB20.c) and stores the returned pointer at offset 12 in the command payload. [The replay callback](../src/text_2a1120/func_002A5E20.c) forwards the mode, count, format and pointer at `0x002A5E30`.
+
+| Format | Load in the call's delay slot | Bytes read for three indices | First value with all bits set |
+| --- | --- | ---: | ---: |
+| `0x1401` | `lbu` at `0x002863C4` | 3 | 255 |
+| `0x1403` | `lhu` at `0x002863F8` | 6 | 65535 |
+| `0x1405` | `lw` at `0x0028642C` | 12 | -1 as a signed word |
+
+The reader calls `0x00285E80` with the mode before selecting a loop. Each iteration sends one value to `0x00285E90`. An unsupported format or a nonpositive count skips all index loads and still reaches `0x00285C30`.
+
+After splitting the European build, run these checks and inspect the four files at `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00286360 0029DB20 002A5D20 002A5E20; do
+    case "$address" in
+        002A*) chunk=text_2a1120 ;;
+        *) chunk=text_2810d0 ;;
+    esac
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/$chunk/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+A host test replaced allocation, copying and the three dispatch calls with test functions. It ran formats `0x1400` through `0x1406` with counts from -1 to 16 directly and 0 to 16 through the queue. All 245 cases agreed on the call sequence and values. The test cleared the original buffer before replay. Each source had 64 bytes available, enough for the largest copy. The test cannot establish how much space the game supplies or whether any geometry reaches the screen.
 
 </details>
 

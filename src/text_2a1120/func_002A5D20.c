@@ -1,11 +1,4 @@
-#include "common.h"
-
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    void *unk_0C;
-} unk_func_002A5D20_1;
+#include "func_00286360.h"
 
 typedef struct {
     void (*unk_00)(void *);
@@ -13,9 +6,8 @@ typedef struct {
     unk_func_002A5D20_1 unk_08;
 } unk_func_002A5D20_0;
 
-unk_func_002A5D20_0 *func_0029DA50(s32);
+void *func_0029DA50(s32);
 void *func_0029DB20(void *, s32);
-void func_002A5E20(void *);
 
 void func_002A5D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     unk_func_002A5D20_0 *p;

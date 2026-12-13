@@ -1,7 +1,7 @@
-#include "common.h"
-
-void func_00286360(s32, s32, s32, s32);
+#include "func_00286360.h"
 
 void func_002A5E20(void *arg0) {
-    func_00286360((*(s32 *)((u8 *)arg0 + 0)), (*(s32 *)((u8 *)arg0 + 4)), (*(s32 *)((u8 *)arg0 + 8)), (*(s32 *)((u8 *)arg0 + 0xC)));
+    const unk_func_002A5D20_1 *data = arg0;
+
+    func_00286360(data->unk_00, data->unk_04, data->unk_08, data->unk_0C);
 }
