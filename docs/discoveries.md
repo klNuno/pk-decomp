@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [An update reads the object state again before its second step](#-an-update-reads-the-object-state-again-before-its-second-step).
 - [A script operation copies values through two levels of lists](#-a-script-operation-copies-values-through-two-levels-of-lists).
 - [A zero return can still come with three values](#-a-zero-return-can-still-come-with-three-values).
 - [One bit selects a vector or zero](#-one-bit-selects-a-vector-or-zero).
@@ -320,6 +321,34 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 🔄 An update reads the object state again before its second step
+
+The European build can skip the second step of an object update even when the initial flags allow it. After the first step, the code checks the state pointer again. If it has become null, the update stops. If it points to another record, that record supplies the flags for the second step. [Which objects change state here in play?](mysteries.md#question-52)
+
+<details>
+<summary>Follow the two decisions and test a change of state</summary>
+
+[The caller](../src/text_1a0710/func_001A1070.c) enters [the update](../src/text_1a0710/func_001A5250.c) at the call site `0x001A1400`. The update reads a state pointer at object offset 4. [The flag reader](../src/text_180510/func_0019ABC0.c) reads a word at state offset `0x20` before any null check, so the initial state must be readable.
+
+With the European split and local tools ready, run these commands from the repository root.
+
+```sh
+for id in 001A1070 001A5250 001A16E0 001A4EA0 001A5060 001B6050
+do
+    .venv/bin/python -I tools/fmatch.py diff "func_$id" "src/text_1a0710/func_$id.c"
+    .venv/bin/python -I tools/fmatch.py asm "func_$id"
+done
+grep -E '001A1400|001A527C|001A5290|001A52D4|001A52E8|001A52EC|001A52FC|001A5308|001A5310|001A5334|001A5350|001A536C|001A5380|001A5394|001A53A4' build/fmatch/func_001A1070/target.s build/fmatch/func_001A5250/target.s
+```
+
+If both bits in `0x1800` are set, neither step runs. Otherwise, `0x10000` skips [the first step](../src/text_1a0710/func_001A4EA0.c), as does `0x80000` together with [the high bit of byte 0x29](../src/text_1a0710/func_001A16E0.c). The call at `0x001A52D4` precedes the reload at `0x001A52E8`. A non-null pointer leads to another flag read at `0x001A52FC`. Skipping the first step keeps the original state.
+
+The current flags block [the second step](../src/text_1a0710/func_001A5060.c) if `0x8000` is set or if `0x400000` and that high bit are both set. The last decision depends on object offset `0x10`. With a pointer there, [byte 0x256](../src/text_1a0710/func_001B6050.c) of the referenced record must be zero. Without one, the incoming handle must differ from `D_003608C0`.
+
+To isolate the reload, start with clear flags, a null pointer at offset `0x10` and a handle different from the global. Stub the first step to install a fresh state with clear flags, one with `0x8000`, or a null pointer. Only the first case reaches the second step. These synthetic replacements test the decision. They do not establish that the first step replaces a state during play.
 
 </details>
 

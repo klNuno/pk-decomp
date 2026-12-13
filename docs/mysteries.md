@@ -1,6 +1,6 @@
 # Open questions
 
-Fifty-one questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifty-two questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -79,3 +79,7 @@ Fifty-one questions about the retail builds, game rules and unused content. Each
 - [ ] <a name="question-49"></a>49. Which scripts use [operation `0x103`](discoveries.md#-one-bit-selects-a-vector-or-zero) in play? Record the script location, the second entry and the return value at `0x00215834`. Follow the result to its first use.
 - [ ] <a name="question-50"></a>50. Which objects reach [the four-field reader](discoveries.md#-a-zero-return-can-still-come-with-three-values) in play? At `0x0012AFBC` and `0x0012BB30`, record the object type and the three stack values before and after each call. If the return byte is zero, check whether the reader received a record.
 - [ ] <a name="question-51"></a>51. What do the words copied by [operation `0x1C3`](discoveries.md#-a-script-operation-copies-values-through-two-levels-of-lists) control? Trace both callers of `0x001EEEC0` and record the next read of each destination in play.
+
+## Object updates
+
+- [ ] <a name="question-52"></a>52. Which objects change state between [the two update steps](discoveries.md#-an-update-reads-the-object-state-again-before-its-second-step)? Compare the state pointer and flags before and after the call at `0x001A52D4` during play.
