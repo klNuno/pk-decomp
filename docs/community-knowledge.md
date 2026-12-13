@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+Two European call sites [read four fields](discoveries.md#-a-zero-return-can-still-come-with-three-values) and pass a scaled float onward. [The objects involved](mysteries.md#question-50) still need a gameplay trace.
+
 European script operation `0x103` [checks bit 2](discoveries.md#-one-bit-selects-a-vector-or-zero) before returning a vector. [The scripts that use it](mysteries.md#question-49) remain unidentified.
 
 The European [callback selector](discoveries.md#-nine-entry-kinds-share-four-callbacks) maps nine entry kinds to four callbacks and an empty slot. [The entries seen in play](mysteries.md#question-48) still need a trace.

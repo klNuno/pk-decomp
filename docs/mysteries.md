@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-nine questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifty questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -77,3 +77,4 @@ Forty-nine questions about the retail builds, game rules and unused content. Eac
 ## Script vectors
 
 - [ ] <a name="question-49"></a>49. Which scripts use [operation `0x103`](discoveries.md#-one-bit-selects-a-vector-or-zero) in play? Record the script location, the second entry and the return value at `0x00215834`. Follow the result to its first use.
+- [ ] <a name="question-50"></a>50. Which objects reach [the four-field reader](discoveries.md#-a-zero-return-can-still-come-with-three-values) in play? At `0x0012AFBC` and `0x0012BB30`, record the object type and the three stack values before and after each call. If the return byte is zero, check whether the reader received a record.

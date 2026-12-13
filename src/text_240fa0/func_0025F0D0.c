@@ -1,5 +1,5 @@
 /* profile: opt */
-#include "common.h"
+#include "func_001273A8.h"
 
 typedef struct {
     f32 unk_00;
@@ -14,7 +14,6 @@ typedef struct {
     f32 unk_74;
 } unk_func_0025F0D0_1;
 
-extern s32 func_001273A8(void);
 extern s32 rand(void);
 extern unk_func_0025F0D0_1 *func_00266E40(s32, unk_func_0025F0D0_0 *, unk_func_0025F0D0_0 *, s32, f32, f32, f32);
 extern s8 D_00360218;
@@ -28,8 +27,8 @@ static inline f32 func_0025F0D0_00(f32 arg0) {
     return -arg0 + ((arg0 + arg0) * (f32)rand()) / 2147483648.0f;
 }
 
-void func_0025F0D0(unk_func_0025F0D0_0 *arg0, unk_func_0025F0D0_0 *arg1, s32 arg2) {
-    s32 temp;
+void func_0025F0D0(unk_func_0025F0D0_0 *arg0, unk_func_0025F0D0_0 *arg1, s32 arg2, f32 count) {
+    u32 temp;
 
     if (D_00360218 == 0) {
         D_00633308[0] = 6.0f;
@@ -38,7 +37,7 @@ void func_0025F0D0(unk_func_0025F0D0_0 *arg0, unk_func_0025F0D0_0 *arg1, s32 arg
         D_006332F8[0] = 100.0f;
         D_006332FC[0] = 255.0f;
     }
-    temp = func_001273A8();
+    temp = func_001273A8(count);
     while (temp--) {
         unk_func_0025F0D0_0 sp60;
         unk_func_0025F0D0_0 sp70;

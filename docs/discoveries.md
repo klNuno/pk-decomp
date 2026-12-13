@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A zero return can still come with three values](#-a-zero-return-can-still-come-with-three-values).
 - [One bit selects a vector or zero](#-one-bit-selects-a-vector-or-zero).
 - [Nine entry kinds share four callbacks](#-nine-entry-kinds-share-four-callbacks).
 - [A width of 512 selects fixed coordinates](#-a-width-of-512-selects-fixed-coordinates).
@@ -318,6 +319,34 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A zero return can still come with three values
+
+Two paths in the European build pass three bytes and a float to [the same routine](../src/text_1201b0/func_0012E620.c). The first byte can be zero even when the game has read all four fields. The float is divided by 100 without clamping. [Which objects supply these values in play](mysteries.md#question-50) remains open.
+
+<details>
+<summary>Follow the four fields through both calls</summary>
+
+[The wrapper](../src/text_1a0710/func_001BA730.c) checks for type 2 and loads a record address from object offset `0x1C`. For a readable record, [the reader](../src/text_1a0710/func_001BA6B0.c) copies bytes at `0x39` and `0x3A`, divides the float at `0x3C` by 100 and returns the byte at `0x38`. A null record or a different type returns zero and leaves all three outputs untouched.
+
+After splitting the European executable, run this from the repository root.
+
+```sh
+for unit in text_1a0710/func_001BA6B0 text_1a0710/func_001BA730 text_1201b0/func_0012E620; do
+    name=${unit##*/}
+    .venv/bin/python -I tools/fmatch.py diff "$name" "src/$unit.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "$name" || exit 1
+done
+grep -E '001BA6D4|001BA6E4|001BA6F4|001BA6F8|001BA704|001BA714|001BA720' build/fmatch/func_001BA6B0/target.s
+grep -E '001BA75C|001BA760|001BA774|001BA784|001BA78C' build/fmatch/func_001BA730/target.s
+grep -A6 -B2 -E '0012AFBC|0012BB30' asm/eu/text_1201b0.s
+```
+
+Expect three matches. Both callers reload two bytes and a float from the stack before calling `0x0012E620` at `0x0012AFD0` and `0x0012BB48`. Neither branches on the return byte first. The receiving routine subtracts one from each of the two copied bytes before storing them.
+
+For a synthetic check, set the three record bytes to 0, 7 and 8 and the float to 150. The reader returns zero and writes 7, 8 and 1.5. Reset the outputs to distinct sentinels and pass a null record. The return is still zero and all three sentinels survive. This does not establish whether either caller can encounter a missing record in play.
 
 </details>
 

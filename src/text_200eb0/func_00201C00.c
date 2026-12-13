@@ -1,5 +1,5 @@
 /* profile: o0_301_p */
-#include "common.h"
+#include "func_001273A8.h"
 
 typedef struct {
     f32 unk_00, unk_04, unk_08;
@@ -52,7 +52,6 @@ typedef struct {
     f32 unk_0C;
 } unk_00201C00_6;
 
-u32 func_001273A8(f32);
 f32 func_00151360(f32);
 f32 func_001E60E0(f32);
 void func_001F49F0(unk_00201C00_3 *);

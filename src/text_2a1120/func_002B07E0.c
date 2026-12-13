@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_002C80B0.h"
 
 typedef struct unk_func_002B07E0_0 {
     s32 unk_00;
@@ -85,7 +85,6 @@ extern unk_func_002B07E0_2 D_007B83D0[];
 extern s32 D_007B83E0[];
 extern f32 D_007B83F0[];
 extern f32 D_007B83F4[];
-extern unk_func_002B07E0_2 D_007B8400[];
 extern f32 D_007B8410[];
 extern f32 D_007B8414[];
 extern unk_func_002B07E0_2 D_007B8420[];
@@ -419,6 +418,6 @@ void func_002B07E0(u32 arg0) {
         *(f32 *)((u8 *)temp + 0x2C) = D_007B8414[0];
         *(f32 *)((u8 *)temp + 0x20) = D_007B83F0[0];
         *(f32 *)((u8 *)temp + 0x24) = D_007B83F4[0];
-        *(unk_func_002B07E0_2 *)((u8 *)temp + 0x10) = D_007B8400[0];
+        *(unk_func_002C80B0_0 *)((u8 *)temp + 0x10) = D_007B8400;
     }
 }

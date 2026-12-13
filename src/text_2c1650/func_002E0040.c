@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_001273A8.h"
 
 typedef struct {
     s32 unk_00;
@@ -8,7 +8,6 @@ typedef struct {
 } unk_func_002E0040_0;
 
 f32 func_00114EA0(f32);
-u32 func_001273A8(f32);
 void func_002DE050(unk_func_002E0040_0 *, f32);
 s32 func_002DE470(unk_func_002E0040_0 *);
 void func_002DE7C0(unk_func_002E0040_0 *, void *);
