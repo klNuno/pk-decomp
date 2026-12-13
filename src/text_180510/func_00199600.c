@@ -1,5 +1,6 @@
 /* profile: o0_301_p */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_func_00199600_1 {
     u8 pad_00[0x4];
@@ -12,7 +13,6 @@ typedef struct unk_func_00199600_0 {
     u8 unk_10;
 } unk_func_00199600_0;
 
-void func_0011B418(char *, char *, char *);
 void func_0011CBB0(char *, char *, s32);
 unk_func_00199600_0 *func_00199580();
 unk_func_00199600_0 *func_00199590(unk_func_00199600_0 *, s32);

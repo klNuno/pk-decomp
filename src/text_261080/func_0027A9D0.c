@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     s32 unk_00;
@@ -10,9 +11,8 @@ typedef struct {
 s32 func_00108DD0();
 s32 func_00108EE8();
 void func_00108F08();
-void func_0011B418();
 void func_002774E0();
-void func_002788A0();
+void func_002788A0(char *);
 void func_00278C30();
 extern char D_0034F260[];
 extern char D_0034F280[];

@@ -2,6 +2,7 @@
 #define FUNC_00269C40_H
 
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_func_00269D20_0 {
     u8 pad_00[0xC];
@@ -30,7 +31,6 @@ typedef struct unk_func_00269D20_1 {
 } unk_func_00269D20_1;
 
 u8 *func_00267EB0(s32);
-s32 func_0011B418(const char *, ...);
 void func_00167A70(f32);
 void func_00190990(s32, void *, void *, void *, void *, f32, f32, void *, f32, f32);
 extern char D_0034EB50[];

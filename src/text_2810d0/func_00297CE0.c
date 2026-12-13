@@ -1,8 +1,8 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_0011B418.h"
 
 void *func_00323000();
-void func_0011B418();
 extern char D_00350F20[];
 
 void *func_00297CE0(void) {

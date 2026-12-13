@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_0011B418.h"
 
 class unk_func_002FB5D0_0 {
 public:
@@ -51,7 +52,6 @@ extern char D_0035C910[];
 extern char D_0035C920[];
 
 void c4sdk_malloc(s32 *, s32);
-void func_0011B418(const char *, ...);
 void func_002CFEF0(unk_func_002FB5D0_1 **);
 void func_002D0DA0(s32 *, s32 *);
 void func_002F20D0(unk_func_002FB5D0_5 *, unk_func_002FB5D0_0 *);

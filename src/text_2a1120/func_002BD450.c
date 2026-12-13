@@ -1,8 +1,8 @@
 /* profile: opt_300 */
 #include "func_002BD450.h"
+#include "func_0011B418.h"
 
 extern const char D_003513C0[];
-s32 func_0011B418(const char *, ...);
 void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
 

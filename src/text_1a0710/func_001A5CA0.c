@@ -1,5 +1,6 @@
 /* profile: o0_301_p */
 #include "common.h"
+#include "func_0011B418.h"
 
 void PLD_fn_vLoadFix();
 s32 func_0010A9B0();
@@ -7,7 +8,6 @@ void func_0010AB90();
 s32 func_0010AC10();
 void func_0010ADF8();
 s32 func_0010AF60();
-void func_0011B418();
 void func_0012C5C0();
 void func_0012F340(s16);
 void func_00155C70();

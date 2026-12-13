@@ -1,12 +1,12 @@
 /* profile: opt_noprop */
 #include "common.h"
+#include "func_0011B418.h"
 
 void func_00100DB8();
 void func_00100DD0();
 void func_00100F48();
 void func_00101258();
 void func_00101510();
-void func_0011B418();
 void func_0028A160();
 void func_002BFD60();
 void func_002CC610();

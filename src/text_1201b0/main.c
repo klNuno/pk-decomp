@@ -1,8 +1,8 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_0011B418.h"
 
 void func_001000F0();
-void func_0011B418();
 void func_0011CBB0();
 void func_00129AA0();
 void func_00129B40();

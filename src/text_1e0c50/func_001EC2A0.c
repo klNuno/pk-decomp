@@ -1,7 +1,7 @@
 /* profile: o0_p */
 #include "common.h"
+#include "func_0011B418.h"
 
-void func_0011B418(char *);
 u8 func_001EBEC0(s32, s32);
 u8 func_001EC0C0(s32, s32);
 void func_001EC210(s32);

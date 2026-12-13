@@ -1,10 +1,10 @@
 /* profile: opt_300 */
 #include "func_00156310.h"
+#include "func_0011B418.h"
 
 extern char D_00347D50[];
 extern char D_00347D70[];
 
-s32 func_0011B418(const char *, ...);
 void func_0014FD50(void *, void *);
 void func_00155C70(void *);
 

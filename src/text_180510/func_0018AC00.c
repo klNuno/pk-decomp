@@ -1,7 +1,7 @@
 #include "common.h"
+#include "func_0011B418.h"
 
 void *HMU_fn_p_vMalloc();
-void func_0011B418();
 void func_00161920();
 void func_00161B00();
 void func_00161B40();

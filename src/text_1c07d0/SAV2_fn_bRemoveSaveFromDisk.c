@@ -1,7 +1,7 @@
 /* profile: o0 */
 #include "common.h"
+#include "func_0011B418.h"
 
-void func_0011B418();
 extern char D_0034C1F0[];
 extern char D_0034C210[];
 extern s32 D_003600BC;

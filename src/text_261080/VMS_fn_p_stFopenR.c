@@ -1,5 +1,6 @@
 /* profile: o0_301 */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_VMS_fn_p_stFopenR_0 {
     s32 unk_00;
@@ -14,7 +15,6 @@ typedef struct unk_VMS_fn_p_stFopenR_0 {
 s32 SVG_fn_bGetActiveVms(void);
 s32 func_00116470(s32);
 void func_00119548(void *);
-void func_0011B418(char *);
 s32 func_001D0280(s32, char *, s32 *, u8 *);
 void *malloc(u32);
 void *memset(void *, s32, u32);

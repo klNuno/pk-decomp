@@ -1,6 +1,6 @@
 #include "common.h"
+#include "func_0011B418.h"
 
-void func_0011B418();
 extern char D_0034C8E0[];
 extern char D_0034C900[];
 extern char D_0034C910[];

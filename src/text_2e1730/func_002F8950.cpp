@@ -1,4 +1,5 @@
 #include "func_00309510.h"
+#include "func_0011B418.h"
 #include "func_003079A0.h"
 
 extern "C" {
@@ -72,7 +73,6 @@ unk_Q_5 *func_002FAB40(unk_Q_3 *);
 void *func_002D2BC0(s32);
 unk_Q_0 *func_0030A6A0(void *, s32, s32, s32);
 s32 func_0030A4C0(unk_Q_0 *, s32, s32);
-void func_0011B418(char *, s32);
 s32 func_002F6860(unk_Q_5 *);
 void *func_00307860(void *, void *);
 extern char D_0035C7B0[];

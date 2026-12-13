@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     u32 unk_00;
@@ -15,7 +16,6 @@ typedef struct {
 } unk_AGO2_MEM_FreeFromHandle_1;
 
 void AGO2_MEM_Shrink(void);
-void func_0011B418(char *);
 extern char D_0034EAF0[];
 extern u32 D_0035F5C4;
 extern u32 D_003602BC;

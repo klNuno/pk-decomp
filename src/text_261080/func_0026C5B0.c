@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_func_0026C5B0_0 {
     f32 unk_00;
@@ -21,7 +22,6 @@ typedef struct unk_func_0026C5B0_1 {
 } unk_func_0026C5B0_1;
 
 unk_func_0026C5B0_0 *func_00267EB0(s32);
-void func_0011B418(char *);
 extern char D_0034EB50[];
 extern f32 D_00360240;
 

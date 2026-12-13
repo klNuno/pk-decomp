@@ -1,5 +1,6 @@
 /* profile: o0_301 */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_fn_p_stTraceProcedure_0 {
     union {
@@ -11,7 +12,6 @@ typedef struct unk_fn_p_stTraceProcedure_0 {
 } unk_fn_p_stTraceProcedure_0;
 
 s32 fn_p_stEvalTree(s32, s32, unk_fn_p_stTraceProcedure_0 *);
-void func_0011B418(char *, s32);
 s32 func_0019D550(f32);
 extern char D_0034E3B0[];
 extern s32 D_00360198;

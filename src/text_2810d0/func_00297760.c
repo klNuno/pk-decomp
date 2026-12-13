@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     u8 unk_00_0 : 3;
@@ -12,7 +13,6 @@ void func_00100DD0(void);
 void func_00100F48(s32);
 void func_00101258(void);
 void func_00101510(void);
-void func_0011B418(const char *);
 void func_002857D0(s32);
 void func_0028A160(void);
 void func_002B7260(s32);

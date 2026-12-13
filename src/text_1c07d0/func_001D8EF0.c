@@ -1,8 +1,8 @@
 /* profile: o0 */
 #include "common.h"
+#include "func_0011B418.h"
 
 s32 func_0010D308(u8 *);
-void func_0011B418(char *);
 void func_00284C10(u8 *);
 extern char D_0034C0B0[];
 extern char D_0034C0C8[];

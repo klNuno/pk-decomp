@@ -1,5 +1,6 @@
 /* profile: opt_300_noprop */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_func_00189AF0_0 {
     u8 pad_00[4];
@@ -47,7 +48,6 @@ void *malloc(s32);
 void func_001DA2D0(s32, void *, s32);
 s32 *func_00164B20(s32);
 void strcpy(char *, char *);
-void func_0011B418(char *, ...);
 void func_001DA2B0(s32);
 
 void func_00189AF0(void) {

@@ -1,5 +1,6 @@
 /* profile: o0_301_p */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     u16 unk_00;
@@ -9,7 +10,6 @@ typedef struct {
 extern unk_0027D860_0 D_0033FD60[];
 extern u16 D_0033FD70[];
 extern char D_0034F3E0[], D_0034F400[], D_0034F430[];
-void func_0011B418(const char *, ...);
 
 void func_0027D860(s8 *arg0, u16 arg1, s8 *arg2, u16 *arg3)
 {

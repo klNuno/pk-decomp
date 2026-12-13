@@ -9,10 +9,10 @@ typedef struct unk_Erm_fn_ClearLastError_0 {
 } unk_Erm_fn_ClearLastError_0;
 
 extern unk_Erm_fn_ClearLastError_0 D_005FF200[];
-extern u8 D_0034C6C0[];
-extern u8 D_0034C7C0[];
-extern u8 D_0034C7F0[];
-void func_001DB8C0();
+extern char D_0034C6C0[];
+extern char D_0034C7C0[];
+extern char D_0034C7F0[];
+void func_001DB8C0(char *, char *);
 
 void Erm_fn_ClearLastError(s32 arg0) {
     u8 i;

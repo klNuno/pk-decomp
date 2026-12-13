@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     u8 pad_00[0x20];
@@ -17,7 +18,6 @@ typedef struct {
 } unk_func_0026C4B0_1;
 
 unk_func_0026C4B0_0 *func_00267EB0();
-void func_0011B418();
 extern char D_0034EB50[];
 extern f32 D_00360240;
 

@@ -1,7 +1,7 @@
 #include "common.h"
+#include "func_0011B418.h"
 
 void func_0011CBB0();
-void func_0011B418();
 extern char D_0035CE90[];
 extern char D_0035CEC0[];
 

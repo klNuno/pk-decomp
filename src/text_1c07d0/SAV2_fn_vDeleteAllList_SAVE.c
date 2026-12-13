@@ -1,5 +1,6 @@
 /* profile: o0_301_p */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct unk_SAV2_fn_vDeleteAllList_SAVE_0 {
     struct unk_SAV2_fn_vDeleteAllList_SAVE_0 *unk_00;
@@ -9,7 +10,6 @@ typedef struct unk_SAV2_fn_vDeleteAllList_SAVE_0 {
 
 s32 SAV2_fn_vGetElementFlagSave(unk_SAV2_fn_vDeleteAllList_SAVE_0 *);
 void SAV2_fn_vFreeAnElement(unk_SAV2_fn_vDeleteAllList_SAVE_0 *);
-void func_0011B418();
 extern char D_0034BE38[];
 extern s32 D_003600B4;
 extern s32 D_003600B8;

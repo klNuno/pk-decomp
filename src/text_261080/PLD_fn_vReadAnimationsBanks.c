@@ -1,5 +1,6 @@
 /* profile: o0_301_p */
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     u8 pad_00[8];
@@ -50,7 +51,6 @@ extern u16 D_00337830[];
 extern char D_0034EF80[];
 
 void *memcpy(void *, const void *, u32);
-void func_0011B418(char *, s32, s32, s64);
 
 void PLD_fn_vReadAnimationsBanks(s32 **arg0, s32 arg1, s32 arg2)
 {

@@ -1,7 +1,7 @@
 #include "func_002C1E50.h"
+#include "func_0011B418.h"
 
 s32 func_00323000(s32, s32, unk_func_002BFD60_4 *);
-void func_0011B418(char *);
 void func_00288CE0(void);
 void func_0031A5A0(s32);
 extern char D_0035AB20[];

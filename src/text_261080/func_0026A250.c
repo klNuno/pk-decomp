@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_0011B418.h"
 
 typedef struct {
     f32 unk_00, unk_04, unk_08, unk_0C, unk_10, unk_14, unk_18, unk_1C;
@@ -23,7 +24,6 @@ typedef struct {
 
 extern void *AGO2_MEM_Alloc(u32);
 extern unk_func_0026A250_0 *func_00267EB0(void *);
-extern void func_0011B418(char *);
 extern f32 func_001E60E0(f32);
 extern f32 func_00114D70(f32);
 extern f32 func_00115110(f32);

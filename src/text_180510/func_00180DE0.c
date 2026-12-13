@@ -1,6 +1,6 @@
 #include "common.h"
+#include "func_0011B418.h"
 
-void func_0011B418();
 void func_0011CBB0();
 s32 func_0018AC00(s32);
 void func_001925F0(s32);

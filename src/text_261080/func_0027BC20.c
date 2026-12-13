@@ -1,7 +1,7 @@
 /* profile: o0_301 */
 #include "common.h"
+#include "func_0011B418.h"
 
-void func_0011B418();
 void func_0011CBB0();
 u32 func_0011D3F8();
 void func_0011D8F0(char *, const char *, s32);

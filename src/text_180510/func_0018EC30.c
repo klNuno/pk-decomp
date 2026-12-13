@@ -1,7 +1,7 @@
 /* profile: opt_noprop */
 #include "func_0018EC30.h"
+#include "func_0011B418.h"
 
-s32 func_0011B418(const char *, ...);
 void *func_0011BFE0(void *, u32);
 extern char D_00349B00[];
 

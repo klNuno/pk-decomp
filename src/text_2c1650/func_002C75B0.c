@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "func_002C1EE0.h"
+#include "func_0011B418.h"
 
 typedef struct unk_func_002C75B0_0 {
     u8 pad_00[0x6B74];
@@ -91,7 +92,7 @@ extern u8 D_0032C130[];
 extern u8 D_0032C4F0[];
 extern u8 D_0032C8B0[];
 extern u8 D_0032CC80[];
-extern u8 D_0035AAF0[];
+extern char D_0035AAF0[];
 extern u8 D_007BB800[];
 extern u8 D_007BC000[];
 extern u8 D_007BC800[];
@@ -101,7 +102,6 @@ extern u32 (*D_0035F648)(u32);
 extern u8 D_0035F654[4];
 
 void *memcpy(void *, const void *, u32);
-void func_0011B418(void *, const void *, u32);
 void func_002CC730(void *, s32);
 
 void func_002C75B0(unk_func_002C75B0_0 *arg0) {

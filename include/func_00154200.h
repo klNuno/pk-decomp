@@ -2,6 +2,7 @@
 #define FUNC_00154200_H
 
 #include "func_00156310.h"
+#include "func_0011B418.h"
 
 #ifndef INVERSE_SAVE_ROTATION
 #error Define INVERSE_SAVE_ROTATION for the desired type 7 behavior
@@ -19,7 +20,6 @@ typedef struct {
 extern char D_00348090[];
 extern char D_003480B0[];
 
-s32 func_0011B418(const char *, ...);
 void func_0014FD50(void *, void *);
 void func_00150C20(Transform *, Transform *);
 void func_00151560(void *);
