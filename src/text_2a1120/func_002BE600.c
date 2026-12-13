@@ -1,5 +1,5 @@
 /* profile: opt_noprop */
-#include "func_002C1650.h"
+#include "func_002AB750.h"
 
 typedef struct {
     u8 unk_00 : 1;
@@ -44,7 +44,6 @@ extern u64 D_007B0900[];
 extern u64 D_007B0908[];
 extern u64 D_007B0910[];
 extern u64 D_007B0918[];
-extern u64 D_007B0920[];
 extern u64 D_007B0928[];
 extern u64 D_007B0930[];
 extern u64 D_007B0938[];
@@ -54,7 +53,6 @@ extern u64 D_007B0950[];
 extern u64 D_007B0958[];
 extern u64 D_007B0960[];
 extern u64 D_007B0968[];
-extern u64 D_007B0970[];
 extern u64 D_007B0978[];
 extern u64 D_007B0980[];
 extern u64 D_007B0988[];
@@ -108,7 +106,7 @@ void func_002BE600(void) {
     UNK_002BE600(sp20, D_007B09D2[1].unk_04, D_007B0900, 0x3D)
     UNK_002BE600(sp20, D_007B09D2[1].unk_06, D_007B0910, 0x40)
     UNK_002BE600(sp20, D_007B09D2[1].unk_07, D_007B0918, 0x41)
-    UNK_002BE600(sp20, D_007B09D4[0].unk_00, D_007B0920, 0x42)
+    UNK_002BE600(sp20, D_007B09D4[0].unk_00, &D_007B0920[0].unk_00, 0x42)
     UNK_002BE600(sp20, D_007B09D4[0].unk_01, D_007B0928, 0x43)
     UNK_002BE600(sp20, D_007B09D4[0].unk_02, D_007B0930, 0x44)
     UNK_002BE600(sp20, D_007B09D4[0].unk_03, D_007B0938, 0x45)
@@ -118,7 +116,7 @@ void func_002BE600(void) {
     UNK_002BE600(sp20, D_007B09D4[0].unk_07, D_007B0958, 0x49)
     UNK_002BE600(sp20, D_007B09D4[1].unk_00, D_007B0960, 0x4A)
     UNK_002BE600(sp20, D_007B09D4[1].unk_01, D_007B0968, 0x4B)
-    UNK_002BE600(sp20, D_007B09D4[1].unk_02, D_007B0970, 0x4C)
+    UNK_002BE600(sp20, D_007B09D4[1].unk_02, &D_007B0970[0].bits, 0x4C)
     UNK_002BE600(sp20, D_007B09D4[1].unk_03, D_007B0978, 0x4D)
     UNK_002BE600(sp20, D_007B09D4[1].unk_04, D_007B0980, 0x4E)
     UNK_002BE600(sp20, D_007B09D4[1].unk_05, D_007B0988, 0x4F)

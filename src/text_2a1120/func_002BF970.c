@@ -1,5 +1,6 @@
 /* profile: opt_noprop */
-#include "func_002C1EE0.h"
+#include "func_002BFD60.h"
+#include "func_002AB750.h"
 
 typedef struct {
     u8 unk_00_0 : 3;
@@ -18,42 +19,9 @@ typedef struct {
     u8 pad_01[8];
 } unk_002BF970_1;
 
-typedef struct {
-    s16 unk_00;
-    u8 unk_02, unk_03;
-    u8 pad_04[4];
-    s32 unk_08, unk_0C;
-} unk_002BF970_2;
-
-typedef union {
-    struct {
-        u16 unk_00_0 : 15;
-        u16 unk_01_7 : 1;
-        u8 pad_02[5];
-        u8 unk_07_0 : 2;
-        u8 unk_07_2 : 2;
-        u8 unk_07_4 : 4;
-        u8 unk_08_0 : 4;
-        u8 unk_08_4 : 4;
-    } unk_00;
-    unk_002BF970_2 unk_00_2;
-    struct {
-        u64 unk_00;
-        union {
-            u64 unk_00;
-            u8 unk_00_u8;
-        } unk_08;
-    } unk_00_3;
-} unk_002BF970_3;
-
-extern u64 D_007B08B8[], D_007B08C0[], D_007B0900[], D_007B0920[], D_007B09D0[], D_007B09D8[];
+extern u64 D_007B08B8[], D_007B08C0[], D_007B0900[], D_007B09D0[], D_007B09D8[];
 extern unk_002BF970_0 D_007B09D2;
 extern unk_002BF970_1 D_007B09D4;
-extern unk_002BF970_3 D_007B09E0[], D_007B09F0[];
-extern s32 D_007B0E40[];
-extern unk_002BF970_3 *D_007B0E44[], *D_007B0E48[], *D_007B8EF4[];
-extern u8 D_007B0E4C[];
-
 void func_00297C20(void);
 u32 func_002CC5D0(void);
 void *memcpy(void *, const void *, u64);
@@ -61,8 +29,8 @@ void *memcpy(void *, const void *, u64);
 void func_002BF970(void)
 {
     s32 temp0;
-    unk_002BF970_3 *temp1, *temp2, *temp3;
-    unk_002BF970_3 sp60;
+    unk_func_002BFD60_4 *temp1, *temp2, *temp3;
+    unk_func_002BFD60_4 sp60;
 
     temp1 = D_007B8EF4[0];
     temp0 = 0;
@@ -118,7 +86,7 @@ void func_002BF970(void)
     D_007B8EF4[0] += temp0 + 2;
     if (D_007B0E40[0] > 1) {
         s64 temp5;
-        unk_002BF970_3 *temp6;
+        unk_func_002BFD60_4 *temp6;
 
         D_007B0E48[0]->unk_00.unk_01_7 = 1;
         temp5 = D_007B0E40[0];

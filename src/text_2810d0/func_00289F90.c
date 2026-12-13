@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_002AB750.h"
 
 typedef struct unk_func_00289F90_0 {
     u16 unk_00_0 : 9;
@@ -17,7 +17,6 @@ extern unk_func_00289F90_0 D_007B05D0;
 extern unk_func_00289F90_0 D_007B0650;
 extern u8 D_007B0774[];
 extern u8 D_007B0775[];
-extern unk_func_00289F90_0 D_007B0970;
 extern unk_func_00289F90_0 D_007B0978;
 extern u32 D_007B2370[];
 
@@ -28,18 +27,18 @@ void func_00289F90(void) {
             D_0036041C = 1;
             if (D_007B0775[0] != 0) {
                 if (D_00360418 & 1) {
-                    D_007B0970.unk_00_0 = D_007B0460.unk_00_0;
+                    D_007B0970[0].fields.unk_00 = D_007B0460.unk_00_0;
                     D_007B0978.unk_00_0 = D_007B04E0.unk_00_0;
                 } else {
-                    D_007B0970.unk_00_0 = D_007B05D0.unk_00_0;
+                    D_007B0970[0].fields.unk_00 = D_007B05D0.unk_00_0;
                     D_007B0978.unk_00_0 = D_007B0650.unk_00_0;
                 }
             } else {
                 if (!(D_00360418 & 1)) {
-                    D_007B0970.unk_00_0 = D_007B0460.unk_00_0;
+                    D_007B0970[0].fields.unk_00 = D_007B0460.unk_00_0;
                     D_007B0978.unk_00_0 = D_007B04E0.unk_00_0;
                 } else {
-                    D_007B0970.unk_00_0 = D_007B05D0.unk_00_0;
+                    D_007B0970[0].fields.unk_00 = D_007B05D0.unk_00_0;
                     D_007B0978.unk_00_0 = D_007B0650.unk_00_0;
                 }
             }
