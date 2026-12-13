@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A script operation copies values through two levels of lists](#-a-script-operation-copies-values-through-two-levels-of-lists).
 - [A zero return can still come with three values](#-a-zero-return-can-still-come-with-three-values).
 - [One bit selects a vector or zero](#-one-bit-selects-a-vector-or-zero).
 - [Nine entry kinds share four callbacks](#-nine-entry-kinds-share-four-callbacks).
@@ -319,6 +320,45 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A script operation copies values through two levels of lists
+
+In the European build, script operation `0x1C3` copies one word per outer node and two words per child. A separate path applies the same routine to each entry of a global list. [What the copied values control in play](mysteries.md#question-51) remains open.
+
+<details>
+<summary>Check the procedure table and follow both paths</summary>
+
+[The dispatcher](../src/text_1e0c50/func_001EB670.c) reads the operation number and calls [the lookup routine](../src/text_200eb0/func_00208DB0.c). The table starts at `0x00335630`. Each entry occupies eight bytes. Entry `0x1C3` points to [a handler](../src/text_220f40/func_002371B0.c) that evaluates one expression, passes the first result word to [the list walker](../src/text_1e0c50/func_001EEEC0.c) and returns the updated script cursor. [The other caller](../src/text_1e0c50/func_001EEFA0.c) takes the first word of each entry and follows the link at offset 4.
+
+After splitting the European executable, run this from the repository root.
+
+```sh
+for unit in text_1e0c50/func_001EB670 text_200eb0/func_00208DB0 text_220f40/func_002371B0 text_1e0c50/func_001EEFA0 text_1e0c50/func_001EEEC0; do
+    name=${unit##*/}
+    .venv/bin/python -I tools/fmatch.py diff "$name" "src/$unit.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "$name" || exit 1
+done
+.venv/bin/python -I - <<'PY'
+from pathlib import Path
+from struct import unpack_from
+data = Path("extract/eu/SLES_507.73").read_bytes()
+entry = 0x335630 + 8 * 0x1C3
+handler, = unpack_from("<I", data, entry - 0x100000 + 0x80)
+print(f"{entry:08X} -> {handler:08X}")
+assert handler == 0x2371B0
+PY
+grep -E '001EB69C|001EB6C8' build/fmatch/func_001EB670/target.s
+grep -E '00208DBC|00208DC4|00208DCC' build/fmatch/func_00208DB0/target.s
+grep -E '002371D0|002371DC|002371E8' build/fmatch/func_002371B0/target.s
+grep -E '001EEFC0|001EEFC8' build/fmatch/func_001EEFA0/target.s
+grep -E '001EEEEC|001EEF0C|001EEF10|001EEF18|001EEF1C|001EEF30|001EEF34|001EEF38|001EEF3C|001EEF44|001EEF5C' build/fmatch/func_001EEEC0/target.s
+```
+
+Expect five matches and `00336448 -> 002371B0`. Both levels follow links at offset zero and copy `+0x14` to `+0x10`. At the outer level, `+0x18` points to the child head slot. Each child also copies `+0x1C` to `+0x18`. For example, put 100 at the outer source and 10 and 20 at the two child sources. After one call the three destinations hold 100, 10 and 20. The links and sources stay intact in this test.
+
+A null argument or an empty outer list causes no writes. Each visited outer node needs a readable child head slot even when its child list is empty. The tests used finite lists and simulated expression evaluation. They establish neither the meaning of the words nor how often the operation runs.
 
 </details>
 

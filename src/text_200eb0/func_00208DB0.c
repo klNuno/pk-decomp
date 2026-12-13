@@ -1,13 +1,10 @@
 /* profile: o0 */
-#include "common.h"
+#include "func_00208DB0.h"
 
-typedef struct unk_func_00208DB0_0 {
-    s32 unk_00;
-    s32 unk_04;
-} unk_func_00208DB0_0;
-
-extern unk_func_00208DB0_0 D_00335630[];
-
-s32 func_00208DB0(s32 arg0) {
-    return D_00335630[arg0].unk_00;
+ProcedureHandler func_00208DB0(s32 arg0) {
+#ifdef __UINTPTR_TYPE__
+    return (ProcedureHandler)(__UINTPTR_TYPE__)D_00335630[arg0].address;
+#else
+    return (ProcedureHandler)D_00335630[arg0].address;
+#endif
 }
