@@ -1,6 +1,6 @@
 # Open questions
 
-Thirty questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirty-one questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -43,3 +43,4 @@ Thirty questions about the retail builds, game rules and unused content. Each is
 - [ ] <a name="question-28"></a>28. What do the [two banks of script slots](discoveries.md#-four-script-commands-split-each-bank-into-three-and-twenty-slots) control in play? Break at `0x002434A4` and `0x002433DC`, record the scene and bank ID, then watch which routine next reads the changed fields.
 - [ ] <a name="question-29"></a>29. What uses the [level stored at offset 0x34](discoveries.md#-the-smaller-of-two-values-sets-a-level-from-1-to-14)? Stop at `0x00168098`, record the pointer and saved pair, then watch the next read of the level after the update. Compare records on opposite sides of a power of two.
 - [ ] <a name="question-30"></a>30. Which events use the [two sign tests](discoveries.md#-one-positive-value-is-enough-but-it-takes-two-negatives)? In the European PS2 build, stop at `0x0020458C` and `0x002046BC`. Record the script position, indices and both pointers. Compare the next script branch when one pointer is null and when both records hold negative values.
+- [ ] <a name="question-31"></a>31. Which events fill the [list that grows by 16](discoveries.md#-three-record-types-share-a-list-that-grows-by-16)? In the European PS2 build, stop at `0x0018EC54` and record the list pointer, count, record type and scene. Track one list through the resize at `0x0018EC78` and its next cleanup at `0x0018FBE0`.

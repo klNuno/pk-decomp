@@ -66,3 +66,5 @@ The [four script commands](discoveries.md#-four-script-commands-split-each-bank-
 The [400-slot scan](discoveries.md#-the-smaller-of-two-values-sets-a-level-from-1-to-14) in the European PS2 executable derives a level from the smaller of two saved values. Synthetic records confirmed the thresholds. [What consumes that level](mysteries.md#question-29) remains unknown.
 
 The [two sign tests](discoveries.md#-one-positive-value-is-enough-but-it-takes-two-negatives) in the European PS2 script evaluator can both return zero. The executable and 25 synthetic pairs establish the conditions. [Their use in play](mysteries.md#question-30) remains open.
+
+The European PS2 executable has 15 direct calls to a [list insertion routine](discoveries.md#-three-record-types-share-a-list-that-grows-by-16). Synthetic records confirmed that the list expands in blocks of 16. [Which events fill it](mysteries.md#question-31) remains open.

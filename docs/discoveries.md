@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- The 17th entry triggers a resize. [Three record types share a list that grows by 16](#-three-record-types-share-a-list-that-grows-by-16)
 - Two script tests can both fail. [One positive value is enough but it takes two negatives](#-one-positive-value-is-enough-but-it-takes-two-negatives)
 - The game scans 400 slots and preserves some old levels. [The smaller of two values sets a level from 1 to 14](#-the-smaller-of-two-values-sets-a-level-from-1-to-14)
 - Scripts can reset twenty slots without touching the first three. [Four script commands split each bank into three and twenty slots](#-four-script-commands-split-each-bank-into-three-and-twenty-slots)
@@ -240,6 +241,33 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
 ```
+
+</details>
+
+### 📖 Three record types share a list that grows by 16
+
+The 17th entry can join the same list as the first 16. The game makes room for another 16 pointers when the list fills up. Three different kinds of record reach this code. Their first words are 1, 2 and 4.
+
+Status: 📖 Checked in the European executable and with synthetic records. [Which events fill the list](mysteries.md#question-31) and how large it gets during play remain unknown.
+
+<details>
+<summary>Trace 15 calls and test what happens at entries 17 and 33</summary>
+
+The [initializer](../src/text_180510/func_0018FC90.c) clears the count at offset `0x08`, capacity at `0x0C` and pointer at `0x18`. The [append routine](../src/text_180510/func_0018EC30.c) takes a diagnostic path at `0x0018ECA4` if either argument is null. Otherwise it compares count and capacity as unsigned words. When count reaches capacity, `0x0018EC68` adds 16 to capacity. The call at `0x0018EC78` requests four bytes per pointer. The store at `0x0018ECA0` uses the old count as the index.
+
+All 15 direct calls load the list from `0x0035FE20` and pass the previous call's return value. The call at `0x00175A28` follows the [type 1 constructor](../src/text_180510/func_0018EAD0.c). In `func_00183120`, two calls at `0x00183B30` and `0x00183C10` follow the [type 2 constructor](../src/text_180510/func_0018EA40.c). The other twelve follow the [type 4 constructor](../src/text_180510/func_0018E9D0.c). These are counts of call sites. They do not tell us how often each path runs or whether the global pointer keeps the same value.
+
+After the European split, compare the routines and inspect the call sites in the two assembly files.
+
+```sh
+for address in 0018EC30 0018FBE0 0018FC90 0018EAD0 0018EA40 0018E9D0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+grep -B3 -A1 'jal .*func_0018EC30' asm/eu/text_160390.s asm/eu/text_180510.s
+```
+
+To repeat the list test, zero the [list fields](../include/func_0018EC30.h), stub the diagnostic and use a resizing allocator that preserves existing entries. Pass a null list and then a null record. Both calls reached the diagnostic without allocating. Append 33 distinct records and check every pointer after each call. Capacity grew to 16, 32 and 48 at entries 1, 17 and 33. The [cleanup routine](../src/text_180510/func_0018FBE0.c) passed the 33 records in order and then the pointer array to a release stub. A second cleanup made no further calls. This assumes successful allocation and consistent counts. The append routine does not check the resize result before writing.
 
 </details>
 
