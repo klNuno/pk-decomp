@@ -1,15 +1,14 @@
-#include "common.h"
+#include "func_00317BC0.h"
 
 typedef struct {
     u8 pad_00[8];
-    s32 unk_08[2];
+    u32 unk_08[2];
     f32 unk_10;
 } unk_func_00319110_0;
 
-f32 *func_00317BC0(s32, s32, s32);
-f32 *func_00317F70(s32, s32, s32);
+f32 *func_00317F70(s32, u32, u32);
 
-void func_00319110(unk_func_00319110_0 *arg0, s32 arg1, s32 arg2) {
+void func_00319110(unk_func_00319110_0 *arg0, unk_func_00317BC0_0 *arg1, s32 arg2) {
     u32 i;
     u32 j;
     f32 t;

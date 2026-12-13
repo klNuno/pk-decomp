@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+In the European executable, [reversing two indices](discoveries.md#-reversing-a-pair-selects-the-same-cell) selects the same float. The code shows how the game updates that value. [Which objects use it](mysteries.md#question-40) remains open.
+
 The European [lock routines](discoveries.md#-only-the-last-release-signals-the-semaphore) count nested entries by one thread. Whether another thread ever [waits long enough to affect play](mysteries.md#question-39) is unknown.
 
 A [short read](discoveries.md#-a-short-read-can-leave-the-end-flag-clear) left the end flag clear in a synthetic ten-byte range. [Occurrence in game files](mysteries.md#question-38) remains unverified.

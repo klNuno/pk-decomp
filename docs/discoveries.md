@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Reversing a pair selects the same cell](#-reversing-a-pair-selects-the-same-cell).
 - [Only the last release signals the semaphore](#-only-the-last-release-signals-the-semaphore).
 - [A short read can leave the end flag clear](#-a-short-read-can-leave-the-end-flag-clear).
 - [A missing slot returns zero but an invalid ID leaves the output alone](#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone).
@@ -308,6 +309,30 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Reversing a pair selects the same cell
+
+For four indices, the game needs ten floats to store all pairs, including each index paired with itself. Pairs (1, 3) and (3, 1) both select cell 6, counting from zero. We know how the values change. [What they control during play](mysteries.md#question-40) remains open.
+
+<details>
+<summary>Check the row lengths and three updates in the European build</summary>
+
+[The lookup](../src/text_3017a0/func_00317BC0.c) compares the indices as unsigned integers at `0x00317BC0` and puts the smaller one first. For valid indices `i <= j` and dimension `n`, the first `i` rows occupy `i*n - i*(i-1)/2` cells. The routine adds `j-i`, scales by four at `0x00317BFC` and returns the address. [The clearing routine](../src/text_3017a0/func_00317710.c) clears space for `n*(n+1)/2` floats. [The initializer](../src/text_3017a0/func_00317F00.c) writes the bits for 1.0 at the start of each row.
+
+The table entry at `0x0035F2A8` points to [the update](../src/text_3017a0/func_00319110.c). Starting from ten zeros with indices 3 and 1 and a weight of 2, the call at `0x00319154` selects cell 6 for addition. The calls at `0x00319174` and `0x00319194` select diagonal cells 9 and 4 for subtraction. The three cells end at 2, -2 and -2 respectively.
+
+After splitting the European build, run these checks and inspect each `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00317BC0 00319110 00317710 00317F00; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/text_3017a0/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+A host test enumerated rows of lengths `n` down to 1 and checked both index orders for dimensions 1 through 64. All 89,440 ordered pairs agreed. A separate test ran 1,496 updates for dimensions 1 through 16 with the optional third argument zero. These tests used valid indices and small dimensions. They do not establish runtime bounds or cover the optional second table.
 
 </details>
 
