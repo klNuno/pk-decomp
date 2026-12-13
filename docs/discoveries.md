@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [One bit selects a vector or zero](#-one-bit-selects-a-vector-or-zero).
 - [Nine entry kinds share four callbacks](#-nine-entry-kinds-share-four-callbacks).
 - [A width of 512 selects fixed coordinates](#-a-width-of-512-selects-fixed-coordinates).
 - [A full tile keeps all 8192 bytes](#-a-full-tile-keeps-all-8192-bytes).
@@ -317,6 +318,34 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 One bit selects a vector or zero
+
+In the European build, script operation `0x103` returns the second entry's three coordinates only when a flag is set. Otherwise it returns three zeros. Both results have type `0x15`. [Which scripts use this choice in play](mysteries.md#question-49) remains open.
+
+<details>
+<summary>Follow operation 0x103 from the jump table to bit 2</summary>
+
+[The dispatcher](../src/text_200eb0/func_00215410.c) subtracts `0x101` at `0x00215498`. Index 2 in the table at `0x0034DEB0` leads to `0x00215810`. The group starts its entries at offset 8 and each [entry](../include/func_00215370.h) takes `0x28` bytes. The code selects the second at offset `0x30`, reads its word at `+0x20` and passes 2 as the bit index.
+
+[The wrapper](../src/text_160390/func_00161F70.c) reads a second address at offset 4 from that word's target. A value of −1 returns false immediately. Otherwise [the bit test](../src/text_160390/func_001622C0.c) reads the halfword at offset 2 of the second record. Mask `0x0004` selects bit 2, counting from zero. The branch at `0x00215834` chooses between copying the vector at entry offset `0x10` and writing zeros.
+
+After [building](../README.md#building), run from the repository root:
+
+```sh
+for unit in text_200eb0/func_00215410 text_160390/func_00161F70 text_160390/func_001622C0; do
+    name=${unit##*/}
+    .venv/bin/python -I tools/fmatch.py diff "$name" "src/$unit.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "$name" || exit 1
+done
+grep -E '00215498|0034DEB8|00215814|00215828|0021582C|00215834|0021584C|00215868' build/fmatch/func_00215410/target.s
+grep -E '00161FB0|00161FB4|00161FC8' build/fmatch/func_00161F70/target.s
+grep -E '001622C4|001622D0|001622E0' build/fmatch/func_001622C0/target.s
+```
+
+Expect three matches and a table word pointing to `0x00215810`. To repeat the synthetic test, set the second vector to (3, −2, 7) and vary the halfword from 0 through 65,535. Exactly 32,768 values selected the vector. The rest returned zero, as did a separate test with the −1 address. This assumes readable records for ordinary addresses. The C shift requires the narrowed index to be between 0 and 31. This path always passes 2. No gameplay trace establishes the meaning of the flag.
 
 </details>
 

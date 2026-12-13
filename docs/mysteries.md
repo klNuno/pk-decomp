@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-eight questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-nine questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -73,3 +73,7 @@ Forty-eight questions about the retail builds, game rules and unused content. Ea
 ## Entry callbacks
 
 - [ ] <a name="question-48"></a>48. Which entries use [the callback selector](discoveries.md#-nine-entry-kinds-share-four-callbacks) in play? Record the count and allocated capacity at `0x001843B0`. Compare the selected slot with the index and target at `0x001864A4` and follow any draw calls to a displayed frame.
+
+## Script vectors
+
+- [ ] <a name="question-49"></a>49. Which scripts use [operation `0x103`](discoveries.md#-one-bit-selects-a-vector-or-zero) in play? Record the script location, the second entry and the return value at `0x00215834`. Follow the result to its first use.
