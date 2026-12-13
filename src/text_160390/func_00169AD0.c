@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_001DB790.h"
 
 typedef struct unk_func_00169AD0_0 {
     s32 unk_00;
@@ -23,7 +23,6 @@ void *fn_p_vGenAlloc(u32, u8);
 s16 func_0012AA40();
 void func_00136B10(u8, s32, s32);
 void func_00170060();
-u8 func_001DB790();
 void func_001DB870();
 void func_0016A030();
 void *memcpy(void *, void *, u32);

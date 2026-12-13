@@ -1,5 +1,5 @@
 /* profile: o0_301 */
-#include "common.h"
+#include "func_001DB790.h"
 
 void Erm_fn_v_UpdateLastError(s32, u8, s32, s32, s32, s32, s32, s32, char *, s32);
 void GAM_fn_vTreatExeParameters(void);
@@ -18,7 +18,6 @@ void func_001C0140(void);
 void func_001D0640(void);
 void func_001D6600(void);
 void func_001DAF80(void);
-u8 func_001DB790(char *, char *);
 void func_001E79F0(void);
 extern char D_00333630[];
 extern char D_00333640[];

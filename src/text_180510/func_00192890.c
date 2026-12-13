@@ -1,8 +1,7 @@
-#include "common.h"
+#include "func_001DB790.h"
 
 void Erm_fn_v_UpdateLastError();
 void func_001653A0();
-u8 func_001DB790();
 extern char D_00333450[];
 extern char D_00333460[];
 extern char D_00349DE8[];

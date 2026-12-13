@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_002D86D0.h"
 
 typedef struct {
     u8 pad_00[0x28];
@@ -16,7 +16,6 @@ s32 func_002D6950(u8 *, s32);
 void *func_002D78F0(s32, s32, s32);
 s32 func_002D79D0(s32, s32);
 void *func_002D8490(void *, s32, unk_func_002CF8F0_0 *);
-void *func_002D86D0(s32, s32, s32);
 bool func_002D8EB0(void *, s32, u8 *);
 void func_00308360(char *, char *, s32);
 bool mfn_bPlay__16CExtraEventActorFRCQ24usnd13CEventResDataiPFl_v(void *, unk_func_002CF8F0_0 *, s32, void (*)(s32));
@@ -76,7 +75,7 @@ s32 func_002CF8F0(s32 arg0, s32 arg1, s32 arg2, unk_func_002CF8F0_0 *volatile ar
             }
             actorId = func_002D79D0(group, arg0);
             if (actorId != 0) {
-                instance = func_002D86D0(actorId, arg1, 0);
+                instance = func_002D86D0((void *)actorId, arg1, 0);
                 if (instance == 0) {
                     func_00308360(D_0035AD70, D_0035AD60, 0xE1);
                 }

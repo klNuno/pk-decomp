@@ -1,7 +1,6 @@
 /* profile: o0_301 */
-#include "common.h"
+#include "func_001DB790.h"
 
-u8 func_001DB790(char *, char *);
 void Erm_fn_v_UpdateLastError(s32, u8, s32, s32, s32, s32, s32, s32, char *, s32);
 extern char D_00333A48[];
 extern char D_00333A60[];

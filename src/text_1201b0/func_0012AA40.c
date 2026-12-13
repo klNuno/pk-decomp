@@ -1,9 +1,8 @@
-#include "common.h"
+#include "func_001DB790.h"
 
 void Erm_fn_v_UpdateLastError(s32, u8, s32, s32, s32, s32, s32, s32, char *, s32);
 s32 func_0012AC50(s32);
 s32 func_0012AC60(s32);
-u8 func_001DB790(char *, char *);
 void *memset(void *, s32, u32);
 extern char D_00330CB8[];
 extern char D_00330CD0[];

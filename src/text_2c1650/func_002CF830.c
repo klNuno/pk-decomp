@@ -1,9 +1,8 @@
-#include "common.h"
+#include "func_002D86D0.h"
 
 void *func_002D6290();
 void *func_002D6950(void *, s32);
 void *func_002D79D0(void *, s32);
-void *func_002D86D0(void *, s32, s32);
 s32 func_002D92F0(void *, s32);
 
 s32 func_002CF830(s32 arg0, s32 arg1, s32 arg2) {

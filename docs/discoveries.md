@@ -22,6 +22,8 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Error registration can return the unset value](#-error-registration-can-return-the-unset-value).
+- [A missing event argument selects key zero](#-a-missing-event-argument-selects-key-zero).
 - [A scan writes its current index into the last record](#-a-scan-writes-its-current-index-into-the-last-record).
 - [An update reads the object state again before its second step](#-an-update-reads-the-object-state-again-before-its-second-step).
 - [A script operation copies values through two levels of lists](#-a-script-operation-copies-values-through-two-levels-of-lists).
@@ -322,6 +324,45 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 🔢 Error registration can return the unset value
+
+[One caller](../src/text_1201b0/func_00129B60.c) treats 255 as an empty registration slot. [The registration routine](../src/text_1c07d0/func_001DB790.c) can return that same value. When the counter reaches 255, the routine reports an error. If reporting returns and leaves the counter unchanged, the routine still fills slot 255, returns 255 and wraps the counter to zero. [Does this happen in play?](mysteries.md#question-54)
+
+<details>
+<summary>Check the two pointer writes and the returned byte</summary>
+
+After splitting the European executable, run these commands from the repository root.
+
+```sh
+for unit in text_1201b0/func_00129B60 text_1c07d0/func_001DB790 text_2c1650/func_002D86D0
+do
+    .venv/bin/python -I tools/fmatch.py diff "${unit#*/}" "src/$unit.c"
+    .venv/bin/python -I tools/fmatch.py asm "${unit#*/}"
+done
+grep -E '00129B84|00129B90|00129BDC|00129BE8' build/fmatch/func_00129B60/target.s
+grep -E '001DB7AC|001DB7E0|001DB7E8|001DB808|001DB80C|001DB810|001DB818|001DB844|001DB848|001DB850' build/fmatch/func_001DB790/target.s
+grep -E '002D86F4|002D86FC|002D8728|002D8730|002D873C|002D8748|002D8760|002D8784' build/fmatch/func_002D86D0/target.s
+```
+
+The two calls at `0x00129B84` and `0x00129BDC` save their results in separate bytes. Inside registration, the call at `0x001DB7E0` can change the counter before the reload at `0x001DB7E8`. The first pointer goes into `D_005FF640` at `0x001DB808`. The second goes into `D_005FF240` at `0x001DB810`, in the branch delay slot. Both stores run for every index. Only index zero clears offsets 0 and 8 of three 20-byte error records. The load at `0x001DB848` supplies the return value. The store at `0x001DB850` writes the incremented low byte.
+
+To reproduce the boundary with synthetic data, provide two arrays of 256 pointers and stub the error reporter. Start at 255. A stub that sets the counter to 7 redirects both writes to slot 7 and gives a return value of 7 and a new count of 8. A stub that leaves it alone gives 255 and zero. These tests do not establish whether the real reporter returns at this limit.
+
+</details>
+
+### 🔎 A missing event argument selects key zero
+
+[The lookup](../src/text_2c1650/func_002D86D0.c) still checks both keys when its last argument is null. It takes the first matching entry in list order. The two direct callers at [0x002CF8A0](../src/text_2c1650/func_002CF830.c) and [0x002CFAC8](../src/text_2c1650/func_002CF8F0.cpp) pass null.
+
+<details>
+<summary>Follow the iterator and test two entries with the same ID</summary>
+
+Use the last command in [the registration check](#-error-registration-can-return-the-unset-value) after running its build loop. The branch at `0x002D86F4` skips the key load at offset `0x28` when the argument is null. The floating-point load and store at `0x002D8728` and `0x002D8730` copy a four-byte iterator. The comparisons use integer fields at offsets `0x24` and `0x20`. A mismatch follows the next link at offset 4. The list ends when the iterator reaches the sentinel.
+
+For a synthetic circular list with two entries whose fields at `(0x20, 0x24)` are `(7, 1)` then `(7, 0)`, a search for ID 7 with a null argument returns the second entry. Supply a record with 1 at `0x28` and it returns the first. The test assumes valid links, readable entries and addresses that fit the PS2 representation. It gives no evidence that the non-null path runs in play.
 
 </details>
 
