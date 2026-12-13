@@ -1,6 +1,6 @@
 #include "common.h"
 
-void c4sdk_malloc();
+void *c4sdk_malloc(void *, s16);
 void func_00304B00(void *);
 
 void *func_002CD2A0(void *arg0, s16 arg1) {

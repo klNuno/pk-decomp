@@ -24,7 +24,8 @@ static inline void c4sdk_malloc_rep_dtor(unk_c4sdk_malloc_0 *p) {
     }
 }
 
-unk_c4sdk_malloc_1 *c4sdk_malloc(unk_c4sdk_malloc_1 *arg0, s16 arg1) {
+void *c4sdk_malloc(void *slot, s16 arg1) {
+    unk_c4sdk_malloc_1 *arg0 = slot;
     unk_c4sdk_malloc_0 *rep;
     unk_c4sdk_malloc_0 *p;
     s32 n;

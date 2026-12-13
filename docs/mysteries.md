@@ -1,6 +1,6 @@
 # Open questions
 
-Thirty-four questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirty-five questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -47,3 +47,4 @@ Thirty-four questions about the retail builds, game rules and unused content. Ea
 - [ ] <a name="question-32"></a>32. Which effects use the [two drawing scales](discoveries.md#-two-drawing-paths-use-different-scales)? Stop at `0x00269CD8` and `0x00269DC0` in the European build. Record the scene and the shared value on entry, then compare it with the value read at `0x00190AE8` and capture the resulting frame.
 - [ ] <a name="question-33"></a>33. What does the [extra byte in a buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) hold during play? In the European build, stop at `0x003018D8`. Record the scene, the length at offset 0 of the record in `s0` and the byte at that length from the source pointer in `a1`. Check the copy count in `a2` after the delay slot.
 - [ ] <a name="question-34"></a>34. Does the game ever ask to [remove a missing name](discoveries.md#-three-calls-still-run-when-a-name-is-missing)? In the European executable, record the scene and caller at `0x002D0384`. Compare the two pointers at `0x002D3C04`. If they match, trace the calls at `0x002D0398`, `0x002D03A0` and `0x002D03A8` and compare the result with a successful removal.
+- [ ] <a name="question-35"></a>35. Which sound data uses [the same key twice](discoveries.md#-a-repeated-key-keeps-its-first-entry)? Break at `0x00300EDC` in the European build. Record the scene, the result pointer at `sp + 0x80` and the flag at `sp + 0x84`. For a repeated pointer with flag 0, compare the key at node offset `0x0C` with the earlier request and check whether the value at `0x10` changed between calls.

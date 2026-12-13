@@ -1,12 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
-
-typedef struct {
-    u32 length;
-    u32 capacity;
-    u32 unk_08;
-    u8 *data;
-} unk_func_00301860_0;
+#include "func_003017A0.h"
 
 void *func_002D2BC0(s32);
 void *memcpy(void *, const void *, u32);

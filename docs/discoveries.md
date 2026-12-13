@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- A repeat lookup skips insertion and returns the original value address. [A repeated key keeps its first entry](#-a-repeated-key-keeps-its-first-entry)
 - A failed lookup skips removal but still reaches three calls. [Three calls still run when a name is missing](#-three-calls-still-run-when-a-name-is-missing)
 - The 17th entry triggers a resize. [Three record types share a list that grows by 16](#-three-record-types-share-a-list-that-grows-by-16)
 - Two script tests can both fail. [One positive value is enough but it takes two negatives](#-one-positive-value-is-enough-but-it-takes-two-negatives)
@@ -283,7 +284,7 @@ When the engine makes a private copy of a four-byte value on this path, it reque
 <details>
 <summary>Trace the copy decision and compare lengths 3 and 4</summary>
 
-In the European executable, the [tree insertion routine](../src/text_2e1730/func_00301640.cpp) calls `func_003017A0` at `0x00301704`. At `0x003017E0` the caller of the copy routine reads the word at offset 8 of the source record. A nonzero word takes the shared path. The code increments it and keeps the original pointer. A zero word takes the other path, which [requests a 16-byte record](../src/text_3017a0/func_00301900.c) and calls the [copy routine](../src/text_3017a0/func_00301860.c) at `0x00301824` if the placement helper returned a nonzero pointer.
+In the European executable, the [tree insertion routine](../src/text_2e1730/func_00301640.cpp) calls the [member copy](../src/text_3017a0/func_003017A0.cpp) at `0x00301704`. At `0x003017E0` the caller of the copy routine reads the word at offset 8 of the source record. A nonzero word takes the shared path. The code increments it and keeps the original pointer. A zero word takes the other path, which [requests a 16-byte record](../src/text_3017a0/func_00301900.c) and calls the [copy routine](../src/text_3017a0/func_00301860.c) at `0x00301824` if the placement helper returned a nonzero pointer.
 
 The copy sets the new word at offset 8 to 1. For length `n` at offset 0, instructions at `0x0030188C` through `0x00301898` store `n + 3 - (n & 3)` at offset 4. The [allocation call](../src/text_2c1650/func_002D2BC0.c) at `0x003018B8` requests one more byte. The delay slot at `0x003018DC` supplies `n + 1` to `memcpy`.
 
@@ -294,11 +295,40 @@ for address in 00301860 002D2BC0 001613C0 00301900; do
     .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
     .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
 done
-.venv/bin/python -I tools/fmatch.py asm func_003017A0
-.venv/bin/python -I tools/fmatch.py asm func_00301640
+for address in 003017A0 00301640; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.cpp" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
 ```
 
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
+
+Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A repeated key keeps its first entry
+
+When this part of the sound engine encounters the same key twice, it keeps the existing entry. Even a different value supplied with the second request leaves the stored value alone. We have yet to see [which keys repeat in play](mysteries.md#question-35) or hear any effect.
+
+<details>
+<summary>Trace a lookup and an insertion in the European executable</summary>
+
+Case 3 of the [reader](../src/text_3017a0/func_00302AF0.cpp) calls the [object variable routine](../src/text_2e1730/func_00300E30.cpp) at `0x00302C60`. That routine prepares a temporary value before calling the [tree search](../src/text_2e1730/func_003014B0.cpp) at `0x00300ECC`. The search compares the key at node offset `0x0C`. On equality, the branch at `0x003015A8` goes to `0x003015DC` and writes the existing node into the result. A missing key reaches the [insertion call](../src/text_2e1730/func_00301640.cpp) at `0x003015C0`. Only insertion calls the [member copy](../src/text_3017a0/func_003017A0.cpp) at `0x00301704`.
+
+The result holds a node pointer and a byte at offset 4. The insertion path reads that byte from `0x0035F788`, initially 1. The existing entry path reads it from `0x0035F78C`, initially 0. The caller takes the pointer at `0x00300EDC` and adds `0x10` at `0x00300F60` to return the address of the value in either case.
+
+After the European split, compare the routines and inspect the two initial bytes in the extracted executable.
+
+```sh
+for address in 00302AF0 00300E30 003014B0 00301640 003017A0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.cpp" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+od -An -tu1 -j $((0x25F808)) -N 5 extract/eu/SLES_507.73
+```
+
+For a synthetic check, replace the comparison helpers with a one-word comparison and have insertion record its arguments and return a fresh node. Use an empty tree, then one node with key 10 and a value field of 7. Try keys 9, 10 and 11 with the incoming field set to 9. The empty tree and both unequal keys reached insertion once each. Key 10 returned the original node with the field still at 7. This checks the search decision with simulated keys. It leaves the actual contents of sound data unverified.
 
 </details>
 

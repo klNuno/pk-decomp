@@ -74,3 +74,5 @@ The [two drawing scales](discoveries.md#-two-drawing-paths-use-different-scales)
 The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the European PS2 executable preserves one byte beyond the recorded length. Synthetic inputs show that this byte can survive unchanged even when nonzero. [Its role during play](mysteries.md#question-33) remains open.
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
+
+The European PS2 [sound variable lookup](discoveries.md#-a-repeated-key-keeps-its-first-entry) returns an existing entry when the keys compare equal. Four synthetic searches checked the insertion decision. [Repeated keys in game data](mysteries.md#question-35) remain unverified.
