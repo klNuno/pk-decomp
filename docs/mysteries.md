@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-seven questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-eight questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -69,3 +69,7 @@ Forty-seven questions about the retail builds, game rules and unused content. Ea
 ## Rectangle coordinates
 
 - [ ] <a name="question-47"></a>47. When does [the fixed rectangle](discoveries.md#-a-width-of-512-selects-fixed-coordinates) reach the screen? Record both dimensions at `0x002AB2EC`, identify the selected path and follow the two position packets through the frame. Check for later draws covering the same area.
+
+## Entry callbacks
+
+- [ ] <a name="question-48"></a>48. Which entries use [the callback selector](discoveries.md#-nine-entry-kinds-share-four-callbacks) in play? Record the count and allocated capacity at `0x001843B0`. Compare the selected slot with the index and target at `0x001864A4` and follow any draw calls to a displayed frame.

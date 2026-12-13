@@ -1,25 +1,6 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_001843B0.h"
 #include "func_002C2EF0.h"
-
-typedef struct {
-    u8 pad_00[0x10];
-    s32 *unk_10;
-} unk_func_00184570_0;
-
-typedef struct {
-    unk_func_00184570_0 *unk_00;
-    u8 pad_04[2];
-    s8 unk_06;
-    u8 pad_07;
-    u32 unk_08;
-    u8 pad_0C[0x44];
-} unk_func_00184570_1;
-
-typedef struct {
-    u8 pad_00[0x88];
-    unk_func_00184570_1 unk_88[1];
-} unk_func_00184570_2;
 
 typedef struct {
     u8 pad_00[0x1CC];
@@ -51,7 +32,6 @@ extern f32 D_0035F4E0;
 extern unk_func_00184570_3 *D_0035FB04;
 extern s32 D_0035FB74;
 extern s32 D_0035FD50;
-extern unk_func_00184570_0 *D_0035FD58;
 extern s32 D_0035FD5C;
 extern s32 D_0035FD68;
 extern s32 D_0035FD6C;
@@ -64,12 +44,12 @@ extern u32 D_007B24E8[];
 extern s32 D_007B8480[];
 extern u8 *D_007B8F58[];
 
-void func_00184570(unk_func_00184570_2 *arg0) {
-    unk_func_00184570_0 *temp = D_0035FD58;
+void func_00184570(CallbackOwner *arg0) {
+    CallbackSource *temp = D_0035FD58;
     s32 temp2 = D_0035FD5C;
-    unk_func_00184570_0 *temp3;
-    unk_func_00184570_1 *temp4;
-    unk_func_00184570_1 *temp5;
+    CallbackSource *temp3;
+    CallbackEntry *temp4;
+    CallbackEntry *temp5;
     s8 temp6;
     u32 temp7;
 

@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Nine entry kinds share four callbacks](#-nine-entry-kinds-share-four-callbacks).
 - [A width of 512 selects fixed coordinates](#-a-width-of-512-selects-fixed-coordinates).
 - [A full tile keeps all 8192 bytes](#-a-full-tile-keeps-all-8192-bytes).
 - [Removing entries preserves the order of the survivors](#-removing-entries-preserves-the-order-of-the-survivors).
@@ -316,6 +317,48 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Nine entry kinds share four callbacks
+
+In the European build, kinds 1 and 7 select the same callback. So do 3 and 4. Kinds 0, 5 and 6 leave the slot empty when the entry passes the checks. The code also has a separate path for a count of zero. [Which entries use these paths in play](mysteries.md#question-48) remains open.
+
+<details>
+<summary>Check the nine destinations and follow a callback</summary>
+
+[The caller](../src/text_160390/func_00165FD0.c) invokes [the selector](../src/text_180510/func_001843B0.c) at `0x00166120`. For a non-null owner the selector clears four slots starting at offset `0xCC`, spaced `0x50` bytes apart. With the fields at `+0x70` and `+0x60` both zero, the count at `+0x84` selects the path.
+
+For a positive count, each [entry](../include/func_001843B0.h) needs a source pointer. The selector skips the assignment if bit 1 of byte 7 is set, the pointer at source offset `0x10` is null or the word it points to is zero. Otherwise it clears that slot and uses the signed byte at entry offset 4 to select a destination.
+
+| Kind | Destination | Callback stored |
+| --- | --- | --- |
+| 0, 5, 6 | `0x00184544` | None |
+| 1, 7 | `0x00184540` | [00184570](../src/text_180510/func_00184570.c) |
+| 2 | `0x00184528` | [00184D70](../src/text_180510/func_00184D70.c) |
+| 3, 4 | `0x00184530` | [00185160](../src/text_180510/func_00185160.c) |
+| 8 | `0x00184538` | [00184970](../src/text_180510/func_00184970.c) |
+
+The destinations are inside the selector. The stores at `0x0018452C`, `0x00184534` and `0x0018453C` run in branch delay slots. Values outside 0 through 8 skip the table. With a count of zero, the selector instead checks the source at owner offset `0x4C` and flags in the first entry. If both `0x40` and `0x20` are set and the source checks pass, `0x40` takes priority.
+
+After splitting the European build, compare the selector and read its nine little-endian table words. Inspect the indirect call in `build/fmatch/func_001863F0/target.s`.
+
+```sh
+.venv/bin/python -I tools/fmatch.py diff func_001843B0 src/text_180510/func_001843B0.c || exit 1
+for address in 001843B0 001863F0; do
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I - <<'PY'
+from pathlib import Path
+from struct import unpack
+table = Path("build/fmatch/func_001843B0/table.bin").read_bytes()
+for kind, address in enumerate(unpack("<9I", table)):
+    print(kind, f"{address:08X}")
+PY
+grep -E '001864A4|001864B0|001864B4' build/fmatch/func_001863F0/target.s
+```
+
+At `0x001864A4` the consumer reads the slot indexed by `D_0035FB74`. At `0x001864B0` it calls a non-null target with the owner as its argument. The initial four clears do not establish an upper bound on the count. The loop trusts that storage exists for every visited entry. The table alone cannot identify a visible effect.
 
 </details>
 

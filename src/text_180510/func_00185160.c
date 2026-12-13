@@ -1,25 +1,6 @@
 /* profile: opt_300_noprop */
-#include "common.h"
+#include "func_001843B0.h"
 #include "func_002C2EF0.h"
-
-typedef struct {
-    u8 pad_00[0x10];
-    s32 *unk_10;
-} unk_00185160_0;
-
-typedef struct {
-    unk_00185160_0 *unk_00;
-    u8 pad_04[2];
-    s8 unk_06;
-    u8 pad_07;
-    s32 unk_08;
-    u8 pad_0C[0x44];
-} unk_00185160_1;
-
-typedef struct {
-    u8 pad_00[0x88];
-    unk_00185160_1 unk_88[];
-} unk_00185160_2;
 
 typedef struct {
     u8 unk_00 : 1;
@@ -45,7 +26,6 @@ extern f32 D_0035F4E0;
 extern u8 *D_0035FB04;
 extern s32 D_0035FB74;
 extern s32 D_0035FD50;
-extern unk_00185160_0 *D_0035FD58;
 extern s32 D_0035FD5C;
 extern s32 D_0035FD68;
 extern s32 D_0035FD6C;
@@ -58,11 +38,11 @@ extern s32 D_007B24E8[];
 extern s32 D_007B8480[];
 extern u8 *D_007B8F58[];
 
-void func_00185160(unk_00185160_2 *arg0) {
-    unk_00185160_0 *temp = D_0035FD58;
+void func_00185160(CallbackOwner *arg0) {
+    CallbackSource *temp = D_0035FD58;
     s32 temp2 = D_0035FD5C;
-    unk_00185160_0 *temp3;
-    unk_00185160_1 *temp4;
+    CallbackSource *temp3;
+    CallbackEntry *temp4;
 
     D_0035FD50 = 0;
     D_0035FD58 = 0;
@@ -87,7 +67,7 @@ void func_00185160(unk_00185160_2 *arg0) {
         D_0035FD50 = 0;
     }
     {
-        unk_00185160_1 *temp5 = &arg0->unk_88[D_0035FB74];
+        CallbackEntry *temp5 = &arg0->unk_88[D_0035FB74];
         if ((s8)(temp5 != NULL ? temp5->unk_06 : 0) == 4) {
             D_0035FD80 = 1;
         }
