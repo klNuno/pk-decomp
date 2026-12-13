@@ -88,4 +88,4 @@ Fifty-four questions about the retail builds, game rules and unused content. Eac
 
 ## Error reporting
 
-- [ ] <a name="question-54"></a>54. Does [error registration](discoveries.md#-error-registration-can-return-the-unset-value) ever reach 255 in play? Watch the byte at `0x003600EC` before and after the call at `0x001DB7E0` and check whether control returns.
+- [ ] <a name="question-54"></a>54. Does [error registration](discoveries.md#-error-registration-stops-when-the-counter-is-already-255) reach 255 in play, and does another attempt follow? Watch for the counter at `0x003600EC` changing from 254 to 255 at `0x001DB850`. Log separately whether a later call enters `0x001DB790` with 255 and reaches `0x001DB7E0`.

@@ -22,7 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
-- [Error registration can return the unset value](#-error-registration-can-return-the-unset-value).
+- [Error registration stops when the counter is already 255](#-error-registration-stops-when-the-counter-is-already-255).
 - [A missing event argument selects key zero](#-a-missing-event-argument-selects-key-zero).
 - [A scan writes its current index into the last record](#-a-scan-writes-its-current-index-into-the-last-record).
 - [An update reads the object state again before its second step](#-an-update-reads-the-object-state-again-before-its-second-step).
@@ -327,29 +327,34 @@ Repeat those lengths through the member copy with the source word at offset 8 se
 
 </details>
 
-### 🔢 Error registration can return the unset value
+### 🔢 Error registration stops when the counter is already 255
 
-[One caller](../src/text_1201b0/func_00129B60.c) treats 255 as an empty registration slot. [The registration routine](../src/text_1c07d0/func_001DB790.c) can return that same value. When the counter reaches 255, the routine reports an error. If reporting returns and leaves the counter unchanged, the routine still fills slot 255, returns 255 and wraps the counter to zero. [Does this happen in play?](mysteries.md#question-54)
+[Registration](../src/text_1c07d0/func_001DB790.c) with a count of 254 fills slot 254, returns 254 and raises the count to 255. The next attempt enters the European error handler before writing either pointer. There is no normal return to registration from that call. [How far does the count get in play?](mysteries.md#question-54)
 
 <details>
-<summary>Check the two pointer writes and the returned byte</summary>
+<summary>Trace the last successful write and both paths through the error handler</summary>
 
 After splitting the European executable, run these commands from the repository root.
 
 ```sh
-for unit in text_1201b0/func_00129B60 text_1c07d0/func_001DB790 text_2c1650/func_002D86D0
+for unit in text_1201b0/func_00129B60 text_1c07d0/func_001DB790 text_1c07d0/Erm_fn_v_UpdateLastError
 do
     .venv/bin/python -I tools/fmatch.py diff "${unit#*/}" "src/$unit.c"
     .venv/bin/python -I tools/fmatch.py asm "${unit#*/}"
 done
 grep -E '00129B84|00129B90|00129BDC|00129BE8' build/fmatch/func_00129B60/target.s
-grep -E '001DB7AC|001DB7E0|001DB7E8|001DB808|001DB80C|001DB810|001DB818|001DB844|001DB848|001DB850' build/fmatch/func_001DB790/target.s
-grep -E '002D86F4|002D86FC|002D8728|002D8730|002D873C|002D8748|002D8760|002D8784' build/fmatch/func_002D86D0/target.s
+grep -E '001DB794|001DB7A8|001DB7AC|001DB7C0|001DB7D0|001DB7E0|001DB7E4|001DB7E8|001DB808|001DB80C|001DB810|001DB848|001DB84C|001DB850' build/fmatch/func_001DB790/target.s
+grep -E '001DB020|001DB028|001DB040|001DB098|001DB09C|001DB0A0|001DB0C8|001DB0E8|001DB0EC|001DB0F4|001DB0FC|001DB124|001DB128|001DB148|001DB14C|001DB150|001DB158|001DB20C|001DB2C8|001DB2D0|001DB2D4|001DB2DC|001DB2E4' build/fmatch/Erm_fn_v_UpdateLastError/target.s
 ```
 
-The two calls at `0x00129B84` and `0x00129BDC` save their results in separate bytes. Inside registration, the call at `0x001DB7E0` can change the counter before the reload at `0x001DB7E8`. The first pointer goes into `D_005FF640` at `0x001DB808`. The second goes into `D_005FF240` at `0x001DB810`, in the branch delay slot. Both stores run for every index. Only index zero clears offsets 0 and 8 of three 20-byte error records. The load at `0x001DB848` supplies the return value. The store at `0x001DB850` writes the incremented low byte.
+[One caller](../src/text_1201b0/func_00129B60.c) saves each returned index in a separate byte. With 254 in `D_003600EC`, the branch at `0x001DB7AC` skips the handler. The first pointer goes into `D_005FF640` at `0x001DB808` and the second into `D_005FF240` at `0x001DB810`, in the branch delay slot. The load at `0x001DB848` keeps 254 in the return register while the increment and store put 255 in the counter.
 
-To reproduce the boundary with synthetic data, provide two arrays of 256 pointers and stub the error reporter. Start at 255. A stub that sets the counter to 7 redirects both writes to slot 7 and gives a return value of 7 and a new count of 8. A stub that leaves it alone gives 255 and zero. These tests do not establish whether the real reporter returns at this limit.
+With 255 on entry, the branch falls through. The call at `0x001DB7E0` passes 3 in `a0` and 1 in `a3`. [The handler](../src/text_1c07d0/Erm_fn_v_UpdateLastError.c) saves them in `s4` and `s5`. Follow the record pointer test at `0x001DB0C8`.
+
+- With a record, the handler stores 1 at `0x001DB124` and reads it back at `0x001DB148`. The comparison at `0x001DB14C` gives 1 because `1 < 3`. The branch at `0x001DB150` is therefore not taken. The null message argument selects the path through `0x001DB20C` to `0x001DB2C8`. The optional callback invocation is at `0x001DB2DC` and the self-branch at `0x001DB2E4`.
+- Without a record, the optional callback invocation is at `0x001DB0F4` and the self-branch at `0x001DB0FC`.
+
+On either path, if execution reaches the callback check, a null callback or a callback that returns leads to the self-branch. A callback that never returns cannot resume registration either. Only a simulation that replaces the handler with a returning stub that leaves the counter unchanged writes slot 255, returns 255 and wraps the counter to zero. The European call has no normal path back to `0x001DB7E8`.
 
 </details>
 
@@ -360,7 +365,20 @@ To reproduce the boundary with synthetic data, provide two arrays of 256 pointer
 <details>
 <summary>Follow the iterator and test two entries with the same ID</summary>
 
-Use the last command in [the registration check](#-error-registration-can-return-the-unset-value) after running its build loop. The branch at `0x002D86F4` skips the key load at offset `0x28` when the argument is null. The floating-point load and store at `0x002D8728` and `0x002D8730` copy a four-byte iterator. The comparisons use integer fields at offsets `0x24` and `0x20`. A mismatch follows the next link at offset 4. The list ends when the iterator reaches the sentinel.
+With the European split ready, check the lookup and the two call delay slots.
+
+```sh
+for unit in func_002D86D0.c func_002CF830.c func_002CF8F0.cpp
+do
+    .venv/bin/python -I tools/fmatch.py diff "${unit%.*}" "src/text_2c1650/$unit"
+    .venv/bin/python -I tools/fmatch.py asm "${unit%.*}"
+done
+grep -E '002CF8A0|002CF8A4' build/fmatch/func_002CF830/target.s
+grep -E '002CFAC8|002CFACC' build/fmatch/func_002CF8F0/target.s
+grep -E '002D86F4|002D86FC|002D8728|002D8730|002D873C|002D8748|002D8760|002D8784' build/fmatch/func_002D86D0/target.s
+```
+
+Both delay slots clear `a2`. The branch at `0x002D86F4` skips the key load at offset `0x28` when the argument is null. The floating-point load and store at `0x002D8728` and `0x002D8730` copy a four-byte iterator. The comparisons use integer fields at offsets `0x24` and `0x20`. A mismatch follows the next link at offset 4. The list ends when the iterator reaches the sentinel.
 
 For a synthetic circular list with two entries whose fields at `(0x20, 0x24)` are `(7, 1)` then `(7, 0)`, a search for ID 7 with a null argument returns the second entry. Supply a record with 1 at `0x28` and it returns the first. The test assumes valid links, readable entries and addresses that fit the PS2 representation. It gives no evidence that the non-null path runs in play.
 
