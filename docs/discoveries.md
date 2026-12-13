@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Type 12 replaces a copy of the second vector](#-type-12-replaces-a-copy-of-the-second-vector).
 - [Error registration stops when the counter is already 255](#-error-registration-stops-when-the-counter-is-already-255).
 - [A missing event argument selects key zero](#-a-missing-event-argument-selects-key-zero).
 - [A scan writes its current index into the last record](#-a-scan-writes-its-current-index-into-the-last-record).
@@ -324,6 +325,38 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Type 12 replaces a copy of the second vector
+
+When dispatch slot 65 calls [this routine](../src/text_261080/func_00261080.c), it reads both vectors. It keeps the first and replaces its local copy of the second with (0, 1, 0). The caller's vectors stay intact. [Which scenes use this path?](mysteries.md#question-55)
+
+<details>
+<summary>Trace the six reads, three replacements and a possible refusal</summary>
+
+After splitting the European executable, run these commands from the repository root.
+
+```sh
+grep -E '0025CE04|0025CE1[048C]|0025CE2[04]|0025EB(28|2C|30|34|38)' asm/eu/text_240fa0.s
+grep '0034EAE4' asm/eu/data/data_324580.data.s
+for unit in func_00261080 func_00266E40 func_002674B0
+do
+    .venv/bin/python -I tools/fmatch.py diff "$unit" "src/text_261080/$unit.c"
+    .venv/bin/python -I tools/fmatch.py asm "$unit"
+done
+grep -E '00261084|0026109C|002610A8|002610AC|002610B0|002610B4|002610B8|002610BC|002610C0|002610C4|002610C8|002610CC|002610D0|002610D4|002610D8|002610DC|002610E0|0026110C|00261124|00261138|0026113C|00261140' build/fmatch/func_00261080/target.s
+grep -E '00266EC8|00266ED0|00266EDC|00266EE4|00266EE8|00266F5C|00266F64|00266F6C|00266FCC|00266FD0|00266FDC|00266FE0|00267338|00267360|00267368|002673A4' build/fmatch/func_00266E40/target.s
+grep -E '002674C0|002674C8|002674D0|002674D4|002674E8|002674EC|002674F8' build/fmatch/func_002674B0/target.s
+```
+
+If execution reaches the table with index 65, the word at `0x0034E9E0 + 65 × 4` points to `0x0025EB28`. The call at `0x0025EB34` passes two pointers, a word and a float. Each component load has its own store before the next load. Both pointers must be readable. The stores at `0x002610D4`, `0x002610D8` and `0x002610E0` set Y, X and Z in that order. The last runs in the delay slot before `rand` starts.
+
+The [record writer](../src/text_261080/func_00266E40.c) receives type 12, the two copies, the word and three floats. The first float is triple the input. The other two share one random calculation because the call delay slot copies `f13` into `f14`. On success, check the first vector at offset `0x10`, the replacement at `0x30`, the equal floats at `0x54` and `0x58`, the triple at `0x6C` and the word at `0x70`. Type 12 calls `0x002592B0`, draws twice more and recalculates the vector at `0x20`.
+
+At a count of 500, the writer asks [the slot search](../src/text_261080/func_002674B0.c) for an index. If the first marker `0x60000000` occurs at index 499, the comparison against 499 fails and the search returns −1. The writer returns null before storing a record. The wrapper ignores that return.
+
+A host simulation used 256 controlled first draws, separate or identical input pointers and two initial states. With an empty table and input float 2, the stored triple was 6. With 500 entries and the first marker at 499, only the wrapper drew a number. The simulation replaced the random generator, math and vector helpers. These 1,024 cases do not establish which states occur in play or what appears on screen.
 
 </details>
 

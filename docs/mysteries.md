@@ -1,6 +1,6 @@
 # Open questions
 
-Fifty-four questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifty-five questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -89,3 +89,7 @@ Fifty-four questions about the retail builds, game rules and unused content. Eac
 ## Error reporting
 
 - [ ] <a name="question-54"></a>54. Does [error registration](discoveries.md#-error-registration-stops-when-the-counter-is-already-255) reach 255 in play, and does another attempt follow? Watch for the counter at `0x003600EC` changing from 254 to 255 at `0x001DB850`. Log separately whether a later call enters `0x001DB790` with 255 and reaches `0x001DB7E0`.
+
+## Type 12 records
+
+- [ ] <a name="question-55"></a>55. Which scenes reach [dispatch slot 65](discoveries.md#-type-12-replaces-a-copy-of-the-second-vector)? Break at `0x0025EB34`, record the input vectors and check whether `0x00266E40` returns a record or null.

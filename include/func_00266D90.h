@@ -45,5 +45,7 @@ extern u32 D_00360210;
 extern s32 D_00360244;
 
 void func_00266D90(void);
+unk_func_00266E40_1 *func_00266E40(u32, unk_func_00266E40_0 *, unk_func_00266E40_0 *,
+                                  s32, f32, f32, f32);
 
 #endif
