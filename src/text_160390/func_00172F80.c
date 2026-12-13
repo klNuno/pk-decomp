@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct unk_00172F80_0 {
     u8 unk_00_0 : 1;
@@ -33,9 +34,7 @@ void func_00285C10(void);
 void func_002CCB60(void);
 extern u32 D_007B2370[];
 extern u32 D_007B24E4[];
-extern unk_00172F80_0 D_007B0948;
 extern unk_00172F80_0 D_007B09D4;
-extern unk_00172F80_0 D_007B08C0;
 extern unk_00172F80_1 D_007B09D2;
 extern unk_00172F80_2 D_007B0910;
 extern unk_00172F80_2 D_007B0914;
@@ -60,11 +59,11 @@ extern void *D_0035FC34, *D_0035FC38;
 void func_00172F80(s32 arg0) {
     func_00285CA0(1);
     D_007B2370[0] &= ~0x400;
-    D_007B0948.unk_00_0 = 0;
+    D_007B0948.bits.unk_00_0 = 0;
     D_007B09D4.unk_00_5 = 1;
     D_007B24E4[0] &= ~0x400;
     D_007B2370[0] &= ~0x80;
-    D_007B08C0.unk_00_5 = 0;
+    D_007B08C0.bits.unk_00_5 = 0;
     D_007B09D2.unk_00_4 = 1;
     *D_007B8F58[0] = 0;
     D_007B2370[0] &= ~0x20;

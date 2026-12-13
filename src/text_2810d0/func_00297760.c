@@ -1,12 +1,7 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_002C2EF0.h"
 #include "func_0011B418.h"
-
-typedef struct {
-    u8 unk_00_0 : 3;
-    u8 pad_00 : 5;
-    u8 pad_01[8];
-} unk_func_00297760;
 
 void func_00100DB8(void);
 void func_00100DD0(void);
@@ -24,8 +19,6 @@ void func_002CC610(void);
 s32 func_00323000(s32, s32);
 
 extern char D_00350ED0[];
-extern unk_func_00297760 D_007B0820;
-extern u64 D_007B09D0[];
 extern s32 D_007B2370[];
 extern s32 D_007B2434[];
 extern u16 D_007B2438[];
@@ -58,7 +51,7 @@ void func_00297760(s32 arg0) {
             }
         }
         func_0028A160();
-        if (*(u64 *)(u32)D_007B09D0 != 0) {
+        if (*(u64 *)(RegisterAddress)&D_007B09D0.mask != 0) {
             func_002BFD60();
         }
         func_002CC610();
@@ -114,7 +107,7 @@ void func_00297760(s32 arg0) {
             D_007B8EBC[0] = 0xFFFFFFFF;
             return;
         }
-        D_007B0820.unk_00_0 = mode;
+        D_007B0820.first.mode = mode;
     }
     if (!(D_007B2438[0] & 1)) {
         if ((D_007B24E8[0] & 8) && D_007B7B9C[0]) {
@@ -138,10 +131,10 @@ void func_00297760(s32 arg0) {
         func_002857D0(0);
     }
     if (!(D_007B2438[0] & 2)) {
-        if (*(u64 *)(u32)D_007B09D0 != 0) {
+        if (*(u64 *)(RegisterAddress)&D_007B09D0.mask != 0) {
             func_002BFD60();
         }
-    } else if (*(u64 *)(u32)D_007B09D0 != 0) {
+    } else if (*(u64 *)(RegisterAddress)&D_007B09D0.mask != 0) {
         func_002BF970();
     }
     if (!(D_007B2370[0] & 0x40000)) {

@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A width of 512 selects fixed coordinates](#-a-width-of-512-selects-fixed-coordinates).
 - [A full tile keeps all 8192 bytes](#-a-full-tile-keeps-all-8192-bytes).
 - [Removing entries preserves the order of the survivors](#-removing-entries-preserves-the-order-of-the-survivors).
 - [Opposite samples can cancel each other](#-opposite-samples-can-cancel-each-other).
@@ -315,6 +316,35 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A width of 512 selects fixed coordinates
+
+The European build checks the width alone before choosing how to draw a rectangle. At 512 the two positions stay fixed even if the height changes. Other widths select a calculation that uses both dimensions. [Which frames show the difference](mysteries.md#question-47) remains open.
+
+<details>
+<summary>Trace the width check and the thirteen packets</summary>
+
+At `0x002AB2EC`, the caller reads `D_007B0778`. The branch at `0x002AB2F0` compares it with 512. Equality leads to [the fixed routine](../src/text_2c1650/func_002C2EF0.c) at `0x002AB2F8`. The branch goes to [the variable routine](../src/text_2c1650/func_002C31F0.c) at `0x002AB308`. [The bounds setup](../src/text_160390/func_00164010.c) also uses this width and the height at `D_007B077C`.
+
+Both paths [prepare thirteen packets](../include/func_002C31F0.h) for [the queue](../src/text_2c1650/func_002C1650.c). The sixth and eighth carry the positions. The fixed calls at `0x002C3090` and `0x002C3108` supply `(0x7080, 0x7000)` and `(0x9080, 0xAFF9)`. The variable calls at `0x002C33B0` and `0x002C3480` would instead supply `(0x6C80, 0x7100)` and `(0x9480, 0xAD00)` for a synthetic width of 640 and height of 480. These are packed coordinate fields, before any conversion to screen pixels.
+
+Packets eleven and twelve reuse the same 64-bit value at `0x007B0948`. Only the register byte changes from `0x47` to `0x48`. The other seven bytes of the second word come from the neighboring word in [the saved state](../include/func_002C2EF0.h).
+
+After splitting the European build, compare both routines and inspect the three files named `build/fmatch/func_<address>/target.s`. Count the calls to `func_002C1650` in each routine.
+
+```sh
+for address in 002C2EF0 002C31F0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/text_2c1650/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+    test "$(grep -c 'jal .*func_002C1650' "build/fmatch/func_$address/target.s")" = 13 || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_002AAE60
+grep -E '002AB2EC|002AB2F0|002AB2F8|002AB308' build/fmatch/func_002AAE60/target.s
+```
+
+The example assumes ordinary positive dimensions. The calls establish what enters the queue. Whether the rectangle survives later drawing and reaches a displayed frame needs a frame trace.
 
 </details>
 

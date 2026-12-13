@@ -1,12 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    u16 unk_00_0 : 1;
-    u16 unk_00_1 : 3;
-    u16 unk_00_4 : 8;
-    u16 unk_00_C : 4;
-    u8 pad_02[0xE];
-} unk_func_002C5260_0;
+#include "func_002C2EF0.h"
 
 typedef struct {
     u8 unk_00_0 : 5;
@@ -15,7 +8,6 @@ typedef struct {
     u8 pad_01[0xF];
 } unk_func_002C5260_1;
 
-extern unk_func_002C5260_0 D_007B0948;
 extern unk_func_002C5260_1 D_007B09D4;
 extern s32 D_007B2474[];
 extern f32 D_007B2478[];
@@ -54,8 +46,8 @@ void func_002C5260(s32 arg0, f32 arg1) {
         mode = 7;
         break;
     }
-    D_007B0948.unk_00_1 = mode;
+    D_007B0948.test.unk_00_1 = mode;
     D_007B09D4.unk_00_5 = 1;
-    D_007B0948.unk_00_4 = value;
+    D_007B0948.test.unk_00_4 = value;
     D_007B09D4.unk_00_5 = 1;
 }

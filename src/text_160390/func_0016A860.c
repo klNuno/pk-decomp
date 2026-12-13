@@ -1,4 +1,5 @@
 #include "func_0016BED0.h"
+#include "func_002C2EF0.h"
 
 extern u32 D_007B24E8[];
 extern s32 D_007B8480[];
@@ -43,16 +44,16 @@ void func_0016A860(void) {
     func_0018BA40();
     func_00285CA0(0);
     D_007B2370[0] &= ~0x800;
-    D_007B0948.unk_02_0 = 1;
+    D_007B0948.bits.unk_02_0 = 1;
     D_007B09D4.unk_00_5 = 1;
-    D_007B0948.unk_02_1 = 1;
+    D_007B0948.bits.unk_02_1 = 1;
     D_007B09D4.unk_00_5 = 1;
     D_007B24E8[0] &= D_007B8480[0] == 0 ? ~2 : ~0x200;
-    D_007B08C0.unk_00_4 = (D_007B24E8[0] & 0xF) ? 1 : 0;
+    D_007B08C0.bits.unk_00_4 = (D_007B24E8[0] & 0xF) ? 1 : 0;
     D_007B09D2.unk_00_4 = 1;
     func_00285D00(1, 1, 1, 0);
     D_007B2370[0] &= ~0x100;
-    D_007B08C0.unk_00_6 = 0;
+    D_007B08C0.bits.unk_00_6 = 0;
     D_007B09D2.unk_00_4 = 1;
     func_00189390();
     set_depth_mode();

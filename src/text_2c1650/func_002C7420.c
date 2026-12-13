@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_002C2EF0.h"
 #include "func_0011B418.h"
 
 typedef struct unk_func_002C7420_0 {
@@ -41,7 +42,6 @@ extern char D_0035AAA0[];
 extern char D_0035AAA8[];
 extern char D_0035AAB0[];
 extern s32 D_003604A8;
-extern u8 D_007B0820[];
 extern unk_func_002C7420_2 D_007B08B8[];
 extern unk_func_002C7420_3 D_007B09D2[];
 extern u8 D_007B2370[];
@@ -59,7 +59,7 @@ void func_002C7420(void) {
     func_00100380(&sp10);
     func_00322730();
     func_002C79C0(D_007B2370);
-    memset(D_007B0820, 0, 0x630);
+    memset(D_007B0820.bytes, 0, 0x630);
     func_002C1CD0();
     D_007B08B8[0].unk_00_0 = 0;
     D_007B09D2[0].unk_00_3 = 1;

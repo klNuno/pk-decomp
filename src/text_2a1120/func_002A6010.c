@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct {
     u8 pad_00[0x10];
@@ -31,7 +32,6 @@ void func_00297C20(void);
 void func_002BFD60();
 s32 func_002CC5D0(void);
 void *memcpy(void *, const void *, u32);
-extern u8 D_007B09D0[];
 extern s32 D_007B2370[];
 extern s32 D_007B2414[];
 extern s32 D_007B2444[];
@@ -51,7 +51,7 @@ void func_002A6010(unk_func_002A6010_0 *arg0) {
         return;
     }
     if (D_007B2370[0] & 0x4000) {
-        if (*(s64 *)D_007B09D0 != 0) {
+        if (*(s64 *)&D_007B09D0.signedMask != 0) {
             func_002BFD60();
         }
     } else {

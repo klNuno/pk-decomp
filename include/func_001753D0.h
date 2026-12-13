@@ -2,6 +2,7 @@
 #define FUNC_001753D0_H
 
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct unk_func_001753D0_0 {
     u8 unk_00_0 : 4;
@@ -23,7 +24,6 @@ void *malloc(u32);
 extern char D_003494E0[];
 extern s32 D_0035F4B4, D_0035F4B8;
 extern void *D_0035FC34, *D_0035FC38;
-extern unk_func_001753D0_0 D_007B08C0;
 extern unk_func_001753D0_0 D_007B09D2;
 extern u32 D_007B24E8[];
 extern s32 D_007B8480[];
@@ -43,7 +43,7 @@ static inline void load_image(char *name, s32 *id, void **buffer) {
             func_00285B90(1, id);
             D_007B24E8[0] |= D_007B8480[0] == 0 ? 2 : 0x200;
             aligned = ((u32)*buffer + 0x7F) & ~0x7FU;
-            D_007B08C0.unk_00_4 = 1;
+            D_007B08C0.bits.unk_00_4 = 1;
             D_007B09D2.unk_00_4 = 1;
             func_001DA2D0(handle, (void *)aligned, 0x30000);
             func_00285E70(0xDE1, *id);
@@ -51,7 +51,7 @@ static inline void load_image(char *name, s32 *id, void **buffer) {
                           (void *)(((u32)*buffer + 0x7F) & ~0x7FU));
             func_001DA2B0(handle);
             D_007B24E8[0] &= D_007B8480[0] == 0 ? ~2 : ~0x200;
-            D_007B08C0.unk_00_4 = (D_007B24E8[0] & 0xF) ? 1 : 0;
+            D_007B08C0.bits.unk_00_4 = (D_007B24E8[0] & 0xF) ? 1 : 0;
             D_007B09D2.unk_00_4 = 1;
         }
     }

@@ -1,11 +1,5 @@
 #include "common.h"
-
-typedef struct {
-    u8 unk_00_0 : 5;
-    u8 unk_00_5 : 1;
-    u8 unk_00_6 : 2;
-    u8 pad_01[0xF];
-} unk_func_00189050_0;
+#include "func_002C2EF0.h"
 
 typedef struct {
     u8 unk_00_0 : 4;
@@ -27,7 +21,6 @@ extern f32 D_0035F4E0;
 extern unk_func_00189050_2 *D_0035FB04;
 extern s32 D_0035FD6C;
 extern f32 D_0035FD74;
-extern unk_func_00189050_0 D_007B08C0;
 extern unk_func_00189050_1 D_007B09D2;
 extern u32 D_007B2370[];
 extern u8 *D_007B8F58[];
@@ -36,7 +29,7 @@ void func_00189050(void) {
     if (D_0035FB04->unk_1CC != 0) {
         if (D_0035FD6C != 1) {
             D_007B2370[0] |= 0x80;
-            D_007B08C0.unk_00_5 = 1;
+            D_007B08C0.bits.unk_00_5 = 1;
             D_007B09D2.unk_00_4 = 1;
             *D_007B8F58[0] = 1;
             func_00285BD0(0xB65, 0x2601);
@@ -47,7 +40,7 @@ void func_00189050(void) {
         }
     } else if (D_0035FD6C != 3) {
         D_007B2370[0] &= ~0x80;
-        D_007B08C0.unk_00_5 = 0;
+        D_007B08C0.bits.unk_00_5 = 0;
         D_007B09D2.unk_00_4 = 1;
         *D_007B8F58[0] = 0;
         D_0035FD6C = 3;

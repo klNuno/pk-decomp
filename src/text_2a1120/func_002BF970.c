@@ -1,5 +1,6 @@
 /* profile: opt_noprop */
 #include "func_002BFD60.h"
+#include "func_002C2EF0.h"
 #include "func_002AB750.h"
 
 typedef struct {
@@ -19,7 +20,7 @@ typedef struct {
     u8 pad_01[8];
 } unk_002BF970_1;
 
-extern u64 D_007B08B8[], D_007B08C0[], D_007B0900[], D_007B09D0[], D_007B09D8[];
+extern u64 D_007B08B8[], D_007B0900[], D_007B09D8[];
 extern unk_002BF970_0 D_007B09D2;
 extern unk_002BF970_1 D_007B09D4;
 void func_00297C20(void);
@@ -41,7 +42,7 @@ void func_002BF970(void)
     if (func_002CC5D0() < 6U) {
         func_00297C20();
     }
-    *(u64 *)(u32)D_007B09D8 |= *(u64 *)(u32)D_007B09D0;
+    *(u64 *)(u32)D_007B09D8 |= *(u64 *)(RegisterAddress)&D_007B09D0.mask;
     if (D_007B09D2.unk_00_3 != 0) {
         ++temp0;
         sp60.unk_00_3.unk_00 = *(u64 *)(u32)D_007B08B8;
@@ -51,7 +52,7 @@ void func_002BF970(void)
     }
     if (D_007B09D2.unk_00_4 != 0) {
         ++temp0;
-        sp60.unk_00_3.unk_00 = *(u64 *)(u32)D_007B08C0;
+        sp60.unk_00_3.unk_00 = *(u64 *)(u32)D_007B08C0.words;
         sp60.unk_00_3.unk_08.unk_00_u8 = 0x1B;
         *temp3++ = sp60;
         D_007B09D2.unk_00_4 = 0;

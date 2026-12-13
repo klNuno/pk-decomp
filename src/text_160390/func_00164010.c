@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct unk_00164010_0 {
     u8 unk_00_0 : 1;
@@ -34,9 +35,7 @@ s32 func_001653C0(void);
 extern s8 D_0035FD7C;
 extern u32 D_007B2370[];
 extern u32 D_007B24E4[];
-extern unk_00164010_0 D_007B0948;
 extern unk_00164010_0 D_007B09D4;
-extern unk_00164010_0 D_007B08C0;
 extern unk_00164010_1 D_007B09D2;
 extern unk_00164010_2 D_007B0910;
 extern unk_00164010_2 D_007B0914;
@@ -56,11 +55,11 @@ void func_00164010(s32 arg0, s32 arg1, u32 arg2)
 
         func_00285CA0(1);
         D_007B2370[0] &= ~0x400;
-        D_007B0948.unk_00_0 = 0;
+        D_007B0948.bits.unk_00_0 = 0;
         D_007B09D4.unk_00_5 = 1;
         D_007B24E4[0] &= ~0x400;
         D_007B2370[0] &= ~0x80;
-        D_007B08C0.unk_00_5 = 0;
+        D_007B08C0.bits.unk_00_5 = 0;
         D_007B09D2.unk_00_4 = 1;
         *D_007B8F58[0] = 0;
         D_007B2370[0] &= ~0x20;

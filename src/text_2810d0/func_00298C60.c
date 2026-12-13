@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct {
     u8 unk_00_0 : 1;
@@ -22,16 +23,6 @@ typedef struct {
 } unk_func_00298C60_1;
 
 typedef struct {
-    u8 unk_00_0 : 1;
-    u8 unk_00_1 : 7;
-    u8 pad_01;
-    u8 unk_02_0 : 1;
-    u8 unk_02_1 : 2;
-    u8 unk_02_3 : 5;
-    u8 pad_03[8];
-} unk_func_00298C60_2;
-
-typedef struct {
     u16 unk_00_0 : 11;
     u16 unk_00_11 : 5;
     u16 unk_02_0 : 11;
@@ -46,11 +37,9 @@ typedef struct {
 
 extern s32 D_007B0778[];
 extern s32 D_007B077C[];
-extern unk_func_00298C60_0 D_007B08C0;
 extern unk_func_00298C60_3 D_007B0910;
 extern unk_func_00298C60_3 D_007B0914;
 extern unk_func_00298C60_0 D_007B0938;
-extern unk_func_00298C60_2 D_007B0948;
 extern unk_func_00298C60_1 D_007B09D2;
 extern unk_func_00298C60_0 D_007B09D4;
 extern s32 D_007B2370[];
@@ -78,12 +67,12 @@ void func_00298C60(s32 arg0) {
             u32 temp = D_007B8480[0] == 0 ? 0xFFFFFFFDu : 0xFFFFFDFFu;
             D_007B24E8[0] &= temp;
         }
-        D_007B08C0.unk_00_4 = D_007B24E8[0] & 0xF ? 1 : 0;
+        D_007B08C0.bits.unk_00_4 = D_007B24E8[0] & 0xF ? 1 : 0;
         D_007B09D2.unk_00_4 = 1;
         break;
     case 0xBC0:
         D_007B2370[0] &= ~0x400;
-        D_007B0948.unk_00_0 = 0;
+        D_007B0948.bits.unk_00_0 = 0;
         D_007B09D4.unk_00_5 = 1;
         break;
     case 0xD80:
@@ -91,7 +80,7 @@ void func_00298C60(s32 arg0) {
         break;
     case 0xBE2:
         D_007B2370[0] &= ~0x100;
-        D_007B08C0.unk_00_6 = 0;
+        D_007B08C0.bits.unk_00_6 = 0;
         D_007B09D2.unk_00_4 = 1;
         break;
     case 0xB57:
@@ -104,9 +93,9 @@ void func_00298C60(s32 arg0) {
         break;
     case 0xB71:
         D_007B2370[0] &= ~0x800;
-        D_007B0948.unk_02_0 = 1;
+        D_007B0948.bits.unk_02_0 = 1;
         D_007B09D4.unk_00_5 = 1;
-        D_007B0948.unk_02_1 = 1;
+        D_007B0948.bits.unk_02_1 = 1;
         D_007B09D4.unk_00_5 = 1;
         break;
     case 0xBD0:
@@ -116,7 +105,7 @@ void func_00298C60(s32 arg0) {
         break;
     case 0xB60:
         D_007B2370[0] &= ~0x80;
-        D_007B08C0.unk_00_5 = 0;
+        D_007B08C0.bits.unk_00_5 = 0;
         D_007B09D2.unk_00_4 = 1;
         *D_007B8F58[0] = 0;
         break;
@@ -252,12 +241,12 @@ void func_00298C60(s32 arg0) {
             u32 temp = D_007B8480[0] == 0 ? 0xFFFFFFFEu : 0xFFFFFFFEu;
             D_007B24E8[0] &= temp;
         }
-        D_007B08C0.unk_00_4 = D_007B24E8[0] & 0xF ? 1 : 0;
+        D_007B08C0.bits.unk_00_4 = D_007B24E8[0] & 0xF ? 1 : 0;
         D_007B09D2.unk_00_4 = 1;
         break;
     case 0x8513:
         D_007B24E8[0] &= ~8;
-        D_007B08C0.unk_00_4 = D_007B24E8[0] & 0xF ? 1 : 0;
+        D_007B08C0.bits.unk_00_4 = D_007B24E8[0] & 0xF ? 1 : 0;
         D_007B09D2.unk_00_4 = 1;
         D_007B7B94[0] = -1;
         break;

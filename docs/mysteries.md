@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-six questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-seven questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -65,3 +65,7 @@ Forty-six questions about the retail builds, game rules and unused content. Each
 ## Image tiles
 
 - [ ] <a name="question-46"></a>46. Which images use [the full tile rearrangement](discoveries.md#-a-full-tile-keeps-all-8192-bytes)? At `0x002B59C8`, record the dimensions and destination address. Follow the buffer to its next use and compare it with the frame before identifying a visible image.
+
+## Rectangle coordinates
+
+- [ ] <a name="question-47"></a>47. When does [the fixed rectangle](discoveries.md#-a-width-of-512-selects-fixed-coordinates) reach the screen? Record both dimensions at `0x002AB2EC`, identify the selected path and follow the two position packets through the frame. Check for later draws covering the same area.

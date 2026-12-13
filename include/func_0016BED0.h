@@ -2,6 +2,7 @@
 #define FUNC_0016BED0_H
 
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct {
     u8 unk_00_0 : 1;
@@ -25,16 +26,6 @@ typedef struct {
 } unk_func_0016BED0_1;
 
 typedef struct {
-    u8 unk_00_0 : 1;
-    u8 unk_00_1 : 7;
-    u8 pad_01;
-    u8 unk_02_0 : 1;
-    u8 unk_02_1 : 2;
-    u8 unk_02_3 : 5;
-    u8 pad_03[8];
-} unk_func_0016BED0_2;
-
-typedef struct {
     u16 unk_00_0 : 11;
     u16 unk_00_11 : 5;
     u16 unk_02_0 : 11;
@@ -42,10 +33,8 @@ typedef struct {
     u8 pad_04[0xC];
 } unk_func_0016BED0_3;
 
-extern unk_func_0016BED0_0 D_007B08C0;
 extern unk_func_0016BED0_3 D_007B0910;
 extern unk_func_0016BED0_3 D_007B0914;
-extern unk_func_0016BED0_2 D_007B0948;
 extern unk_func_0016BED0_1 D_007B09D2;
 extern unk_func_0016BED0_0 D_007B09D4;
 extern u32 D_007B2370[];
@@ -63,7 +52,7 @@ static inline void set_depth_mode(void) {
 
     value.mode = 1;
     D_007B2370[0] |= 0x800;
-    D_007B0948.unk_02_0 = 1;
+    D_007B0948.bits.unk_02_0 = 1;
     D_007B09D4.unk_00_5 = 1;
     switch (D_007B24B4[0]) {
     case 0x200:
@@ -84,7 +73,7 @@ static inline void set_depth_mode(void) {
     case 0x206:
         break;
     }
-    D_007B0948.unk_02_1 = value.mode;
+    D_007B0948.bits.unk_02_1 = value.mode;
     D_007B09D4.unk_00_5 = 1;
 }
 

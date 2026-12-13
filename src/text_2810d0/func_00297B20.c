@@ -1,5 +1,6 @@
 /* profile: opt_noprop */
 #include "common.h"
+#include "func_002C2EF0.h"
 #include "func_0011B418.h"
 
 void func_00100DB8();
@@ -14,7 +15,6 @@ s32 func_00323000();
 extern char D_00350ED0[];
 extern char D_00350F20[];
 extern char D_00350F40[];
-extern s64 D_007B09D0[];
 extern s32 D_007B2434[];
 
 void func_00297B20(void) {
@@ -34,7 +34,7 @@ void func_00297B20(void) {
         }
     }
     func_0028A160();
-    p = D_007B09D0;
+    p = &D_007B09D0.signedMask;
     if (*p != 0) {
         func_002BFD60();
     }

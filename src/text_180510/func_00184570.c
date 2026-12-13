@@ -1,5 +1,6 @@
 /* profile: opt_300 */
 #include "common.h"
+#include "func_002C2EF0.h"
 
 typedef struct {
     u8 pad_00[0x10];
@@ -56,8 +57,6 @@ extern s32 D_0035FD68;
 extern s32 D_0035FD6C;
 extern f32 D_0035FD74;
 extern s32 D_0035FD80;
-extern unk_func_00184570_4 D_007B08C0;
-extern unk_func_00184570_4 D_007B0948;
 extern unk_func_00184570_4 D_007B09D2;
 extern unk_func_00184570_4 D_007B09D4;
 extern u32 D_007B2370[];
@@ -84,7 +83,7 @@ void func_00184570(unk_func_00184570_2 *arg0) {
     } else {
         s32 *temp8 = temp3->unk_10;
         D_007B24E8[0] |= D_007B8480[0] == 0 ? 2 : 0x200;
-        D_007B08C0.unk_04 = 1;
+        D_007B08C0.bits.unk_00_4 = 1;
         D_007B09D2.unk_04 = 1;
         func_00285E70(0xDE1, *temp8);
         D_0035FD58 = temp3;
@@ -119,11 +118,11 @@ void func_00184570(unk_func_00184570_2 *arg0) {
 
     if (temp2 != 4) {
         D_007B2370[0] |= 0x100;
-        D_007B08C0.unk_06 = 1;
+        D_007B08C0.bits.unk_00_6 = 1;
         D_007B09D2.unk_04 = 1;
         func_002857E0(0x42, 0x8000000048UL, 0);
         D_007B2370[0] &= ~0x400;
-        D_007B0948.unk_00 = 0;
+        D_007B0948.bits.unk_00_0 = 0;
         D_007B09D4.unk_05 = 1;
         func_00285CA0(0);
     }
@@ -132,7 +131,7 @@ void func_00184570(unk_func_00184570_2 *arg0) {
     if (D_0035FB04->unk_1CC) {
         if (D_0035FD6C != 4) {
             D_007B2370[0] |= 0x80;
-            D_007B08C0.unk_05 = 1;
+            D_007B08C0.bits.unk_00_5 = 1;
             D_007B09D2.unk_04 = 1;
             *D_007B8F58[0] = 1;
             func_00285BD0(0xB65, 0x2601);
@@ -143,7 +142,7 @@ void func_00184570(unk_func_00184570_2 *arg0) {
         }
     } else if (D_0035FD6C != 3) {
         D_007B2370[0] &= ~0x80;
-        D_007B08C0.unk_05 = 0;
+        D_007B08C0.bits.unk_00_5 = 0;
         D_007B09D2.unk_04 = 1;
         *D_007B8F58[0] = 0;
         D_0035FD6C = 3;
