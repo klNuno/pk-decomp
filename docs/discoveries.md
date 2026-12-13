@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A scan writes its current index into the last record](#-a-scan-writes-its-current-index-into-the-last-record).
 - [An update reads the object state again before its second step](#-an-update-reads-the-object-state-again-before-its-second-step).
 - [A script operation copies values through two levels of lists](#-a-script-operation-copies-values-through-two-levels-of-lists).
 - [A zero return can still come with three values](#-a-zero-return-can-still-come-with-three-values).
@@ -321,6 +322,34 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 🔢 A scan writes its current index into the last record
+
+One routine checks up to four tables. In each table, it compares a 16-bit value with the running index, stopping before the last record. The first value greater than the index makes the routine write the index into the **last** record and request a sort. The record that triggered the write keeps its value until sorting starts. [What do these tables represent?](mysteries.md#question-53)
+
+<details>
+<summary>Check the destination, the stopping rule and the comparison</summary>
+
+[The caller](../src/text_1a0710/func_001B71E0.c) checks four pointers at offsets `0x10`, `0x14`, `0x18` and `0x1C`. It passes each non-null pointer and the same second argument to [the scan](../src/text_1a0710/func_001B0A00.c). The scan never reads that second argument. If any scan returns one, the caller runs a single pair of error-reporting calls.
+
+From the repository root with the European split and local tools ready, run the following commands.
+
+```sh
+for id in 001B0980 001B09C0 001B0A00 001B71E0
+do
+    .venv/bin/python -I tools/fmatch.py diff "func_$id" "src/text_1a0710/func_$id.c"
+    .venv/bin/python -I tools/fmatch.py asm "func_$id"
+done
+grep -E '001B0994|001B09A0|001B09A8|001B09DC|001B09E0|001B09E8|001B0A48|001B0A58|001B0A64|001B0A74|001B0A78|001B0A94|001B0A98|001B0AB0|001B7260|001B7284|001B72A8|001B72CC' build/fmatch/func_001B0980/target.s build/fmatch/func_001B09C0/target.s build/fmatch/func_001B0A00/target.s build/fmatch/func_001B71E0/target.s
+```
+
+At `0x001B0A48`, the stop address is the base plus eight times the count, minus eight. The load at `0x001B0A58` reads offset 4 of the current record. The store at `0x001B0A74` uses offset 4 of the stop address. Only then does the routine move the stop address one record behind the current address. The unsigned comparison at `0x001B0A98` ends the loop. [The sort wrapper](../src/text_1a0710/func_001B09C0.c) passes a stride of eight and [a comparator](../src/text_1a0710/func_001B0980.c) that subtracts the two unsigned halfwords at offset 4.
+
+To see the change before sorting, replace the sort with a recorder and use four eight-byte records with values `[0, 3, 5, 9]`. The recorder receives `[0, 3, 5, 1]`. With `[0, 1, 2, 9]`, the scan returns zero and never calls the recorder. A first value of 1 in a two-record table writes zero into the second record.
+
+These examples assume a valid, stable buffer at a nonzero address with room for all records and no address wraparound. The counter wraps after 65,535. Neither the largest count in play nor the meaning of the values is known.
 
 </details>
 

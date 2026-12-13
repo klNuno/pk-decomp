@@ -1,12 +1,12 @@
 /* profile: o0_301_p */
-#include "common.h"
+#include "func_001B0A00.h"
 
 typedef struct {
     u8 pad_00[0x10];
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
+    unk_func_001B09C0_0 *unk_10;
+    unk_func_001B09C0_0 *unk_14;
+    unk_func_001B09C0_0 *unk_18;
+    unk_func_001B09C0_0 *unk_1C;
 } unk_func_001B71E0_0;
 
 typedef struct {
@@ -21,7 +21,6 @@ typedef struct {
 } unk_func_001B71E0_2;
 
 unk_func_001B71E0_2 *func_00199130();
-s32 func_001B0A00();
 void Erm_fn_v_UpdateLastError(s32, u8, s32, s32, s32, s32, s32, s32, char *, s32);
 void Erm_fn_ClearLastError(s32, char *, s32);
 extern char D_0034B678[];

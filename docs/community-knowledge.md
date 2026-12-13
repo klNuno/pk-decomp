@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+A table scan [writes an index into the last record](discoveries.md#-a-scan-writes-its-current-index-into-the-last-record) before requesting a sort. [The purpose of the tables](mysteries.md#question-53) is still unknown.
+
 An object update [reads the state again](discoveries.md#-an-update-reads-the-object-state-again-before-its-second-step) after its first step. [Which objects change state there](mysteries.md#question-52) remains open.
 
 Script operation `0x1C3` and a global list traversal [copy the same fields](discoveries.md#-a-script-operation-copies-values-through-two-levels-of-lists) in the European build. [The effect in play](mysteries.md#question-51) is unknown.

@@ -1,6 +1,6 @@
 # Open questions
 
-Fifty-two questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifty-three questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -83,3 +83,5 @@ Fifty-two questions about the retail builds, game rules and unused content. Each
 ## Object updates
 
 - [ ] <a name="question-52"></a>52. Which objects change state between [the two update steps](discoveries.md#-an-update-reads-the-object-state-again-before-its-second-step)? Compare the state pointer and flags before and after the call at `0x001A52D4` during play.
+
+- [ ] <a name="question-53"></a>53. What do the four [tables of eight-byte records](discoveries.md#-a-scan-writes-its-current-index-into-the-last-record) represent? Trace their creation and log the counts and values before the four calls in `0x001B71E0`.
