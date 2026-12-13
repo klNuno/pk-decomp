@@ -68,3 +68,5 @@ The [400-slot scan](discoveries.md#-the-smaller-of-two-values-sets-a-level-from-
 The [two sign tests](discoveries.md#-one-positive-value-is-enough-but-it-takes-two-negatives) in the European PS2 script evaluator can both return zero. The executable and 25 synthetic pairs establish the conditions. [Their use in play](mysteries.md#question-30) remains open.
 
 The European PS2 executable has 15 direct calls to a [list insertion routine](discoveries.md#-three-record-types-share-a-list-that-grows-by-16). Synthetic records confirmed that the list expands in blocks of 16. [Which events fill it](mysteries.md#question-31) remains open.
+
+The [two drawing scales](discoveries.md#-two-drawing-paths-use-different-scales) come from adjacent callbacks in the European PS2 executable. Synthetic records confirmed the values passed to the drawing code. [The visible effects](mysteries.md#question-32) remain unidentified.

@@ -20,6 +20,7 @@ Versions and engine
 - The engine can give three slightly different scales the same value. [When three scale factors become one](#-when-three-scale-factors-become-one)
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
+- A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - The 17th entry triggers a resize. [Three record types share a list that grows by 16](#-three-record-types-share-a-list-that-grows-by-16)
 - Two script tests can both fail. [One positive value is enough but it takes two negatives](#-one-positive-value-is-enough-but-it-takes-two-negatives)
 - The game scans 400 slots and preserves some old levels. [The smaller of two values sets a level from 1 to 14](#-the-smaller-of-two-values-sets-a-level-from-1-to-14)
@@ -241,6 +242,35 @@ for address in 001753D0 00175590 00172F10 00172F80 00133900 001A5CA0 001DA280; d
 done
 .venv/bin/python -I tools/fmatch.py asm func_00175010
 ```
+
+</details>
+
+### 📖 Two drawing paths use different scales
+
+A value of 1 takes one drawing path to its maximum. The other needs 255 to reach the same level. Both paths skip records with a zero or negative value. They send four points to the same routine.
+
+The European executable and synthetic records confirm the difference at the call. [Which effects use these paths](mysteries.md#question-32) and how they look on screen remain open.
+
+<details>
+<summary>Compare slots 14 and 15 with the same six inputs</summary>
+
+The [dispatch setup](../src/text_261080/func_00270AD0.c) stores the two function addresses at `0x00270DB8` and `0x00270DE8`. The destinations are `0x0075B650` and `0x0075B66C`, eight bytes into rows 14 and 15 of a table with a stride of 28 bytes. Both callbacks [look up a block](../src/text_261080/func_00267EB0.c) by the key at offset `0x70`. A missing key triggers a diagnostic and sets bit 0 of the first word.
+
+Each [record](../include/func_00269C40.h) occupies 116 bytes. For positive finite values at offset `0x64`, [slot 14](../src/text_261080/func_00269C40.c) passes the value directly at `0x00269CAC`. [Slot 15](../src/text_261080/func_00269D20.c) multiplies it by 255 in the delay slot at `0x00269D98`. The [shared setter](../src/text_160390/func_00167A70.c) multiplies by the float nearest 1/255 and clamps the result to the range from 0 to 1.
+
+At `0x00269CD8` and `0x00269DC0`, the callbacks pass the four point addresses to `func_00190990`. Both write 1 at offset `0x6C` on return. The drawing code reads the shared field at `0x00190AE8`, multiplies by 128, converts to an integer and packs the result into the high byte of a colour word at `0x00190AFC` and `0x00190B04`. Other calls intervene before this read. The field value on entry alone cannot establish the final colour.
+
+After the European split, run these commands and inspect the addresses above in the resulting `target.s` files.
+
+```sh
+for address in 00269C40 00269D20 00267EB0 00270AD0 00167A70; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00190990
+```
+
+To repeat the input check, give each callback six records with values −1, 0, 0.5, 1, 255 and 256. Set each marker at `0x6C` to 9. Use a valid lookup key and count of six. Replace the drawing routine with a recorder that reads the float at offset `0x1E0` from the pointer in `D_0035FB04`. The first two markers stayed at 9. The other four became 1. Slot 14 gave approximately 0.00196, 0.00392, 1 and 1. Slot 15 gave 0.5, 1, 1 and 1. This test assumes the block contains at least as many records as the count specifies.
 
 </details>
 
