@@ -21,6 +21,7 @@ Versions and engine
 - The engine can restore an earlier size even on a turn of zero degrees. [A turn can undo a stretch](#-a-turn-can-undo-a-stretch)
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
+- A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
 - The 17th entry triggers a resize. [Three record types share a list that grows by 16](#-three-record-types-share-a-list-that-grows-by-16)
 - Two script tests can both fail. [One positive value is enough but it takes two negatives](#-one-positive-value-is-enough-but-it-takes-two-negatives)
 - The game scans 400 slots and preserves some old levels. [The smaller of two values sets a level from 1 to 14](#-the-smaller-of-two-values-sets-a-level-from-1-to-14)
@@ -271,6 +272,32 @@ done
 ```
 
 To repeat the input check, give each callback six records with values −1, 0, 0.5, 1, 255 and 256. Set each marker at `0x6C` to 9. Use a valid lookup key and count of six. Replace the drawing routine with a recorder that reads the float at offset `0x1E0` from the pointer in `D_0035FB04`. The first two markers stayed at 9. The other four became 1. Slot 14 gave approximately 0.00196, 0.00392, 1 and 1. Slot 15 gave 0.5, 1, 1 and 1. This test assumes the block contains at least as many records as the count specifies.
+
+</details>
+
+### 📖 A buffer copy includes one extra byte
+
+When the engine makes a private copy of a four-byte value on this path, it requests eight bytes and copies five. The fifth byte comes straight from the source. It could hold a string terminator. [What it holds in play](mysteries.md#question-33) and whether players see the value are unknown.
+
+<details>
+<summary>Trace the copy decision and compare lengths 3 and 4</summary>
+
+In the European executable, the [tree insertion routine](../src/text_2e1730/func_00301640.cpp) calls `func_003017A0` at `0x00301704`. At `0x003017E0` the caller of the copy routine reads the word at offset 8 of the source record. A nonzero word takes the shared path. The code increments it and keeps the original pointer. A zero word takes the other path, which [requests a 16-byte record](../src/text_3017a0/func_00301900.c) and calls the [copy routine](../src/text_3017a0/func_00301860.c) at `0x00301824` if the placement helper returned a nonzero pointer.
+
+The copy sets the new word at offset 8 to 1. For length `n` at offset 0, instructions at `0x0030188C` through `0x00301898` store `n + 3 - (n & 3)` at offset 4. The [allocation call](../src/text_2c1650/func_002D2BC0.c) at `0x003018B8` requests one more byte. The delay slot at `0x003018DC` supplies `n + 1` to `memcpy`.
+
+After the European split, run these commands and inspect the addresses above in the resulting `target.s` files.
+
+```sh
+for address in 00301860 002D2BC0 001613C0 00301900; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_003017A0
+.venv/bin/python -I tools/fmatch.py asm func_00301640
+```
+
+To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 </details>
 

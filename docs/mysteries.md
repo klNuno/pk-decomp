@@ -1,6 +1,6 @@
 # Open questions
 
-Thirty-two questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirty-three questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -45,3 +45,4 @@ Thirty-two questions about the retail builds, game rules and unused content. Eac
 - [ ] <a name="question-30"></a>30. Which events use the [two sign tests](discoveries.md#-one-positive-value-is-enough-but-it-takes-two-negatives)? In the European PS2 build, stop at `0x0020458C` and `0x002046BC`. Record the script position, indices and both pointers. Compare the next script branch when one pointer is null and when both records hold negative values.
 - [ ] <a name="question-31"></a>31. Which events fill the [list that grows by 16](discoveries.md#-three-record-types-share-a-list-that-grows-by-16)? In the European PS2 build, stop at `0x0018EC54` and record the list pointer, count, record type and scene. Track one list through the resize at `0x0018EC78` and its next cleanup at `0x0018FBE0`.
 - [ ] <a name="question-32"></a>32. Which effects use the [two drawing scales](discoveries.md#-two-drawing-paths-use-different-scales)? Stop at `0x00269CD8` and `0x00269DC0` in the European build. Record the scene and the shared value on entry, then compare it with the value read at `0x00190AE8` and capture the resulting frame.
+- [ ] <a name="question-33"></a>33. What does the [extra byte in a buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) hold during play? In the European build, stop at `0x003018D8`. Record the scene, the length at offset 0 of the record in `s0` and the byte at that length from the source pointer in `a1`. Check the copy count in `a2` after the delay slot.

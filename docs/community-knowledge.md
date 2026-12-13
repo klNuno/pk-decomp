@@ -70,3 +70,5 @@ The [two sign tests](discoveries.md#-one-positive-value-is-enough-but-it-takes-t
 The European PS2 executable has 15 direct calls to a [list insertion routine](discoveries.md#-three-record-types-share-a-list-that-grows-by-16). Synthetic records confirmed that the list expands in blocks of 16. [Which events fill it](mysteries.md#question-31) remains open.
 
 The [two drawing scales](discoveries.md#-two-drawing-paths-use-different-scales) come from adjacent callbacks in the European PS2 executable. Synthetic records confirmed the values passed to the drawing code. [The visible effects](mysteries.md#question-32) remain unidentified.
+
+The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the European PS2 executable preserves one byte beyond the recorded length. Synthetic inputs show that this byte can survive unchanged even when nonzero. [Its role during play](mysteries.md#question-33) remains open.
