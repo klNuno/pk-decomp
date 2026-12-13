@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Removing entries preserves the order of the survivors](#-removing-entries-preserves-the-order-of-the-survivors).
 - [Opposite samples can cancel each other](#-opposite-samples-can-cancel-each-other).
 - [Four switches control a temporary write mask](#-four-switches-control-a-temporary-write-mask).
 - [Three index formats share one copy size](#-three-index-formats-share-one-copy-size).
