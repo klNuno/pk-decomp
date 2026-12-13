@@ -35,7 +35,7 @@ char *FON_fn_szGetTextPointerForHandle(s32);
 void func_002CFCB0(s32);
 void func_002CF8F0(s32, s32, s32, s32, s32, s32);
 void func_002D03D0(char *);
-void func_002D0370(char *);
+s32 func_002D0370(const char *);
 void func_002CFD40(s32, s32);
 void func_001BC710(unk_func_00256730_0 *, u8 *, s32);
 void func_001BAFA0(s32, s32);

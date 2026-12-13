@@ -1,7 +1,7 @@
 /* profile: o0_301 */
 #include "common.h"
 
-void func_002D0370();
+s32 func_002D0370(const char *);
 void func_002D06B0();
 void func_0027B250();
 char *strcpy(char *, const char *);

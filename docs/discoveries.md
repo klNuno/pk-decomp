@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- A failed lookup skips removal but still reaches three calls. [Three calls still run when a name is missing](#-three-calls-still-run-when-a-name-is-missing)
 - The 17th entry triggers a resize. [Three record types share a list that grows by 16](#-three-record-types-share-a-list-that-grows-by-16)
 - Two script tests can both fail. [One positive value is enough but it takes two negatives](#-one-positive-value-is-enough-but-it-takes-two-negatives)
 - The game scans 400 slots and preserves some old levels. [The smaller of two values sets a level from 1 to 14](#-the-smaller-of-two-values-sets-a-level-from-1-to-14)
@@ -298,6 +299,34 @@ done
 ```
 
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
+
+</details>
+
+### 📖 Three calls still run when a name is missing
+
+The game can ask to remove a named entry. If the name is absent, the request returns zero. The game still runs three routines in the same order as after a successful removal. [Whether players encounter this case](mysteries.md#question-34) and what those calls change in play remain unknown.
+
+<details>
+<summary>Follow one name through two removal requests</summary>
+
+The European executable calls the [wrapper](../src/text_2c1650/func_002D0370.cpp) directly at `0x00256954`, `0x002741F0`, `0x00274294`, `0x00274434` and `0x00274514`. The wrapper passes the tree in `D_00360538` and the name to the [removal routine](../src/text_2c1650/func_002D3BB0.cpp) at `0x002D0384`.
+
+The routine [builds a temporary key](../src/text_2c1650/func_002CDB60.cpp), [looks it up](../src/text_2c1650/func_002D0A20.c) and releases the temporary at `0x002D3BF0`. The [end marker](../src/text_2c1650/func_002D0320.c) is the address four bytes past the start of the tree. At `0x002D3C04`, a match with that marker skips both remaining calls. Otherwise the routine saves the pointer at node offset `0x10` before [erasing the node](../src/text_2c1650/func_002D3FC0.cpp) at `0x002D3C14`. At `0x002D3C20` it passes the saved pointer and 1 to the [cleanup routine](../src/text_2c1650/func_002D2BD0.cpp).
+
+After the European split, compare the code and inspect the resulting `target.s` files.
+
+```sh
+for address in 002D3BB0 002D0370 002CDB60 002CDFC0 002D3FC0 002D2BD0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.cpp" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+for address in 002D0320 002D0A20; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+For a synthetic check, call the wrapper twice with the same four-letter name. Have the lookup return a node on the first request and the end marker on the second. Make the erase stub clear the node's value pointer. The first request still passed the original pointer to cleanup and returned 1. The second skipped both erase and cleanup and returned 0. Both called `func_002F52F0`, `func_002F5340` and `func_002F8080` in order. This check used a valid name, successful allocations and recorded calls in place of the game systems.
 
 </details>
 

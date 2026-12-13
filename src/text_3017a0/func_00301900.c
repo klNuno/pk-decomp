@@ -1,10 +1,10 @@
 #include "common.h"
 
-s32 func_002D2BC0();
+void *func_002D2BC0(s32);
 
-s32 func_00301900(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
-        return func_002D2BC0(arg1 * 16);
+void *func_00301900(void *arg0, u32 count, const void *arg2) {
+    if (count != 0) {
+        return func_002D2BC0(count * 16);
     }
-    return 0;
+    return NULL;
 }

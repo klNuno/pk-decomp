@@ -16,7 +16,7 @@ void func_00161B90();
 void func_0018A950();
 void func_0027B250(s32);
 void func_002CF3E0();
-void func_002D0370(char *);
+s32 func_002D0370(const char *);
 void func_002D4D30();
 extern char D_0034EC38[];
 extern unk_func_00274260_0 D_005ACC80;

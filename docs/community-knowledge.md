@@ -72,3 +72,5 @@ The European PS2 executable has 15 direct calls to a [list insertion routine](di
 The [two drawing scales](discoveries.md#-two-drawing-paths-use-different-scales) come from adjacent callbacks in the European PS2 executable. Synthetic records confirmed the values passed to the drawing code. [The visible effects](mysteries.md#question-32) remain unidentified.
 
 The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the European PS2 executable preserves one byte beyond the recorded length. Synthetic inputs show that this byte can survive unchanged even when nonzero. [Its role during play](mysteries.md#question-33) remains open.
+
+The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.

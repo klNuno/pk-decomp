@@ -2,7 +2,7 @@
 #include "tree_erase.h"
 
 extern "C" {
-void c4sdk_malloc(void *, s32);
+void *c4sdk_malloc(void *, s16);
 TreeIterator *func_002D40C0(void *);
 
 static inline void func_002D3FC0_destroy(void *p) {

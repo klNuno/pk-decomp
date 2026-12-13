@@ -20,7 +20,7 @@ typedef struct {
 } unk_func_002D2BD0_0;
 
 extern "C" {
-void c4sdk_malloc(void *, s32);
+void *c4sdk_malloc(void *, s16);
 void func_002CFEF0(unk_func_002D2BD0_4 *);
 void func_002D2CC0(unk_func_002D2BD0_0 *, s32);
 unk_func_002D2BD0_1 *func_002D2D20(unk_func_002D2BD0_0 *);
