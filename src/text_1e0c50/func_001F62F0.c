@@ -1,50 +1,5 @@
 /* profile: o0_301_p */
-#include "common.h"
-
-typedef struct {
-    f32 unk_00, unk_04, unk_08;
-} unk_func_001F62F0_0;
-
-typedef struct {
-    u8 pad_00[0x130];
-    unk_func_001F62F0_0 unk_130;
-} unk_func_001F62F0_1;
-
-typedef struct {
-    u8 pad_00[0x75];
-    u8 unk_75;
-} unk_func_001F62F0_2;
-
-typedef struct {
-    u8 pad_00[0x18];
-    f32 unk_18;
-    u8 pad_1C[0x1C];
-    f32 unk_38;
-    u8 pad_3C[8];
-    f32 unk_44;
-    u8 pad_48[8];
-    f32 unk_50, unk_54, unk_58;
-    u8 pad_5C[0xC];
-    s32 unk_68;
-    u8 pad_6C[4];
-    u16 unk_70, unk_72;
-} unk_func_001F62F0_3;
-
-typedef struct {
-    unk_func_001F62F0_1 *unk_00;
-    u8 pad_04[4];
-    unk_func_001F62F0_2 *unk_08;
-    unk_func_001F62F0_3 *unk_0C;
-    u8 pad_10[0xC];
-    s32 unk_1C;
-    unk_func_001F62F0_0 unk_20, unk_2C;
-    u8 pad_38[0x18];
-    unk_func_001F62F0_0 unk_50;
-    u8 pad_5C[0x44];
-    unk_func_001F62F0_0 unk_A0;
-    u8 pad_AC[0x18];
-    f32 unk_C4, unk_C8, unk_CC;
-} unk_func_001F62F0_4;
+#include "func_001FDAE0.h"
 
 typedef struct {
     u8 pad_00[8];
@@ -55,7 +10,6 @@ unk_func_001F62F0_5 *HIE_fn_hGetSuperObjectObject(s32);
 u8 *func_001B8500(s32);
 f32 func_00151360(f32);
 f32 func_001E60E0(f32);
-void func_001FDAE0(unk_func_001F62F0_4 *, unk_func_001F62F0_0 *);
 s32 func_001FDBF0(s32, f32 *);
 f32 func_001FE030(unk_func_001F62F0_0 *, unk_func_001F62F0_0 *, unk_func_001F62F0_0 *);
 
@@ -87,7 +41,9 @@ extern f32 D_005AD900[], D_005AD904[], D_005AD908[], D_005AD90C[];
     ((s32 *)(func_001B8500(HIE_fn_hGetSuperObjectObject(arg0->unk_1C)->unk_08) + 0x10))[i]
 
 void func_001F62F0(unk_func_001F62F0_4 *arg0) {
-    unk_func_001F62F0_0 sp28, sp38, sp48;
+    unk_func_001FF6A0_5 result;
+    unk_func_001F62F0_0 sp38;
+    unk_func_001FF6A0_5 saved;
     f32 sp54, sp58, sp5C, sp60, sp64, sp68, sp6C;
 
     if (arg0->unk_0C->unk_72 & 0x80) {
@@ -102,14 +58,14 @@ void func_001F62F0(unk_func_001F62F0_4 *arg0) {
     } else {
         sp54 = 0.0f;
         if (!(arg0->unk_0C->unk_70 & 1)) {
-            UNK_001F62F0_SUB(sp28, arg0->unk_2C, arg0->unk_20);
-            sp54 = UNK_001F62F0_LEN(sp28);
+            UNK_001F62F0_SUB(result.unk_00, arg0->unk_2C, arg0->unk_20);
+            sp54 = UNK_001F62F0_LEN(result.unk_00);
             sp54 *= D_005AD8EC[0];
             if (!(sp54 <= D_005AD8F0[0])) {
                 sp54 = D_005AD8F0[0];
             }
-            func_001FDAE0(arg0, &sp28);
-            sp60 = UNK_001F62F0_LEN(sp28);
+            func_001FDAE0(arg0, &result);
+            sp60 = UNK_001F62F0_LEN(result.unk_00);
             if (sp54 < sp60 * D_005AD8F4[0]) {
                 sp54 = sp60 * D_005AD8F4[0];
             }
@@ -117,16 +73,16 @@ void func_001F62F0(unk_func_001F62F0_4 *arg0) {
         arg0->unk_C4 = sp54;
         if (!(arg0->unk_0C->unk_70 & 4)) {
             sp54 = 0.0f;
-            UNK_001F62F0_SUB(sp28, arg0->unk_50, arg0->unk_20);
-            if (UNK_001F62F0_NONZERO(sp28)) {
-                if (UNK_001F62F0_NONZERO(sp28)) {
-                    UNK_001F62F0_NORM(sp28, sp64);
+            UNK_001F62F0_SUB(result.unk_00, arg0->unk_50, arg0->unk_20);
+            if (UNK_001F62F0_NONZERO(result.unk_00)) {
+                if (UNK_001F62F0_NONZERO(result.unk_00)) {
+                    UNK_001F62F0_NORM(result.unk_00, sp64);
                 }
                 UNK_001F62F0_SUB(sp38, arg0->unk_50, arg0->unk_2C);
                 if (UNK_001F62F0_NONZERO(sp38)) {
                     UNK_001F62F0_NORM(sp38, sp68);
                 }
-                sp54 = func_001FE030(&sp28, &sp38, NULL);
+                sp54 = func_001FE030(&result.unk_00, &sp38, NULL);
             }
             sp54 *= D_005AD8F8[0];
             if (!(sp54 <= D_005AD8FC[0])) {
@@ -137,8 +93,8 @@ void func_001F62F0(unk_func_001F62F0_4 *arg0) {
                 sp54 = sp58;
             }
             sp58 = arg0->unk_0C->unk_18;
-            UNK_001F62F0_SUB(sp28, arg0->unk_50, arg0->unk_20);
-            sp58 -= UNK_001F62F0_LEN(sp28);
+            UNK_001F62F0_SUB(result.unk_00, arg0->unk_50, arg0->unk_20);
+            sp58 -= UNK_001F62F0_LEN(result.unk_00);
             if (!(sp58 <= 1.0f)) {
                 sp54 /= sp58;
             } else if (sp58 < -1.0f) {
@@ -157,29 +113,29 @@ void func_001F62F0(unk_func_001F62F0_4 *arg0) {
         return;
     }
     sp54 = 0.0f;
-    sp48.unk_08 = sp48.unk_04 = sp48.unk_00 = 0.0f;
+    saved.unk_00.unk_08 = saved.unk_00.unk_04 = saved.unk_00.unk_00 = 0.0f;
     if (!(arg0->unk_0C->unk_70 & 0x10)) {
-        ((s32 *)&sp28)[0] = UNK_001F62F0_WORD(0);
-        ((s32 *)&sp28)[1] = UNK_001F62F0_WORD(1);
-        ((s32 *)&sp28)[2] = UNK_001F62F0_WORD(2);
-        UNK_001F62F0_SUB(sp28, arg0->unk_A0, sp28);
-        sp54 = UNK_001F62F0_LEN(sp28);
-        ((s32 *)&sp48)[0] = ((s32 *)&sp28)[0];
-        ((s32 *)&sp48)[1] = ((s32 *)&sp28)[1];
-        ((s32 *)&sp48)[2] = ((s32 *)&sp28)[2];
+        ((s32 *)result.unk_00_words)[0] = UNK_001F62F0_WORD(0);
+        ((s32 *)result.unk_00_words)[1] = UNK_001F62F0_WORD(1);
+        ((s32 *)result.unk_00_words)[2] = UNK_001F62F0_WORD(2);
+        UNK_001F62F0_SUB(result.unk_00, arg0->unk_A0, result.unk_00);
+        sp54 = UNK_001F62F0_LEN(result.unk_00);
+        ((s32 *)saved.unk_00_words)[0] = ((s32 *)result.unk_00_words)[0];
+        ((s32 *)saved.unk_00_words)[1] = ((s32 *)result.unk_00_words)[1];
+        ((s32 *)saved.unk_00_words)[2] = ((s32 *)result.unk_00_words)[2];
     }
     sp54 *= D_005AD904[0];
     if (!(sp54 <= D_005AD908[0])) {
         sp54 = D_005AD908[0];
     }
-    func_001FDAE0(arg0, &sp28);
-    if (sp54 < D_005AD90C[0] * UNK_001F62F0_LEN(sp28)) {
-        sp54 = D_005AD90C[0] * UNK_001F62F0_LEN(sp28);
+    func_001FDAE0(arg0, &result);
+    if (sp54 < D_005AD90C[0] * UNK_001F62F0_LEN(result.unk_00)) {
+        sp54 = D_005AD90C[0] * UNK_001F62F0_LEN(result.unk_00);
     }
     arg0->unk_CC = sp54;
-    if (UNK_001F62F0_NONZERO(sp48) && UNK_001F62F0_NONZERO(arg0->unk_00->unk_130)) {
-        sp5C = sp48.unk_08 * arg0->unk_00->unk_130.unk_08 +
-            (sp48.unk_00 * arg0->unk_00->unk_130.unk_00 + sp48.unk_04 * arg0->unk_00->unk_130.unk_04);
+    if (UNK_001F62F0_NONZERO(saved.unk_00) && UNK_001F62F0_NONZERO(arg0->unk_00->unk_130)) {
+        sp5C = saved.unk_00.unk_08 * arg0->unk_00->unk_130.unk_08 +
+            (saved.unk_00.unk_00 * arg0->unk_00->unk_130.unk_00 + saved.unk_00.unk_04 * arg0->unk_00->unk_130.unk_04);
         if (sp5C < -0.9f) {
             arg0->unk_0C->unk_58 = 40.0f;
             arg0->unk_0C->unk_54 = 40.0f;

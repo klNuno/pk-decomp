@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+The European [weighted vector test](discoveries.md#-opposite-samples-can-cancel-each-other) can stop after one sample. Synthetic inputs reproduced cancellation, but [the objects involved](mysteries.md#question-44) remain unidentified.
+
 The European [write mask routine](discoveries.md#-four-switches-control-a-temporary-write-mask) treats 1 and 255 alike while keeping the original arguments. The [visible effect](mysteries.md#question-43) has yet to be traced in play.
 
 The European [drawing queue](discoveries.md#-three-index-formats-share-one-copy-size) copies four bytes per index even for byte and halfword formats. The source buffer sizes and [use in particular scenes](mysteries.md#question-42) remain unknown.

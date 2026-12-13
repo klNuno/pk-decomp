@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-three questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-four questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -56,3 +56,4 @@ Forty-three questions about the retail builds, game rules and unused content. Ea
 - [ ] <a name="question-41"></a>41. What changes when a script [clears the flags on every record](discoveries.md#-one-script-command-clears-every-record)? Break at `0x00225A98` in the European build. Record the object and scene, then watch the next read of byte 16 in a record whose value changed. Compare with a single clear at `0x00225A64` on the same object.
 - [ ] <a name="question-42"></a>42. Which scenes use the [three index formats](discoveries.md#-three-index-formats-share-one-copy-size)? Record the count, format and source allocation at `0x002A5D20` and compare the copied range with the values sent on replay at `0x00286360`. Trace the draw through to a frame before linking it to a visible object.
 - [ ] <a name="question-43"></a>43. Which effect uses [the temporary write mask](discoveries.md#-four-switches-control-a-temporary-write-mask)? At `0x0017E1A4`, record the scene and the active table pointer at `0x0035F620`. Follow the command through replay if queued, then check which draw reaches the graphics chip before the previous mask returns.
+- [ ] <a name="question-44"></a>44. Which objects use [the weighted vector test](discoveries.md#-opposite-samples-can-cancel-each-other)? Record the caller and scene at `0x001FDAE0`, then the eight weights and vectors at offsets `0x138` and `0x78` from the pointer passed to `0x001B5760`. Compare the flag with the next use of the vector before attributing a visible change to the threshold.

@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Opposite samples can cancel each other](#-opposite-samples-can-cancel-each-other).
 - [Four switches control a temporary write mask](#-four-switches-control-a-temporary-write-mask).
 - [Three index formats share one copy size](#-three-index-formats-share-one-copy-size).
 - [One script command clears every record](#-one-script-command-clears-every-record).
@@ -312,6 +313,35 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Opposite samples can cancel each other
+
+Two equally weighted vectors pointing in opposite directions can give the same result as no movement at all. The order matters. If the first sample carries enough weight, the game stops before it reaches the second. [Which objects use this test in play](mysteries.md#question-44) remains open.
+
+<details>
+<summary>Check the stopping weight and the minimum length in the European build</summary>
+
+[The initializer](../src/text_1a0710/func_001B3B60.c) sets the stopping weight to 0.4 at `0x001B3C10` and the length threshold to 0.01 at `0x001B3C38`. [The averaging loop](../src/text_1a0710/func_001B5760.c) examines up to eight slots. A zero weight or a zero vector contributes nothing. The loop checks the accumulated weight after adding each qualifying sample at `0x001B58D0`. It divides the weighted sum by the total when that total is nonzero.
+
+[The length test](../src/text_1e0c50/func_001FDAE0.c) compares the length of that result with the threshold at `0x001FDB50`. At or below the threshold it returns zero and clears all three components if an output pointer was supplied. Above it the routine returns one and copies the vector if requested. [One caller](../src/text_1e0c50/func_001FF6A0.c) saves the flag at offset `0x80` at `0x001FF800`. [Another](../src/text_1e0c50/func_001F62F0.c) uses the output vector after both calls.
+
+After splitting the European build, run the following and inspect each `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 001B3B60 001B5760 001FDAE0 001FF6A0 001F62F0; do
+    case "$address" in
+        001B*) chunk=text_1a0710 ;;
+        *) chunk=text_1e0c50 ;;
+    esac
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/$chunk/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_001E60E0
+```
+
+For a synthetic check, put 1 and −1 on one axis in the first two slots, with all other components zero. Give each slot weight 0.25. The two samples cancel and the flag is zero. Change the first weight to 0.4 and the first vector survives with flag one. A single sample of length 0.01 and weight 0.5 gives zero, while 0.02 passes. The host test made 96 calls across three axes, both signs and both output pointer cases. It used prefilled slots, skipped their initialization and used the host square root. No scene or PS2 rounding near the threshold was tested.
 
 </details>
 

@@ -1,24 +1,11 @@
 /* profile: o0_p */
-#include "common.h"
-
-typedef struct unk_func_001B5760_0 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_001B5760_0;
-
-typedef struct unk_func_001B5760_1 {
-    u8 pad_00[0x78];
-    unk_func_001B5760_0 unk_78[8];
-    u8 pad_D8[0x60];
-    f32 unk_138[8];
-} unk_func_001B5760_1;
+#include "func_001FDAE0.h"
 
 void func_001B5470(unk_func_001B5760_1 *);
 
-void func_001B5760(unk_func_001B5760_1 *arg0, f32 arg1, unk_func_001B5760_0 *arg2) {
+void func_001B5760(unk_func_001B5760_1 *arg0, f32 arg1, unk_func_001F62F0_0 *arg2) {
     u32 i;
-    unk_func_001B5760_0 *v;
+    unk_func_001F62F0_0 *v;
     f32 total;
     f32 w;
 
