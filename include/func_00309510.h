@@ -7,7 +7,7 @@ class unk_func_00309510_2 {
 public:
     virtual void unk_vf08();
     virtual s32 unk_vf0C();
-    virtual void unk_vf10(s32, s32);
+    virtual u32 unk_vf10(s32, s32);
 };
 
 class unk_Q_0 {
