@@ -1,8 +1,6 @@
-#include "common.h"
+#include "func_002F33D0.h"
 
-void func_002F33D0();
-
-s32 func_002F3230(s32 arg0) {
-    func_002F33D0();
-    return arg0;
+unk_func_002F33D0_0 *func_002F3230(unk_func_002F33D0_0 *dst, const unk_func_002F33D0_0 *src) {
+    func_002F33D0(dst, src);
+    return dst;
 }

@@ -75,4 +75,6 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+The European PS2 [record insertion](discoveries.md#-three-trees-travel-with-one-record) copies three trees. Synthetic checks covered empty and populated trees with a substitute for one recursive helper. The [events that populate them](mysteries.md#question-36) remain unknown.
+
 The European PS2 [sound variable lookup](discoveries.md#-a-repeated-key-keeps-its-first-entry) returns an existing entry when the keys compare equal. Four synthetic searches checked the insertion decision. [Repeated keys in game data](mysteries.md#question-35) remain unverified.

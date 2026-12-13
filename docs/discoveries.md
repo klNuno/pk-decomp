@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Three trees travel with one record](#-three-trees-travel-with-one-record). Each copy resets its starting pointer.
 - A repeat lookup skips insertion and returns the original value address. [A repeated key keeps its first entry](#-a-repeated-key-keeps-its-first-entry)
 - A failed lookup skips removal but still reaches three calls. [Three calls still run when a name is missing](#-three-calls-still-run-when-a-name-is-missing)
 - The 17th entry triggers a resize. [Three record types share a list that grows by 16](#-three-record-types-share-a-list-that-grows-by-16)
@@ -304,6 +305,37 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Three trees travel with one record
+
+One insertion copies three collections into the new record. Each gets its own tree of nodes. Even an empty collection needs an update because its starting pointer refers to a field inside the new record. We have yet to identify [what players encounter when these records are created](mysteries.md#question-36).
+
+<details>
+<summary>Follow the three copies in the European executable</summary>
+
+On the insertion path, the [search](../src/text_2e1730/func_002F37F0.cpp) calls [0x002F3BF0](../src/text_2e1730/func_002F3BF0.cpp) at `0x002F3900`. Look at the source offsets passed in `a1` at the three calls below. Include each delay slot.
+
+| Call | Source offset | Wrapper | Copy |
+| --- | --- | --- | --- |
+| `0x002F3CB4` | `0x04` | [0x002F3230](../src/text_2e1730/func_002F3230.c) | [0x002F33D0](../src/text_2e1730/func_002F33D0.cpp) |
+| `0x002F3CC4` | `0x14` | [0x002F3200](../src/text_2e1730/func_002F3200.c) | [0x002F34A0](../src/text_2e1730/func_002F34A0.cpp) |
+| `0x002F3CD4` | `0x24` | `0x002F3200` | `0x002F34A0` |
+
+For a nonempty tree, the calls at `0x002F3420` and `0x002F34F0` copy the nodes through [0x002F3980](../src/text_2e1730/func_002F3980.cpp) and `0x002F1DA0`, respectively. The latter is still in assembly. The stores at `0x002F3444` and `0x002F3514` point the new root back to the destination's root slot while retaining the low bit. Both copies follow the child at offset zero until the next link is null. They save the last node at destination offset `0x0C`. An empty tree instead stores the address of the destination's root slot there at `0x002F3488` or `0x002F3558`.
+
+After the European split, compare the units and open the listings under `build/fmatch/func_*/target.s`.
+
+```sh
+for address in 002F37F0 002F3BF0 002F3230 002F3200 002F33D0 002F34A0 002F3980; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" src/*/"func_$address".c* || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_002F1DA0 || exit 1
+```
+
+For a synthetic check, build trees of 0 through 31 nodes with children at indices `2i + 1` and `2i + 2` when in range. Try both root flag values and set the source's starting pointer to a spare node. Across 128 copies, each wrapper returned the destination and the starting pointer always followed the new links or pointed to the empty root slot. This test used fresh zeroed storage, a simulated payload copy and a stand-in for `0x002F1DA0`. It checks the links under successful allocation. Data inside a node may still refer to shared storage.
 
 </details>
 

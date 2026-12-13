@@ -1,6 +1,6 @@
-#include "common.h"
+#include "func_002D48D0.h"
 
-s32 *func_002D49A0(s32 *arg0, s32 *arg1) {
+unk_func_002D48D0_0 **func_002D49A0(unk_func_002D48D0_0 **arg0, unk_func_002D48D0_0 *const *arg1) {
     *arg0 = *arg1;
     return arg0;
 }
