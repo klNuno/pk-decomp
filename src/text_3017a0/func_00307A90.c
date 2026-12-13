@@ -1,8 +1,8 @@
 /* profile: opt_300 */
 #include "common.h"
 
-void func_00308BE0();
-void func_00308B80();
+void func_00308BE0(s32);
+void func_00308B80(s32);
 s32 func_0031D5F8();
 void func_0031D408();
 extern u8 D_00341FF0[];

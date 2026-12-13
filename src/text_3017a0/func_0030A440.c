@@ -8,10 +8,10 @@ typedef struct {
     s32 unk_48;
 } unk_func_0030A440_0;
 
-void func_00308BE0();
+void func_00308BE0(s32);
 void func_00307A00();
 void func_00307A60();
-void func_00308B80();
+void func_00308B80(s32);
 
 void func_0030A440(void *storage) {
     unk_func_0030A440_0 *arg0 = storage;

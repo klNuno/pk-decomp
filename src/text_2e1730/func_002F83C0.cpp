@@ -35,8 +35,8 @@ struct unk_func_002F83C0_3 : unk_func_002F83C0_1, unk_func_002F83C0_2 {
 extern "C" {
 void func_002FC440(...);
 void func_002FC630(...);
-void func_00308B80(...);
-void func_00308BE0(...);
+void func_00308B80(s32);
+void func_00308BE0(s32);
 void func_0030F0D0(...);
 void func_0030F0E0(...);
 

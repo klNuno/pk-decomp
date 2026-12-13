@@ -1,3 +1,4 @@
+/* profile: opt_noprop */
 #include "common.h"
 
 typedef struct {
@@ -21,8 +22,8 @@ void func_002D2BB0();
 void func_002F8C20();
 void func_00307A00();
 void func_00307A60();
-void func_00308B80();
-void func_00308BE0();
+void func_00308B80(s32);
+void func_00308BE0(s32);
 void func_00308C80();
 void func_0030C380();
 extern u8 D_0035F020[];
@@ -32,12 +33,13 @@ extern u8 D_0035F0D4[];
 
 unk_func_0030A550_0 *func_0030A550(unk_func_0030A550_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
+        s32 invalid = -1;
         arg0->unk_04 = D_0035F0B0;
         arg0->unk_00->unk_00 = D_0035F0D4;
         arg0->unk_00->unk_04 = arg0->unk_4C - (u8 *)arg0->unk_00;
-        if (arg0->unk_10 != -1) {
+        if (arg0->unk_10 != invalid) {
             if (arg0->unk_48 != 0) {
-                func_00308BE0(arg0->unk_48, -1);
+                func_00308BE0(arg0->unk_48);
             }
             if (arg0->unk_10 != -1) {
                 func_00307A00(arg0->unk_14, 1);

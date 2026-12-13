@@ -7,8 +7,8 @@ typedef struct unk_func_0030E6E0_0 {
 
 extern "C" {
 unk_func_0030E6E0_0 *func_002D2BC0(...);
-void func_00308B80(...);
-void func_00308BE0(...);
+void func_00308B80(s32);
+void func_00308BE0(s32);
 unk_func_0030E6E0_0 *func_0030E010(...);
 extern s32 D_00360890;
 extern u8 D_00360898;

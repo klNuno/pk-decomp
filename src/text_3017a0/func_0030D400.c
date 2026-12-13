@@ -6,8 +6,8 @@ typedef struct unk_func_0030D400_0 {
 } unk_func_0030D400_0;
 
 unk_func_0030D400_0 *func_002D2BC0();
-void func_00308B80();
-void func_00308BE0();
+void func_00308B80(s32);
+void func_00308BE0(s32);
 extern unk_func_0030D400_0 *D_00360868;
 extern s32 D_0036086C;
 extern s32 D_00360870;

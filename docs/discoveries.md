@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Only the last release signals the semaphore](#-only-the-last-release-signals-the-semaphore).
 - [A short read can leave the end flag clear](#-a-short-read-can-leave-the-end-flag-clear).
 - [A missing slot returns zero but an invalid ID leaves the output alone](#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone).
 - [Three trees travel with one record](#-three-trees-travel-with-one-record). Each copy resets its starting pointer.
@@ -307,6 +308,32 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Only the last release signals the semaphore
+
+The same thread can enter a protected operation twice without waiting twice. The first release leaves the operation locked. The second release signals the semaphore. This explains how nested calls can share a lock. We have no timing evidence connecting this mechanism to [pauses during play](mysteries.md#question-39).
+
+<details>
+<summary>Follow one handle through the European executable</summary>
+
+[Creation](../src/text_3017a0/func_00308CA0.c) returns the system identifier plus one. For a valid handle `h`, the owner and nesting count are four-byte entries at index `h - 1` in the tables at `0x007C79C0` and `0x007C7DC0`. The initial owner is -1 and the count starts at zero.
+
+- [Entry](../src/text_3017a0/func_00308BE0.c) obtains the thread ID at `0x00308BF8`. At `0x00308C20`, a different owner takes the branch to the wait call at `0x00308C44`. After that call the routine records the new owner and sets the count to one. The same owner increments the count and returns.
+- [Release](../src/text_3017a0/func_00308B80.c) decrements the count at `0x00308BA4`. A nonzero count skips the signal. At zero the store in the delay slot at `0x00308BD0` clears the owner to -1 before the signal routine runs.
+- The system wrappers at `0x0031A210`, `0x0031A360` and `0x0031A340` select PS2 calls `0x2F`, `0x44` and `0x42` respectively. The [position update](../src/text_3017a0/func_0030A350.c) shows a caller checking for a nonzero handle on both sides of its work.
+
+After splitting the European executable, compare the code and inspect the branches in each `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00308CA0 00308BE0 00308B80 0030A350; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/text_3017a0/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+A host test used 256 synthetic slots and two successive owners per slot. Each owner entered four times and released four times. All 512 cycles produced one wait and one signal, with the owner already cleared at signal time. The test simulated system calls and used valid handles and balanced calls. It did not measure contention, test system call failures or establish the maximum number of handles in play.
 
 </details>
 

@@ -12,8 +12,8 @@ typedef struct unk_func_00305830_0 {
     s32 unk_20;
 } unk_func_00305830_0;
 
-void func_00308B80();
-void func_00308BE0();
+void func_00308B80(s32);
+void func_00308BE0(s32);
 void func_0030C470();
 void func_0030C530();
 void func_0030C5F0();

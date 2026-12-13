@@ -8,8 +8,8 @@ typedef struct {
     s32 unk_0C;
 } unk_func_002D8D10_0;
 
-void func_00308BE0();
-void func_00308B80();
+void func_00308BE0(s32);
+void func_00308B80(s32);
 void func_0031A5A0();
 s32 func_0031A6C0();
 s32 func_0031A6E0();

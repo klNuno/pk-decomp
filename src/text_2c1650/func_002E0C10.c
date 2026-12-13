@@ -11,9 +11,9 @@ typedef struct {
 } unk_func_002E0C10_1;
 
 unk_func_002E0C10_0 *func_002DE810();
-void func_00308BE0();
+void func_00308BE0(s32);
 void func_002E7A30();
-void func_00308B80();
+void func_00308B80(s32);
 
 void func_002E0C10(unk_func_002E0C10_1 *arg0, s32 arg1, s32 arg2) {
     unk_func_002E0C10_0 *p;

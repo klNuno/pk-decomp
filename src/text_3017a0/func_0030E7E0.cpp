@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern "C" {
-void func_00308B80(...);
-void func_00308BE0(...);
+void func_00308B80(s32);
+void func_00308BE0(s32);
 bool func_0030DCE0(...);
 extern u8 D_00360898;
 extern void *D_003608A4;

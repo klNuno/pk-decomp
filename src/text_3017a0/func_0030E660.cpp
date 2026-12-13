@@ -9,8 +9,8 @@ public:
 
 extern "C" {
 void func_002D2BB0(...);
-void func_00308B80(...);
-void func_00308BE0(...);
+void func_00308B80(s32);
+void func_00308BE0(s32);
 extern u8 D_00360898;
 extern unk_func_0030E660_0 *D_003608A0;
 extern s32 D_003608A8;

@@ -46,8 +46,8 @@ typedef struct unk_func_002F85A0_4 {
 extern "C" {
 void func_002D2BB0(...);
 void func_002FCA90(...);
-void func_00308B80(...);
-void func_00308BE0(...);
+void func_00308B80(s32);
+void func_00308BE0(s32);
 void func_00308C80(...);
 void func_0030F400(...);
 extern u8 D_0035E8E0[];

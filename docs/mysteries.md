@@ -1,6 +1,6 @@
 # Open questions
 
-Thirty-eight questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Thirty-nine questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -51,3 +51,4 @@ Thirty-eight questions about the retail builds, game rules and unused content. E
 - [ ] <a name="question-36"></a>36. Which game events create a [record with three trees](discoveries.md#-three-trees-travel-with-one-record)? Stop at `0x002F3CB4` and record the scene, caller and three root pointers at offsets `0x08`, `0x18` and `0x28` from `s1`. Trace the first read of each copied tree after insertion.
 - [ ] <a name="question-37"></a>37. Which scenes use the [128-entry reader](discoveries.md#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone)? Break at `0x002C1D30` in the European build. Record the caller, the ID in `a0` and the output at `a1` before and after the call. Check whether any ID falls outside 0 through 127 before attributing a retained value to this path.
 - [ ] <a name="question-38"></a>38. Does any file produce a [short read with the end flag clear](discoveries.md#-a-short-read-can-leave-the-end-flag-clear)? Break at `0x003078DC` and record item size, count, position and limit. Check the returned count at `0x003078E8` and the optional flag before `0x00307914`. Identify the file and scene before attributing a visible effect to this path.
+- [ ] <a name="question-39"></a>39. Do any pauses during play coincide with [a wait on a nested lock](discoveries.md#-only-the-last-release-signals-the-semaphore)? Log the handle, thread ID, owner and count at `0x00308C20`. Time the call at `0x00308C44` and compare the same scene across runs before attributing a pause to contention.

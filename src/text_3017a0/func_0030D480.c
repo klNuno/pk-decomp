@@ -2,8 +2,8 @@
 #include "common.h"
 
 void func_002D2BB0();
-void func_00308B80();
-void func_00308BE0();
+void func_00308B80(s32);
+void func_00308BE0(s32);
 s32 func_0031A130();
 s32 func_0031A170();
 void func_0031A330();
