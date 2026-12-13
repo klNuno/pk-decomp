@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A missing slot returns zero but an invalid ID leaves the output alone](#-a-missing-slot-returns-zero-but-an-invalid-id-leaves-the-output-alone).
 - [Three trees travel with one record](#-three-trees-travel-with-one-record). Each copy resets its starting pointer.
 - A repeat lookup skips insertion and returns the original value address. [A repeated key keeps its first entry](#-a-repeated-key-keeps-its-first-entry)
 - A failed lookup skips removal but still reaches three calls. [Three calls still run when a name is missing](#-three-calls-still-run-when-a-name-is-missing)
@@ -305,6 +306,36 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A missing slot returns zero but an invalid ID leaves the output alone
+
+The European build has a table of 128 IDs. Only 54 lead to a stored value. The other 74 make the reader write zero. A number outside the table leaves the previous output intact. We have yet to see [which IDs the game requests](mysteries.md#question-37) or whether this distinction affects a frame.
+
+<details>
+<summary>Check the two references and count the 128 signed entries</summary>
+
+The words at `0x00340558` and `0x00340BE8` both point to the [reader](../src/text_2c1650/func_002C1D30.c). Its first two tests at `0x002C1D30` and `0x002C1D38` limit the ID to 0 through 127. The signed halfword table starts at `0x00341580`. At `0x002C1D60`, a negative entry branches to the zero store at `0x002C1D84`. Otherwise the reader loads eight bytes from `0x007B0820 + 8 * slot` and writes them at `0x002C1D80`, in the branch delay slot. The last mapped slot ends just before `0x007B09D0`.
+
+After the European split, inspect the reader and check the table in the extracted executable. The offsets below are file positions in SLES-50773.
+
+```sh
+.venv/bin/python -I tools/fmatch.py diff func_002C1D30 src/text_2c1650/func_002C1D30.c || exit 1
+.venv/bin/python -I tools/fmatch.py asm func_002C1D30 || exit 1
+.venv/bin/python -I - <<'PY'
+from pathlib import Path
+from struct import unpack_from
+exe = Path("extract/eu/SLES_507.73").read_bytes()
+for offset in (0x2405D8, 0x240C68):
+    assert unpack_from("<I", exe, offset)[0] == 0x002C1D30
+slots = unpack_from("<128h", exe, 0x241600)
+assert [n for n in slots if n != -1] == list(range(54))
+print(slots.count(-1), "IDs return zero without reading a slot")
+PY
+```
+
+A host test put distinct nonzero 64-bit values in all 54 slots and reset the output to all ones before each call. Every ID from 0 to 127 returned the expected value or zero. The minimum signed 32-bit integer, -1, 128 and the maximum signed 32-bit integer all left the output unchanged. These were direct tests of the reader. The two references alone do not establish that either path runs during play.
 
 </details>
 
