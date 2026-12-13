@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Slot 13 saves Z outside the vector](#-slot-13-saves-z-outside-the-vector).
 - [Type 12 replaces a copy of the second vector](#-type-12-replaces-a-copy-of-the-second-vector).
 - [Error registration stops when the counter is already 255](#-error-registration-stops-when-the-counter-is-already-255).
 - [A missing event argument selects key zero](#-a-missing-event-argument-selects-key-zero).
@@ -325,6 +326,40 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Slot 13 saves Z outside the vector
+
+[Slot 13](../src/text_240fa0/func_0025F800.c) sends the second vector with Z set to zero. A successful record still contains the original Z in a separate field. Another field can hold a value saved by slot 50. [When does the game use both slots together?](mysteries.md#question-56)
+
+<details>
+<summary>Follow the saved values from the dispatch table to the record</summary>
+
+After splitting the European executable, run these commands from the repository root.
+
+```sh
+grep -E '0034EA14|0034EAA8' asm/eu/data/data_324580.data.s
+grep -E '0025CD(34|3C|44|4C|68|84|88|90|94|98)|0025CE(10|14|18|20|24)|0025D5(30|34|38|3C|40|44)|0025E9(80|84|88|8C|9C|A0|A4|A8|D4|D8)|0025EB(74|78|80)' asm/eu/text_240fa0.s
+for unit in text_240fa0/func_0025F800 text_261080/func_00266E40 text_261080/func_002674B0
+do
+    .venv/bin/python -I tools/fmatch.py diff "${unit#*/}" "src/$unit.c"
+    .venv/bin/python -I tools/fmatch.py asm "${unit#*/}"
+done
+grep -E '0025F804|0025F818|0025F81C|0025F82C|0025F838|0025F850|0025F858|0025F85C|0025F860|0025F878|0025F880|0025F890|0025F894|0025F898|0025F89C|0025F8A0|0025F8A8|0025F8B0|0025F8B8|0025F8C4|0025F8C8|0025F8CC|0025F8D0|0025F8D4' build/fmatch/func_0025F800/target.s
+grep -E '00266E54|00266E5C|00266E64|00266E6C|00266E84|00266E88|00266E90|00266ED0|00266EE8|00266F28|00266F30|00266F38|00266F6C|0026703C|002672E8|00267338|00267458|0026745C' build/fmatch/func_00266E40/target.s
+grep -E '002674D4|002674E8|002674F8' build/fmatch/func_002674B0/target.s
+```
+
+In the European table at `0x0034E9E0`, add four times the index. Slot 50 points to `0x0025E980`. It copies the first vector's X and Y to `0x00633308` and `0x0063330C` and sets the byte at `0x00360218` to 1. The exit at `0x0025EB74` leaves that byte set for index 50.
+
+Slot 13 points to `0x0025D530`. If the byte is zero, the wrapper replaces the two saved values with 1 and the current second vector's Z. Otherwise it keeps them. At `0x0025F898` the [writer](../src/text_261080/func_00266E40.c) receives `0x3000C703`, the first copy, the flattened second copy, the input word, the input float and two copies of 0.01. The low byte is 3, so the [type 12 calculation](#-type-12-replaces-a-copy-of-the-second-vector) never runs. The first vector stays at `+0x20` on this path.
+
+If the writer returns a record, the wrapper stores the current Z at `+0x60` and the saved second value at `+0x64`. It divides 255 by the first saved value and stores the quotient at `+0x68`. At `+0x74` it stores 255 plus the input float times that quotient. A null return skips all four stores. In either case slot 13 returns through `0x0025EB80`, which clears the byte.
+
+To repeat the host simulation, start with an empty table, saved values 5 and 7, second vector (4, −5, 9) and input float 2. With the byte set, expect 9, 7, 51 and 357 in those four fields. With it clear, expect 9, 9, 255 and 765. For a refusal, set the count to 500 and put the first `0x60000000` marker at index 499. The [search](../src/text_261080/func_002674B0.c) returns −1 and the table stays unchanged.
+
+The simulation called the wrapper directly with preset globals and replaced `0x00127318` and `0x001273A8` with functions returning zero. It did not run the dispatcher, test a zero divisor or establish that these slots follow each other in play.
 
 </details>
 

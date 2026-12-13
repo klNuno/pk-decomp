@@ -1,6 +1,6 @@
 # Open questions
 
-Fifty-five questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Fifty-six questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -93,3 +93,7 @@ Fifty-five questions about the retail builds, game rules and unused content. Eac
 ## Type 12 records
 
 - [ ] <a name="question-55"></a>55. Which scenes reach [dispatch slot 65](discoveries.md#-type-12-replaces-a-copy-of-the-second-vector)? Break at `0x0025EB34`, record the input vectors and check whether `0x00266E40` returns a record or null.
+
+## Saved vector values
+
+- [ ] <a name="question-56"></a>56. Does [slot 13](discoveries.md#-slot-13-saves-z-outside-the-vector) use values saved by slot 50 in play? Watch writes to `0x00360218` and both saved floats from `0x00633308`. Check for a call at `0x0025D53C` before the flag clears and log any record returned at `0x0025F8A0`.

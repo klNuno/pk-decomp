@@ -29,7 +29,9 @@ typedef struct unk_func_00266E40_1 {
     f32 unk_54;
     f32 unk_58;
     f32 unk_5C;
-    u8 pad_60[0xC];
+    f32 unk_60;
+    f32 unk_64;
+    f32 unk_68;
     f32 unk_6C;
     s32 unk_70;
     f32 unk_74;
