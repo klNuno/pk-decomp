@@ -316,6 +316,58 @@ Repeat those lengths through the member copy with the source word at offset 8 se
 
 </details>
 
+### 📖 Removing entries preserves the order of the survivors
+
+When the game drops two entries from a list of four, the two survivors keep their relative order. The last entry does not jump ahead to fill the first hole. Whether that order affects [what appears on screen](mysteries.md#question-45) remains open.
+
+<details>
+<summary>Trace the two counters and reproduce a four-entry example</summary>
+
+[The update loop](../src/text_261080/func_00265560.c) sets bit `0x01000000` in the first word of an entry at `0x00265AF4`. After the loop it calls [the removal routine](../src/text_261080/func_00266D90.c) at `0x00265B10`. That routine walks the array at `0x00633320` from front to back. It skips marked entries and copies each survivor into the next free slot if it needs to move. The loop at `0x00266DF8` copies nine 16-byte blocks per [entry](../include/func_00266D90.h). The old tail stays in memory beyond the new count.
+
+Every removal reduces the final count at `0x00360210`, written at `0x00266E3C`. Only a removed entry with bit `0x00080000` also reduces the counter at `0x00360244` (`0x00266DD8`). [Insertion](../src/text_261080/func_00266E40.c) checks that counter against 35 for flagged entries when the list has fewer than 500 entries. A full list takes a separate [replacement path](../src/text_261080/func_002674B0.c).
+
+After splitting the European build, compare the four routines and inspect each `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 00265560 00266D90 00266E40 002674B0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/text_261080/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+```
+
+This host test marks A and C for removal. A and D carry the second flag. The active prefix becomes B, D and the second counter falls from two to one.
+
+```sh
+(
+    set -eu
+    tmp=$(mktemp -d)
+    trap 'rm -f "$tmp/check" && rmdir "$tmp"' EXIT
+    cc -std=c11 -Iinclude src/text_261080/func_00266D90.c -x c - -o "$tmp/check" <<'C'
+#include "func_00266D90.h"
+unk_func_00266E40_1 D_00633320[4] = {
+    {.unk_00 = 0x01080000, .unk_84 = 'A'},
+    {.unk_00 = 0,          .unk_84 = 'B'},
+    {.unk_00 = 0x01000000, .unk_84 = 'C'},
+    {.unk_00 = 0x00080000, .unk_84 = 'D'}
+};
+u32 D_00360210 = 4;
+s32 D_00360244 = 2;
+int main(void) {
+    func_00266D90();
+    return !(D_00360210 == 2 && D_00360244 == 1 &&
+             D_00633320[0].unk_84 == 'B' && D_00633320[1].unk_84 == 'D');
+}
+C
+    "$tmp/check"
+    echo "B D, counts 2 and 1"
+)
+```
+
+The letters are synthetic labels. The test covers removal only. It does not identify a particular effect, establish rendering order or exercise replacement in a full list.
+
+</details>
+
 ### 📖 Opposite samples can cancel each other
 
 Two equally weighted vectors pointing in opposite directions can give the same result as no movement at all. The order matters. If the first sample carries enough weight, the game stops before it reaches the second. [Which objects use this test in play](mysteries.md#question-44) remains open.

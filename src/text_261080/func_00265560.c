@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_00266D90.h"
 
 typedef struct {
     u8 pad_00[0x14];
@@ -8,27 +8,6 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x10];
 } unk_00265560_1;
-
-typedef struct {
-    u32 unk_00;
-    u32 unk_04;
-    f32 unk_08;
-    u8 pad_0C[0x14];
-    f32 unk_20[2];
-    f32 unk_28;
-    u8 pad_2C[4];
-    f32 unk_30[3];
-    u8 pad_3C[0x20];
-    f32 unk_5C;
-    u8 pad_60[0xC];
-    f32 unk_6C;
-    s32 unk_70;
-    f32 unk_74;
-    u8 pad_78[4];
-    s32 unk_7C;
-    s32 unk_80;
-    u8 pad_84[0xC];
-} unk_00265560_2;
 
 f32 func_00167A50(void);
 void func_00167A70(f32);
@@ -47,7 +26,6 @@ void func_002587B0(void);
 void func_00258BC0(s32);
 void func_0025CD20(s32, void *, void *, s32, f32);
 void func_00262560(u32, s32);
-void func_00266D90(void);
 void func_002702F0(s32);
 void func_002706E0(void);
 s32 rand(void);
@@ -59,7 +37,6 @@ extern f32 D_0035FAE0;
 extern s32 D_0035FD60;
 extern s32 D_0035FD70;
 extern u8 D_003601AC;
-extern u32 D_00360210;
 extern s32 D_00360214;
 extern u8 D_00360224;
 extern s32 D_00360228;
@@ -68,7 +45,6 @@ extern s8 D_00360230;
 extern f32 D_00360238;
 extern f32 D_0036023C;
 extern f32 D_00360240;
-extern s32 D_00360244;
 extern s32 D_00360250;
 extern s32 D_00360290;
 extern s32 D_00360294;
@@ -80,14 +56,13 @@ extern u32 D_005AB800[];
 extern unk_00265560_0 D_00618040[];
 extern s8 D_006180E0[];
 extern unk_00265560_1 D_00618180[];
-extern unk_00265560_2 D_00633320[];
 
 void func_00265560(s32 arg0)
 {
     s32 temp0;
     u32 temp1;
     u32 temp2;
-    unk_00265560_2 *temp3;
+    unk_func_00266E40_1 *temp3;
     s32 temp4;
     u32 temp5;
     u32 temp6;
@@ -100,7 +75,7 @@ void func_00265560(s32 arg0)
     f32 temp13;
     f32 temp14;
     s32 unk_04;
-    unk_00265560_2 *unk_00;
+    unk_func_00266E40_1 *unk_00;
 
     func_00179AB0();
     func_0017DF90(arg0);
@@ -178,7 +153,7 @@ void func_00265560(s32 arg0)
     D_0035FAD4 = 1;
     for (temp10 = 0; temp10 < D_00360210;) {
         u32 unk_08;
-        unk_00 = (unk_00265560_2 *)((u8 *)D_00633320 + (((s32)(temp10 << 3) + (s32)temp10) << 4));
+        unk_00 = (unk_func_00266E40_1 *)((u8 *)D_00633320 + (((s32)(temp10 << 3) + (s32)temp10) << 4));
         unk_04 = 0;
         unk_08 = unk_00->unk_00;
 
@@ -194,10 +169,10 @@ void func_00265560(s32 arg0)
         }
 
         if (unk_08 & 0x40000) {
-            if (unk_00->unk_28 > unk_00->unk_6C) {
+            if (unk_00->unk_20.unk_08 > unk_00->unk_6C) {
                 unk_04 = 1;
             }
-        } else if ((unk_08 & 0x100000) && unk_00->unk_28 < unk_00->unk_6C) {
+        } else if ((unk_08 & 0x100000) && unk_00->unk_20.unk_08 < unk_00->unk_6C) {
             unk_04 = 1;
         }
         if (unk_00->unk_74 <= 0.0f) {
@@ -218,7 +193,7 @@ void func_00265560(s32 arg0)
         } else {
             D_0035FAD4 = 1;
         }
-        D_0035FAE0 = (f32)unk_00->unk_04;
+        D_0035FAE0 = (f32)unk_00->unk_04.bits;
         unk_00->unk_7C = func_0016BE80(unk_00->unk_70);
         D_0035FAD8 = 0;
         unk_00->unk_80 = 0;
@@ -232,8 +207,8 @@ void func_00265560(s32 arg0)
             if ((temp11 & 0x20000) && (temp11 & 0x80000)) {
                 temp12 = -6.0f + (7.0f * (f32)rand()) / 2147483648.0f;
                 if (temp12 > 0.0f) {
-                    f32 *unk_20 = &unk_00->unk_20[0];
-                    f32 *unk_30 = &unk_00->unk_30[0];
+                    f32 *unk_20 = &unk_00->unk_20.unk_00;
+                    f32 *unk_30 = &unk_00->unk_30.unk_00;
                     func_0025CD20(0x44, (void *)unk_20, (void *)unk_30, unk_00->unk_70, 1.0f);
                 }
             }
@@ -256,9 +231,9 @@ void func_00265560(s32 arg0)
             D_0035FD70 = temp8;
             D_0035FD60 = 1;
             temp5 = temp6;
-            temp2 = (s32)temp6 * (s32)sizeof(unk_00265560_2);
-            for (; temp5 < D_00360210; temp2 += sizeof(unk_00265560_2), temp5++) {
-                temp3 = (unk_00265560_2 *)((u8 *)D_00633320 + temp2);
+            temp2 = (s32)temp6 * (s32)sizeof(unk_func_00266E40_1);
+            for (; temp5 < D_00360210; temp2 += sizeof(unk_func_00266E40_1), temp5++) {
+                temp3 = (unk_func_00266E40_1 *)((u8 *)D_00633320 + temp2);
                 temp9 = temp3->unk_7C;
                 if (temp9 == temp8) {
                     func_00262560(temp5, arg0);

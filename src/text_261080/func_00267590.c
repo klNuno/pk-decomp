@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_00266D90.h"
 
 typedef struct unk_func_00267590_0 {
     u8 pad_00[0x640];
@@ -28,11 +28,9 @@ typedef struct unk_func_00267590_3 {
 
 void func_0016FF50(s32 *);
 void func_00271160();
-extern s32 D_00360210;
 extern s8 D_00360224;
 extern s32 D_0035F5AC;
 extern s32 D_0036023C;
-extern s32 D_00360244;
 extern s32 D_0036021C;
 extern s32 D_00360248;
 extern s8 D_00360234;

@@ -1,40 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
-
-typedef struct unk_func_00266E40_0 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_00266E40_0;
-
-typedef struct unk_func_00266E40_1 {
-    u32 unk_00;
-    union {
-        s32 unk_00;
-        f32 unk_04;
-    } unk_04;
-    f32 unk_08;
-    u8 pad_0C[4];
-    unk_func_00266E40_0 unk_10;
-    u8 pad_1C[4];
-    unk_func_00266E40_0 unk_20;
-    u8 pad_2C[4];
-    unk_func_00266E40_0 unk_30;
-    u8 pad_3C[4];
-    unk_func_00266E40_0 unk_40;
-    u8 pad_4C[8];
-    f32 unk_54;
-    f32 unk_58;
-    f32 unk_5C;
-    u8 pad_60[0xC];
-    f32 unk_6C;
-    s32 unk_70;
-    f32 unk_74;
-    u32 unk_78;
-    u8 pad_7C[8];
-    s32 unk_84;
-    u8 pad_88[8];
-} unk_func_00266E40_1;
+#include "func_00266D90.h"
 
 f32 func_00114D70(f32);
 f32 func_00115110(f32);
@@ -46,15 +11,12 @@ u32 func_002674B0(void);
 s32 rand(void);
 
 extern f32 D_0035FAC8;
-extern s32 D_00360210;
 extern f32 D_00360238;
-extern s32 D_00360244;
 extern f32 D_003602AC;
 extern f32 D_003602B0;
 extern u32 D_003602B4;
 extern u32 D_003602B8;
 extern u32 D_005AB800[];
-extern unk_func_00266E40_1 D_00633320[];
 
 #define UNK_00(a, b) do {       \
     (a).unk_00 = (b)->unk_00;   \

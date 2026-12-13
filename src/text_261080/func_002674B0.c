@@ -1,18 +1,9 @@
-#include "common.h"
-
-typedef struct {
-    u32 unk_00;
-    u8 pad_04[4];
-    f32 unk_08;
-    u8 pad_0C[0x84];
-} unk_func_002674B0_0;
-
-extern unk_func_002674B0_0 D_00633320[];
+#include "func_00266D90.h"
 
 u32 func_002674B0(void) {
     u32 best;
     u32 i;
-    unk_func_002674B0_0 *p;
+    unk_func_00266E40_1 *p;
     f32 min;
     u32 t;
 

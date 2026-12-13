@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "common.h"
+#include "func_00266D90.h"
 
 typedef struct {
     u8 pad_00[0x14];
@@ -8,13 +8,6 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x10];
 } unk_func_00265210_1;
-
-typedef struct {
-    u8 pad_00[0x7C];
-    s32 unk_7C;
-    s32 unk_80;
-    u8 pad_84[0xC];
-} unk_func_00265210_2;
 
 extern f32 func_00167A50(void);
 extern void func_00167A70(f32);
@@ -34,7 +27,6 @@ extern s32 D_0035F5AC;
 extern s8 D_0035FAD4;
 extern s32 D_0035FD60;
 extern s32 D_0035FD70;
-extern u32 D_00360210;
 extern s32 D_00360228;
 extern s32 D_0036022C;
 extern s32 D_00360290;
@@ -43,13 +35,12 @@ extern u32 D_0036029C;
 extern unk_func_00265210_0 D_00618040[];
 extern s8 D_006180E0[];
 extern unk_func_00265210_1 D_00618180[];
-extern unk_func_00265210_2 D_00633320[];
 
 void func_00265210(s32 arg0) {
     s32 i;
     u32 j;
     u32 offset;
-    unk_func_00265210_2 *p;
+    unk_func_00266E40_1 *p;
     s32 s2;
     u32 m;
     u32 k;
@@ -108,9 +99,9 @@ void func_00265210(s32 arg0) {
             D_0035FD70 = s6;
             D_0035FD60 = 1;
             m = k;
-            offset = (s32)k * (s32)sizeof(unk_func_00265210_2);
-            for (; m < D_00360210; offset += sizeof(unk_func_00265210_2), m++) {
-                p = (unk_func_00265210_2 *)((u8 *)D_00633320 + offset);
+            offset = (s32)k * (s32)sizeof(unk_func_00266E40_1);
+            for (; m < D_00360210; offset += sizeof(unk_func_00266E40_1), m++) {
+                p = (unk_func_00266E40_1 *)((u8 *)D_00633320 + offset);
                 v1 = p->unk_7C;
                 if (v1 == s6) {
                     func_00263A90(m, arg0);

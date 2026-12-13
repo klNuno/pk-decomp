@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-four questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-five questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -57,3 +57,7 @@ Forty-four questions about the retail builds, game rules and unused content. Eac
 - [ ] <a name="question-42"></a>42. Which scenes use the [three index formats](discoveries.md#-three-index-formats-share-one-copy-size)? Record the count, format and source allocation at `0x002A5D20` and compare the copied range with the values sent on replay at `0x00286360`. Trace the draw through to a frame before linking it to a visible object.
 - [ ] <a name="question-43"></a>43. Which effect uses [the temporary write mask](discoveries.md#-four-switches-control-a-temporary-write-mask)? At `0x0017E1A4`, record the scene and the active table pointer at `0x0035F620`. Follow the command through replay if queued, then check which draw reaches the graphics chip before the previous mask returns.
 - [ ] <a name="question-44"></a>44. Which objects use [the weighted vector test](discoveries.md#-opposite-samples-can-cancel-each-other)? Record the caller and scene at `0x001FDAE0`, then the eight weights and vectors at offsets `0x138` and `0x78` from the pointer passed to `0x001B5760`. Compare the flag with the next use of the vector before attributing a visible change to the threshold.
+
+## Entry order
+
+- [ ] <a name="question-45"></a>45. Does [the order of surviving entries](discoveries.md#-removing-entries-preserves-the-order-of-the-survivors) affect a visible effect? At `0x00265B10`, record the scene, count and first words at intervals of `0x90` from `0x00633320`. Follow two survivors through the next grouping pass and compare their draw calls with the frame.
