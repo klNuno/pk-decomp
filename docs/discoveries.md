@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [One script command clears every record](#-one-script-command-clears-every-record).
 - [Reversing a pair selects the same cell](#-reversing-a-pair-selects-the-same-cell).
 - [Only the last release signals the semaphore](#-only-the-last-release-signals-the-semaphore).
 - [A short read can leave the end flag clear](#-a-short-read-can-leave-the-end-flag-clear).
@@ -312,6 +313,40 @@ Repeat those lengths through the member copy with the source word at offset 8 se
 
 </details>
 
+### 📖 One script command clears every record
+
+A script can set a flag on the first three records of an object without changing the fourth. It can also clear the flag across the entire list in one call. [What changes on screen](mysteries.md#question-41) is still unknown.
+
+<details>
+<summary>Trace four script commands and the two byte stores in the European build</summary>
+
+[The script handler](../src/text_220f40/func_00225930.c) calls [the writer](../src/text_180510/func_0019C600.c) at four sites. With four records initially clear, try these commands in order. The digits show the byte at offset 16 in each record, starting at index zero.
+
+| Command | Argument | Call site | Result |
+| --- | --- | --- | --- |
+| `0x73` | 3 | `0x002259EC` | `1110` (writes indices 2, 1, 0) |
+| `0x74` | 1 | `0x00225A64` | `1010` |
+| `0x72` | 3 | `0x00225A2C` | `1011` |
+| `0xF3` | none | `0x00225A98` | `0000` |
+
+The writer follows the object's first pointer. [The array address](../src/text_180510/func_0019C730.c) and [record count](../src/text_180510/func_0019C710.c) come from offsets `0xA4` and `0xA8` there. A null array returns immediately. The 16-bit index `0xFFFF` selects a loop that stores at `0x0019C6BC` and advances 20 bytes at a time. Both command `0xF3` and the call at `0x001D3C60` pass this index and zero. Other indices select one store at `0x0019C698` without a bounds check.
+
+After splitting the European build, run the following and inspect the stores and call arguments in each `build/fmatch/func_<address>/target.s`.
+
+```sh
+for address in 0019C600 0019C710 0019C730 00225930; do
+    chunk=text_180510
+    if [ "$address" = 00225930 ]; then chunk=text_220f40; fi
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/$chunk/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_001D3970
+```
+
+A host test supplied synthetic objects and script values. It checked all bytes in six records across 98 cases with counts from zero through six, plus a null array. The test used valid indices and counts. We have no trace of the values supplied during play.
+
+</details>
+
 ### 📖 Reversing a pair selects the same cell
 
 For four indices, the game needs ten floats to store all pairs, including each index paired with itself. Pairs (1, 3) and (3, 1) both select cell 6, counting from zero. We know how the values change. [What they control during play](mysteries.md#question-40) remains open.
@@ -332,7 +367,7 @@ for address in 00317BC0 00319110 00317710 00317F00; do
 done
 ```
 
-A host test enumerated rows of lengths `n` down to 1 and checked both index orders for dimensions 1 through 64. All 89,440 ordered pairs agreed. A separate test ran 1,496 updates for dimensions 1 through 16 with the optional third argument zero. These tests used valid indices and small dimensions. They do not establish runtime bounds or cover the optional second table.
+A host test enumerated rows of lengths `n` down to 1 and checked both index orders for dimensions 1 through 64. All 89,440 ordered pairs agreed. A separate test ran 1,496 updates for dimensions 1 through 16 with the optional third argument zero. These tests used valid indices and small dimensions. A further 16 updates used dimension four and a simulated second lookup that returned the same address for the same pair. When both indices were equal, adding 2 and subtracting 2 twice left the first cell at -2 from zero. The optional loop read and doubled the same second-table value three times, taking 1 to 8. This checks the caller under that assumption. It does not establish how the second lookup allocates cells or which indices occur during play.
 
 </details>
 

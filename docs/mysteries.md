@@ -1,6 +1,6 @@
 # Open questions
 
-Forty questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-one questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -53,3 +53,4 @@ Forty questions about the retail builds, game rules and unused content. Each is 
 - [ ] <a name="question-38"></a>38. Does any file produce a [short read with the end flag clear](discoveries.md#-a-short-read-can-leave-the-end-flag-clear)? Break at `0x003078DC` and record item size, count, position and limit. Check the returned count at `0x003078E8` and the optional flag before `0x00307914`. Identify the file and scene before attributing a visible effect to this path.
 - [ ] <a name="question-39"></a>39. Do any pauses during play coincide with [a wait on a nested lock](discoveries.md#-only-the-last-release-signals-the-semaphore)? Log the handle, thread ID, owner and count at `0x00308C20`. Time the call at `0x00308C44` and compare the same scene across runs before attributing a pause to contention.
 - [ ] <a name="question-40"></a>40. Which objects use [the symmetric table](discoveries.md#-reversing-a-pair-selects-the-same-cell)? Stop at `0x00319110` in the European build. Record the scene, caller, indices at offsets 8 and 12 from `a0`, and the float at offset 16. Trace the next reader of the updated cells before attributing a visible effect to them.
+- [ ] <a name="question-41"></a>41. What changes when a script [clears the flags on every record](discoveries.md#-one-script-command-clears-every-record)? Break at `0x00225A98` in the European build. Record the object and scene, then watch the next read of byte 16 in a record whose value changed. Compare with a single clear at `0x00225A64` on the same object.
