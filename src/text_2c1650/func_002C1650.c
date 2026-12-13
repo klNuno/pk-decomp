@@ -1,45 +1,27 @@
-#include "func_002C1650.h"
-#include "func_002C1EE0.h"
-
-typedef struct {
-    s16 unk_00;
-    u8 unk_02;
-    u8 unk_03;
-    u8 pad_04[4];
-    s32 unk_08;
-    s32 unk_0C;
-} unk_func_002C1650_0;
-
-extern unk_func_002C1650_1 D_007B09E0[];
-extern unk_func_002C1650_1 D_007B09F0[];
-extern s32 D_007B0E40[];
-extern unk_func_002C1650_1 *D_007B0E44[];
-extern unk_func_002C1EE0 *D_007B0E48[];
-extern s8 D_007B0E4C[];
-extern unk_func_002C1650_0 *D_007B8EF4[];
+#include "func_002BFD60.h"
 
 void *memcpy(void *, const void *, u64);
 
 static inline void flush(void) {
     s64 count;
-    unk_func_002C1650_0 *p;
+    unk_func_002BFD60_4 *p;
 
     if (D_007B0E40[0] > 1) {
-        D_007B0E48[0]->unk_01_7 = 1;
+        D_007B0E48[0]->tag.unk_01_7 = 1;
         count = D_007B0E40[0];
         p = D_007B8EF4[0];
-        p->unk_00 = count;
-        p->unk_02 = 0;
-        p->unk_03 = 0x10;
-        p->unk_08 = 0x11000000;
-        p->unk_0C = count | 0x50000000;
+        p->unk_00_2.unk_00 = count;
+        p->unk_00_2.unk_02 = 0;
+        p->unk_00_2.unk_03 = 0x10;
+        p->unk_00_2.unk_08 = 0x11000000;
+        p->unk_00_2.unk_0C = count | 0x50000000;
         memcpy(p + 1, D_007B09E0, (u64)count * 16);
         D_007B8EF4[0] += (s32)(count + 1);
     }
     D_007B0E4C[0] = 0;
     D_007B0E40[0] = 1;
     D_007B0E44[0] = D_007B09F0;
-    D_007B0E48[0] = (unk_func_002C1EE0 *)D_007B09E0;
+    D_007B0E48[0] = D_007B09E0;
     func_002C1EE0(D_007B0E48[0], 1, 0, 0, 0, 0, 0, NULL);
 }
 
@@ -55,13 +37,13 @@ void func_002C1650(s32 arg0, const unk_func_002C1650_1 *arg1) {
         if (D_007B0E40[0] >= 63) {
             flush();
         } else {
-            D_007B0E48[0] = (unk_func_002C1EE0 *)D_007B0E44[0]++;
+            D_007B0E48[0] = D_007B0E44[0]++;
             func_002C1EE0(D_007B0E48[0], 1, 0, 0, 0, 0, 0, NULL);
             D_007B0E4C[0] = 0;
             D_007B0E40[0]++;
         }
     }
-    tag = D_007B0E48[0];
+    tag = &D_007B0E48[0]->tag;
     switch (D_007B0E4C[0]) {
     case 0:
         tag->unk_08_0 = arg0;
@@ -113,9 +95,9 @@ void func_002C1650(s32 arg0, const unk_func_002C1650_1 *arg1) {
         break;
     }
     count = ++D_007B0E4C[0];
-    D_007B0E48[0]->unk_07_4 = count & 0xF;
-    D_007B0E48[0]->unk_00_0 = 1;
+    D_007B0E48[0]->tag.unk_07_4 = count & 0xF;
+    D_007B0E48[0]->tag.unk_00_0 = 1;
     D_007B0E40[0]++;
-    dst = D_007B0E44[0]++;
+    dst = &D_007B0E44[0]++->data;
     *dst = *arg1;
 }

@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [Four switches control a temporary write mask](#-four-switches-control-a-temporary-write-mask).
 - [Three index formats share one copy size](#-three-index-formats-share-one-copy-size).
 - [One script command clears every record](#-one-script-command-clears-every-record).
 - [Reversing a pair selects the same cell](#-reversing-a-pair-selects-the-same-cell).
@@ -311,6 +312,38 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 Four switches control a temporary write mask
+
+One drawing routine asks to protect the fourth byte of each pixel while leaving the first three writable. It then restores the previous mask. The code shows the requested settings. [Which effect uses them on screen](mysteries.md#question-43) remains open.
+
+<details>
+<summary>Follow the mask from the four arguments to the saved graphics state</summary>
+
+In the European build, [the caller](../src/text_160390/func_0017E180.c) saves state at `0x0017E188`, passes `(1, 1, 1, 0)` at `0x0017E1A4` and restores state at `0x0017E1F4`. The middle call uses slot `0xC4` of the active table. Entry `0x003400C4` points to [the setter](../src/text_2c1650/func_002C4C50.c). Entry `0x00340754` in the other table points to [a queue writer](../src/text_2a1120/func_002A67F0.c) whose [callback](../src/text_2a1120/func_002A6860.c) jumps to the same setter.
+
+The setter stores the four original bytes separately. Each zero argument contributes `0xFF` to the corresponding byte of the final mask, starting at the least significant byte. Any nonzero value contributes zero. The example gives `0xFF000000`. The store at `0x002C4CF4` replaces the upper half of the 64-bit word at `0x007B0970`. [The packet builder](../src/text_2a1120/func_002BFD60.c) checks bit 2 at `0x007B09D5` and appends the word with register number `0x4C`. The interpretation as a pixel write mask follows the PS2 GS FRAME_1 register layout.
+
+[The save routine](../src/text_2a1120/func_002AB750.c) keeps bits 0 through 8, 24 through 29 and 32 through 63. [The restore routine](../src/text_2a1120/func_002AB5F0.c) writes those fields back, preserving the other bits as they stand at restore time. It also writes `0x42` at `0x007B07E8` before [submitting the saved pair of words](../src/text_2c1650/func_002C1650.c) at `0x002AB70C`.
+
+After splitting the European build, run these checks and inspect the corresponding `build/fmatch/func_<address>/target.s` files.
+
+```sh
+for address in 0017E180 002C4C50 002AB750 002AB5F0 002A6860 002BFD60 002C1650; do
+    case "$address" in
+        0017*) chunk=text_160390 ;;
+        002C*) chunk=text_2c1650 ;;
+        *) chunk=text_2a1120 ;;
+    esac
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/$chunk/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I tools/fmatch.py asm func_00285D00
+```
+
+A host test tried all 256 combinations of 0, 1, 2 and 255 with each of two saved states for option `0xB71`. It inverted the saved word before applying the mask and checked which bits survived restoration. All 512 cases passed. The test simulated the option calls and final packet builder. It did not run the graphics hardware or identify a scene.
 
 </details>
 
