@@ -1,4 +1,5 @@
 #include "common.h"
+#include "func_002D0A20.h"
 
 typedef struct unk_func_002D0A20_0 {
     struct unk_func_002D0A20_0 *unk_00;
@@ -16,7 +17,7 @@ s32 func_002CEAF0(void *, s32, s32, s32, s32);
 s32 func_002D0B40(void *);
 s32 func_002D0B50(void *);
 
-unk_func_002D0A20_0 **func_002D0A20(unk_func_002D0A20_0 **arg0, unk_func_002D0A20_1 *arg1, void *arg2) {
+unk_func_002D0A20_0 **func_002D0A20(unk_func_002D0A20_0 **arg0, unk_func_002D0A20_1 *arg1, struct unk_func_002D3BB0_0 *arg2) {
     unk_func_002D0A20_0 *y;
     unk_func_002D0A20_0 *x;
 

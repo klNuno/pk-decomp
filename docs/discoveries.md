@@ -326,7 +326,7 @@ for address in 002D0320 002D0A20; do
 done
 ```
 
-For a synthetic check, call the wrapper twice with the same four-letter name. Have the lookup return a node on the first request and the end marker on the second. Make the erase stub clear the node's value pointer. The first request still passed the original pointer to cleanup and returned 1. The second skipped both erase and cleanup and returned 0. Both called `func_002F52F0`, `func_002F5340` and `func_002F8080` in order. This check used a valid name, successful allocations and recorded calls in place of the game systems.
+For a synthetic check, call the wrapper twice with the same four-letter name. Have the lookup write a node pointer through its first argument on the first request and the end marker on the second. At `0x002D3BE4` the caller loads that slot from the stack. For equal keys the comparison leaves zero in `v0`. On a miss the lookup puts the address of the slot in `v0`. The caller ignores both values. Make the erase stub clear the node's value pointer. The first request still passed the original pointer to cleanup and returned 1. The second skipped both erase and cleanup and returned 0. Both called `func_002F52F0`, `func_002F5340` and `func_002F8080` in order. This check used a valid name, successful allocations and recorded calls in place of the game systems.
 
 </details>
 

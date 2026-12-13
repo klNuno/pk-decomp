@@ -14,10 +14,10 @@ typedef struct {
     unk_func_002D2BD0_1 *unk_00;
 } unk_func_002D2BD0_4;
 
-typedef struct {
+struct unk_func_002D2BD0_0 {
     u8 pad_00[0x10];
     s32 unk_10;
-} unk_func_002D2BD0_0;
+};
 
 extern "C" {
 void *c4sdk_malloc(void *, s16);
