@@ -75,6 +75,8 @@ The [buffer copy](discoveries.md#-a-buffer-copy-includes-one-extra-byte) in the 
 
 The European PS2 [name removal path](discoveries.md#-three-calls-still-run-when-a-name-is-missing) has five direct call sites. A synthetic lookup confirmed that the same three calls follow both outcomes. [How often a name is missing in play](mysteries.md#question-34) remains unknown.
 
+The European [tile loop](discoveries.md#-a-full-tile-keeps-all-8192-bytes) preserves every byte of a full tile. A local check traces all 8,192 positions. [The images involved](mysteries.md#question-46) remain unidentified.
+
 The European [removal loop](discoveries.md#-removing-entries-preserves-the-order-of-the-survivors) keeps survivors in order. A four-entry example checks both counters. [The visible effect](mysteries.md#question-45) remains unknown.
 
 The European [weighted vector test](discoveries.md#-opposite-samples-can-cancel-each-other) can stop after one sample. Synthetic inputs reproduced cancellation, but [the objects involved](mysteries.md#question-44) remain unidentified.

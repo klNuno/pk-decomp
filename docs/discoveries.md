@@ -22,6 +22,7 @@ Versions and engine
 - Five choices share one image. [Two images alternate at startup](#-two-images-alternate-at-startup)
 - A value of 1 reaches the maximum on one path and about 0.004 on the other. [Two drawing paths use different scales](#-two-drawing-paths-use-different-scales)
 - A buffer of length 4 gets eight bytes of space and a five-byte copy. [A buffer copy includes one extra byte](#-a-buffer-copy-includes-one-extra-byte)
+- [A full tile keeps all 8192 bytes](#-a-full-tile-keeps-all-8192-bytes).
 - [Removing entries preserves the order of the survivors](#-removing-entries-preserves-the-order-of-the-survivors).
 - [Opposite samples can cancel each other](#-opposite-samples-can-cancel-each-other).
 - [Four switches control a temporary write mask](#-four-switches-control-a-temporary-write-mask).
@@ -314,6 +315,53 @@ done
 To repeat the synthetic test, call the copy routine with a fresh destination for each length from 0 through 1023. Set source byte `n` to `0x5E`, fill the destination buffer with `0xAA` and record both size arguments. Length 3 requested and copied four bytes. Length 4 requested eight and copied five. In all 1,024 cases byte `n` became `0x5E` and the remaining space stayed untouched. This assumes a readable source of at least `n + 1` bytes, sizes that fit the allocator and a successful allocation. The routine makes no allocation failure check before copying.
 
 Repeat those lengths through the member copy with the source word at offset 8 set to 0, 1, 2, `0x7FFFFFFF` and `0xFFFFFFFF`. Change the first source byte after each call. The 1,024 zero cases kept a separate copy. All 4,096 nonzero cases saw the new byte through the shared pointer and incremented the word modulo 2³². These are synthetic inputs. We do not know which counts occur in play. When the allocator stub returned null for the initial 16-byte record, the member stayed null and the byte copy never ran.
+
+</details>
+
+### 📖 A full tile keeps all 8192 bytes
+
+The European build rearranges 64 rows of 128 bytes into 32 rows of 256 bytes. Every input position appears exactly once in the output of a full tile. [Which images take this path](mysteries.md#question-46) remains open.
+
+<details>
+<summary>Follow one tile and check the three lookup tables</summary>
+
+At `0x002B59C8`, the caller passes the width, height, old buffer and newly allocated buffer to [the tile loop](../src/text_2a1120/func_002BD450.c). At `0x002BD63C` it hands a 128 by 64 tile to [the block loop](../src/text_2a1120/func_002BD9E0.c). The loop takes each of 32 blocks of 16 by 16 bytes, looks up its number in the first block table and finds that number in the second table to choose an output slot. Each slot spans eight rows of 32 bytes.
+
+At `0x002BDC78` the loop calls [the byte routine](../src/text_2a1120/func_002BE0E0.c). It reads four groups of 64 bytes, alternating between the two halves of a 128-word table. Each half lists every offset from 0 to 63 once. Together with the two block permutations, this accounts for every byte.
+
+After splitting the European build, compare the routines and inspect each `build/fmatch/func_<address>/target.s`. The script reads little-endian words from the local executable using the address mapping for these tables.
+
+```sh
+for address in 002BD450 002BD9E0 002BE0E0; do
+    .venv/bin/python -I tools/fmatch.py diff "func_$address" "src/text_2a1120/func_$address.c" || exit 1
+    .venv/bin/python -I tools/fmatch.py asm "func_$address" || exit 1
+done
+.venv/bin/python -I - <<'PY'
+from pathlib import Path
+from struct import unpack_from
+exe = Path("extract/eu/SLES_507.73").read_bytes()
+def words(address, count):
+    return unpack_from(f"<{count}I", exe, address - 0xFFF80)
+offsets = words(0x341100, 128)
+src = words(0x341400, 32)
+dst = words(0x341480, 32)
+for table in (offsets[:64], offsets[64:], src, dst):
+    assert sorted(table) == list(range(len(table)))
+positions = []
+for row in range(32):
+    for col in range(256):
+        block = src.index(dst[row // 8 * 8 + col // 32])
+        k = row % 8 * 32 + col % 32
+        q = k // 64 * 64 + offsets[k % 128]
+        y = block // 8 * 16 + q // 16
+        x = block % 8 * 16 + q % 16
+        positions.append(y * 128 + x)
+assert sorted(positions) == list(range(8192))
+print("8192 distinct input positions")
+PY
+```
+
+The outer loop accepts powers of two from 1 to 1024 on each axis. It pads short input rows with zeros and copies only part of the output for smaller tiles. A height of one gives zero output rows. The full-tile proof does not establish that partial tiles preserve every input byte or that any particular image appears on screen.
 
 </details>
 

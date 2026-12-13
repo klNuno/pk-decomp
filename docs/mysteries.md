@@ -1,6 +1,6 @@
 # Open questions
 
-Forty-five questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
+Forty-six questions about the retail builds, game rules and unused content. Each is still open. [Discoveries](discoveries.md) · [Community findings](community-knowledge.md)
 
 ## Versions
 
@@ -61,3 +61,7 @@ Forty-five questions about the retail builds, game rules and unused content. Eac
 ## Entry order
 
 - [ ] <a name="question-45"></a>45. Does [the order of surviving entries](discoveries.md#-removing-entries-preserves-the-order-of-the-survivors) affect a visible effect? At `0x00265B10`, record the scene, count and first words at intervals of `0x90` from `0x00633320`. Follow two survivors through the next grouping pass and compare their draw calls with the frame.
+
+## Image tiles
+
+- [ ] <a name="question-46"></a>46. Which images use [the full tile rearrangement](discoveries.md#-a-full-tile-keeps-all-8192-bytes)? At `0x002B59C8`, record the dimensions and destination address. Follow the buffer to its next use and compare it with the frame before identifying a visible image.

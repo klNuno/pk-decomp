@@ -1,4 +1,4 @@
-#include "common.h"
+#include "func_002BD450.h"
 
 extern s32 D_00341400[];
 extern s32 D_00341480[];
@@ -7,7 +7,6 @@ extern void (*D_0035F64C)(void *);
 
 void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
-void func_002BE0E0(u8 *, u8 *);
 
 s32 func_002BD9E0(s32 arg0, s32 arg1, const u8 *arg2, u8 *arg3)
 {
@@ -45,22 +44,22 @@ s32 func_002BD9E0(s32 arg0, s32 arg1, const u8 *arg2, u8 *arg3)
         do {
             for (temp8 = 0; temp8 < temp5; temp8++) {
                 u8 *temp13 = temp11;
-                const u8 *temp14 = arg2 + ((u32)temp18 << 7) + temp8 * 16;
+                TileAddress readAddr = (TileAddress)(arg2 + ((u32)temp18 << 7) + temp8 * 16);
                 const u8 *temp16;
-                u8 *temp15;
+                TileAddress writeAddr;
                 temp9 = D_00341400[temp8 + temp7 * temp5];
                 for (temp10 = 0; temp10 < 16; temp10++) {
-                    memcpy(temp13, temp14, 0x10);
+                    memcpy(temp13, (const void *)readAddr, 0x10);
                     temp13 += 0x10;
-                    temp14 += 0x80;
+                    readAddr += 0x80;
                 }
                 func_002BE0E0(temp11, temp12);
                 temp16 = temp12;
-                temp15 = arg3 + temp1[temp9] * 2048 + temp0[temp9] * 32;
+                writeAddr = (TileAddress)(arg3 + temp1[temp9] * 2048 + temp0[temp9] * 32);
                 for (temp10 = 0; temp10 < 8; temp10++) {
-                    memcpy(temp15, temp16, 0x20);
+                    memcpy((void *)writeAddr, temp16, 0x20);
                     temp16 += 0x20;
-                    temp15 += 0x100;
+                    writeAddr += 0x100;
                 }
             }
             temp7++;
