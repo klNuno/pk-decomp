@@ -72,15 +72,21 @@ done
 # never clears it, so once a file has called such a helper, every later helper call (the fptosi or
 # fptoui of a float cast) also reads a0/a1 and the allocator keeps them busy up to that call. The
 # patch starts the GPR mask at a0|a1 (0x30 at file offset 0x139590), the state the game's build had.
-dpu="$T/mwcc/mwcps2-3.0-011126-dpu"
-if [ ! -f "$dpu/mwccps2.exe" ]; then
-  src="$T/mwcc/mwcps2-3.0-011126"
-  echo "0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00  $src/mwccps2.exe" | sha256sum -c --quiet
-  rm -rf "$dpu" "$dpu.tmp"; cp -r "$src" "$dpu.tmp"
-  printf '\060' | dd of="$dpu.tmp/mwccps2.exe" bs=1 seek=$((0x139590)) conv=notrunc status=none
-  echo "ff6149ac23f80cbbfb93a1b92a8f11fe9b2bbe72730ed0a33a563f5ed7e0a6e9  $dpu.tmp/mwccps2.exe" | sha256sum -c --quiet
-  mv "$dpu.tmp" "$dpu"
-fi
+# The same mask lives at 0x139C90 in the 3.0.3 exe; -dpa0 starts it at a0 only (0x10), the state
+# after a helper that took one word argument.
+patch_kit() { # base, new name, offset, byte (octal), sha256 before, sha256 after
+  local src="$T/mwcc/$1" dst="$T/mwcc/$2"
+  [ -f "$dst/mwccps2.exe" ] && return
+  echo "$5  $src/mwccps2.exe" | sha256sum -c --quiet
+  rm -rf "$dst" "$dst.tmp"; cp -r "$src" "$dst.tmp"
+  printf "\\$4" | dd of="$dst.tmp/mwccps2.exe" bs=1 seek=$(($3)) conv=notrunc status=none
+  echo "$6  $dst.tmp/mwccps2.exe" | sha256sum -c --quiet
+  mv "$dst.tmp" "$dst"
+}
+patch_kit mwcps2-3.0-011126 mwcps2-3.0-011126-dpu 0x139590 060 \
+  0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00 ff6149ac23f80cbbfb93a1b92a8f11fe9b2bbe72730ed0a33a563f5ed7e0a6e9
+patch_kit mwcps2-3.0.3-020716 mwcps2-3.0.3-020716-dpa0 0x139C90 020 \
+  c894c769efbce7938f7c334ee408e6e3c1fae2da033e02cbdecfe9f88210f236 d3ea3ba0fbac879a5d8be5b68838bb9104d580966fdccc6193e7e6d3858900b1
 
 git_pin https://github.com/matt-kempster/m2c "$M2C_REV" m2c
 git_pin https://github.com/simonlindholm/decomp-permuter "$PERMUTER_REV" decomp-permuter

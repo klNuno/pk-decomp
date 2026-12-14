@@ -12,6 +12,10 @@ o2     mwcps2-3.0.3-020716  -c -g -O2 -farcall off -sdatathreshold 8
 opt_300 mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p
 # opt_300_dpu: opt_300 on the patched 3.0 kit (tools/setup.sh): float-cast helper calls keep a0/a1 busy, as after a soft-double helper earlier in the same compiler run
 opt_300_dpu mwcps2-3.0-011126-dpu  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p
+# opt_300_dpu_noprop: opt_300_dpu with copy propagation off
+opt_300_dpu_noprop mwcps2-3.0-011126-dpu  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "opt_propagation off"
+# opt_nodf_dpa0: opt_nodf on the 3.0.3 kit whose helper mask starts at a0 (tools/setup.sh)
+opt_nodf_dpa0 mwcps2-3.0.3-020716-dpa0 -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix off" -inline deferred -O3,p
 opt_301 mwcps2-3.0.1-020123 -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p
 opt_nodf mwcps2-3.0.3-020716 -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix off" -inline deferred -O3,p
 # -O0,p (level 0, optimise for speed): the kit then aligns labels inside a loop or switch, and its exit
