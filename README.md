@@ -6,7 +6,7 @@ The full retail executable rebuilds byte for byte from C, C++ and assembly. The 
 
 ## At a glance
 
-- **6,222 of 6,550 game functions in C and C++** (94.99%), covering 1,507,416 of 1,984,640 game code bytes (75.95%). [Progress data](docs/progress/progress.json)
+- **6,230 of 6,550 game functions in C and C++** (95.11%), covering 1,512,716 of 1,984,640 game code bytes (76.22%). [Progress data](docs/progress/progress.json)
 - **222 function names with evidence**. The count includes entries marked `type:func` with an evidence comment, excluding `func_<address>` placeholders. [European symbol list](config/eu/symbol_addrs.txt)
 - **3 CodeWarrior PS2 builds and 22 compiler profiles**. The matching profiles use builds 3.0, 3.0.1 and 3.0.3, plus small byte patches of 3.0 and 3.0.3 that tools/setup.sh makes. [Compiler profiles](config/mwcc_profiles.txt)
 - **57 findings and 57 open questions** about the code, the retail builds and what remains to be checked in play. [Findings](docs/discoveries.md) · [Open questions](docs/mysteries.md)
