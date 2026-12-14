@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "func_001273A8.h"
+#include "fptoui.h"
 
 typedef struct {
     u32 unk_00;
@@ -31,11 +31,11 @@ void func_002E00F0(void *arg0, f32 *arg1)
         unk_00 = *arg1;
         if (!(unk_00 < 0.0f)) {
             unk_04 = func_00115A58(unk_00, 12.0f);
-            unk_14 = func_001273A8(func_00114EA0(unk_00 / 12.0f));
+            unk_14 = fptoui(func_00114EA0(unk_00 / 12.0f));
             unk_08 = func_00114EA0(unk_04);
             unk_04 -= unk_08;
             unk_04 *= 0.057762265f;
-            unk_10 = D_00341B40[func_001273A8(unk_08)];
+            unk_10 = D_00341B40[fptoui(unk_08)];
             unk_04 *= unk_10;
             unk_10 += unk_04 * (1.0f + 0.5f * unk_04);
             for (unk_18 = 0; unk_18 < unk_14; unk_18++) {
@@ -44,11 +44,11 @@ void func_002E00F0(void *arg0, f32 *arg1)
         } else {
             f32 unk_1C = -unk_00;
             unk_00 = func_00115A58(unk_1C, 12.0f);
-            unk_14 = func_001273A8(func_00114EA0(unk_1C / 12.0f));
+            unk_14 = fptoui(func_00114EA0(unk_1C / 12.0f));
             unk_08 = func_00114EA0(unk_00);
             unk_00 -= unk_08;
             unk_00 *= 0.057762265f;
-            unk_0C = D_00341B40[func_001273A8(unk_08)];
+            unk_0C = D_00341B40[fptoui(unk_08)];
             unk_00 *= unk_0C;
             unk_0C += unk_00 * (1.0f + 0.5f * unk_00);
             unk_10 = 1.0f / unk_0C;

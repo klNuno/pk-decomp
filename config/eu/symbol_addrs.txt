@@ -223,3 +223,4 @@ __udivdi3 = 0x124990; // type:func  MWCC emits __udivdi3 for u64 division at 0x1
 fptodp = 0x1274A8; // type:func  float-to-double runtime, MWCC emits this call to widen an f32 to f64 and the game calls 0x1274A8 at those sites
 _dpflt = 0x100150; // type:func  double-precision compare runtime, MWCC emits this call for an f64 compare and the game calls 0x100150 at those sites
 fptosi = 0x127318; // type:func  float-to-int runtime, the 3.0 kit emits this call for an (s32) cast of an f32 and the game calls 0x127318 at those sites
+fptoui = 0x1273A8; // type:func  float-to-unsigned runtime, the 3.0 kit emits this call for a (u16) cast of an f32 and the game calls 0x1273A8 at those sites

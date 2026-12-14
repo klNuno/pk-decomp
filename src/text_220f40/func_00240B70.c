@@ -25,7 +25,7 @@ typedef union unk_func_00240B70_3 {
 
 s32 *fn_p_stEvalTree(s32, s32 *, unk_func_00240B70_3 *);
 s32 fn_h_StandardGameGetSuperObject(s32);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 void func_001A95E0(u8, u8);
 void func_001A96C0(u8, s32);
 void func_001A9810(u8);
@@ -92,12 +92,12 @@ s32 *func_00240B70(s32 arg0, s32 *arg1) {
         }
         arg1 = fn_p_stEvalTree(arg0, arg1, &sp70);
         temp0 = &sp70.unk_00_vec;
-        sp88.unk_00 = func_001273A8(temp0->unk_00);
-        sp88.unk_04 = func_001273A8(temp0->unk_04);
+        sp88.unk_00 = fptoui(temp0->unk_00);
+        sp88.unk_04 = fptoui(temp0->unk_04);
         arg1 = fn_p_stEvalTree(arg0, arg1, &sp70);
         temp0 = &sp70.unk_00_vec;
-        sp90.unk_00 = func_001273A8(temp0->unk_00);
-        sp90.unk_04 = func_001273A8(temp0->unk_04);
+        sp90.unk_00 = fptoui(temp0->unk_00);
+        sp90.unk_04 = fptoui(temp0->unk_04);
         func_001AA0A0(temp3, &sp88, &sp90);
         return arg1;
 

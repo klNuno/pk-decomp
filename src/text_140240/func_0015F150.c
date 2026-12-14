@@ -18,7 +18,7 @@ s32 func_0010B0F8(s32, s32);
 void func_0010B4F8(s32, s32, s32, s32);
 void func_0010B668(s32, s32, s32 *);
 void func_0011B418(char *, s32, s32);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 u32 func_0012ABC0(void);
 void func_0012ABD0(s32);
 void func_0015FC10(s32, s32, s32);
@@ -55,7 +55,7 @@ s32 func_0015F150(s32 arg0) {
         if (status == 1) {
             goto first_test;
         first_loop:
-            func_0012ABD0(func_001273A8(50.0f * (f32)func_0012ABC0() / 1000.0f));
+            func_0012ABD0(fptoui(50.0f * (f32)func_0012ABC0() / 1000.0f));
         first_test:
             temp8 = func_0010AFE0(temp5, temp6);
             if (temp8 == 5) {
@@ -73,7 +73,7 @@ s32 func_0015F150(s32 arg0) {
                 goto test;
             loop:
                 {
-                    func_0012ABD0(func_001273A8(50.0f * (f32)func_0012ABC0() / 1000.0f));
+                    func_0012ABD0(fptoui(50.0f * (f32)func_0012ABC0() / 1000.0f));
                 }
             test:
                 if (func_0010AFE0(temp10, temp6) == 5) {

@@ -3,7 +3,7 @@
 
 s32 func_0010E418();
 void func_0010E2E0();
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 u32 func_0012ABC0();
 void func_0012ABD0();
 extern s32 D_00360398;
@@ -21,7 +21,7 @@ void func_0027B9D0(void) {
     state = 0;
     while (retries != 0 && !(ok = func_0010E418(0, 0, &state, 0, 0) ? 0 : 1)) {
         if (--retries != 0) {
-            func_0012ABD0(func_001273A8(5.0f * (f32)func_0012ABC0() / 1000.0f));
+            func_0012ABD0(fptoui(5.0f * (f32)func_0012ABC0() / 1000.0f));
         }
     }
     if (ok) {

@@ -12,7 +12,7 @@ extern f32 func_001001F0(u64);
 extern f32 func_00114C68(f32);
 extern s64 func_00123F28(f32);
 extern s32 fptosi(f32);
-extern s32 func_001273A8(f32);
+extern s32 fptoui(f32);
 extern s32 func_0019D550(f32);
 
 s32 func_0019D250(void) {
@@ -62,5 +62,5 @@ s32 func_0019D250(void) {
         }
         temp4 /= func_001001F0(D_0035FEF8 + 1);
     }
-    return func_001273A8(temp4);
+    return fptoui(temp4);
 }

@@ -15,7 +15,7 @@ typedef struct {
     f32 unk_74;
 } unk_func_0025F580_1;
 
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 f32 func_001E60E0(f32);
 s32 rand(void);
 unk_func_0025F580_1 *func_00266E40(s32, unk_func_0025F580_0 *, unk_func_0025F580_0 *, s32, f32, f32, f32);
@@ -67,7 +67,7 @@ void func_0025F580(unk_func_0025F580_0 *arg0, unk_func_0025F580_0 *arg1, s32 arg
         dir.unk_08 = inv * dir.unk_08;
     }
     D_003602B0 = D_00633300[0];
-    count = func_001273A8(arg3);
+    count = fptoui(arg3);
     while (count--) {
         r = D_00633308[0];
         d = -r + ((r + r) * (f32)rand()) / 2147483648.0f;

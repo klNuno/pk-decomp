@@ -13,7 +13,7 @@ typedef struct unk_func_0025FBB0_1 {
 } unk_func_0025FBB0_1;
 
 s32 rand(void);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 unk_func_0025FBB0_1 *func_00266E40(s32, unk_func_0025FBB0_0 *, unk_func_0025FBB0_0 *, s32, f32, f32, f32);
 extern s8 D_00360218;
 extern s32 D_00360220;
@@ -38,7 +38,7 @@ void func_0025FBB0(unk_func_0025FBB0_0 *arg0, unk_func_0025FBB0_0 *arg1, s32 arg
         D_006332FC[0] = 0.2f;
         D_003602A8 = 3.0f;
     }
-    count = func_001273A8(arg3);
+    count = fptoui(arg3);
     while (count--) {
         {
             f32 *dst = (f32 *)&sp80;

@@ -74,7 +74,7 @@ typedef struct {
     u8 unk_22;
 } unk_001CC270_8;
 
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 s32 func_0019D550(f32);
 s32 func_001C06E0(s32);
 unk_001CC270_2 *func_001CAAA0(u16, s32);
@@ -111,7 +111,7 @@ void func_001CC270(s32 arg0, unk_001CC270_8 *arg1, unk_001CC270_5 *arg2, f32 arg
     }
     arg1->unk_22 = 1;
     unk_AE = arg2->unk_5C;
-    temp3 = func_001CAAA0(unk_AE, func_001273A8(arg3));
+    temp3 = func_001CAAA0(unk_AE, fptoui(arg3));
     temp8 = (u16)((s16)(func_0019D550(arg3) & 0xFFFF) - (s16)temp3->unk_1C);
     temp1 = &D_0036004C[temp3->unk_36];
     unk_AC = D_00360050[temp3->unk_34 + temp8].unk_0C;

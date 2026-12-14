@@ -59,7 +59,7 @@ typedef struct {
 
 s32 Erm_SCE_fn_iMessageBox(char *, char *, s32);
 void func_0011CBB0(char *, char *, ...);
-u16 func_001273A8(f32);
+u16 fptoui(f32);
 s32 func_0019D550(f32);
 s32 func_001C06E0(s32);
 unk_001CE750_2 *func_001CAAA0(u16, s32);
@@ -92,7 +92,7 @@ void func_001CE750(s32 arg0, s32 arg1, unk_001CE750_5 *arg2, f32 arg3, unk_001CE
     s32 *unk_1C;
     u16 unk_20;
 
-    unk_20 = func_001273A8(arg3);
+    unk_20 = fptoui(arg3);
     unk_1AE = arg2->unk_5C;
     unk_10 = func_001CAAA0(unk_1AE, func_0019D550(arg3));
     unk_04 = &D_0036004C[unk_10->unk_36];

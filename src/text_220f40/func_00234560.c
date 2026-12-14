@@ -11,7 +11,7 @@ typedef struct unk_func_00234560_0 {
 } unk_func_00234560_0;
 
 s32 *fn_p_stEvalTree(s32, s32 *, unk_func_00234560_0 *);
-u8 func_001273A8(f32);
+u8 fptoui(f32);
 void func_0015C2A0(u8, u8, s32, s32);
 
 s32 *func_00234560(s32 arg0, s32 *arg1) {
@@ -22,12 +22,12 @@ s32 *func_00234560(s32 arg0, s32 *arg1) {
     s32 d;
 
     arg1 = fn_p_stEvalTree(arg0, arg1, &sp50);
-    a = func_001273A8(sp50.unk_0C == 8 ? sp50.unk_00.f : (f32)sp50.unk_00.i);
+    a = fptoui(sp50.unk_0C == 8 ? sp50.unk_00.f : (f32)sp50.unk_00.i);
     if (a > 15) {
         a = 0;
     }
     arg1 = fn_p_stEvalTree(arg0, arg1, &sp50);
-    b = func_001273A8(sp50.unk_0C == 8 ? sp50.unk_00.f : (f32)sp50.unk_00.i);
+    b = fptoui(sp50.unk_0C == 8 ? sp50.unk_00.f : (f32)sp50.unk_00.i);
     if (b > 16) {
         b = 0;
     }

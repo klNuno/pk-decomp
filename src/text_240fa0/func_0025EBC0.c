@@ -1,5 +1,5 @@
 /* profile: opt_300 */
-#include "func_001273A8.h"
+#include "fptoui.h"
 
 typedef struct {
     f32 unk_00;
@@ -54,7 +54,7 @@ void func_0025EBC0(unk_func_0025EBC0_0 *arg0, unk_func_0025EBC0_0 *arg1, s32 arg
         D_0063330C[0] = 1.0f;
         D_00633310[0] = 1.0f;
     }
-    temp = func_001273A8(count);
+    temp = fptoui(count);
     while (temp--) {
         unk_func_0025EBC0_0 sp50;
         unk_func_0025EBC0_0 sp60;

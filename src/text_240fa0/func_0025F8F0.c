@@ -20,7 +20,7 @@ extern f32 D_0063330C[];
 extern f32 D_00633310[];
 
 s32 rand(void);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 f32 func_001E60E0(f32);
 f32 func_001E0D40(unk_0025F8F0_0 *, unk_0025F8F0_0 *, unk_0025F8F0_0 *, f32 *, unk_0025F8F0_0 *);
 unk_0025F8F0_1 *func_00266E40(u32, unk_0025F8F0_0 *, unk_0025F8F0_0 *, s32, f32, f32, f32);
@@ -46,7 +46,7 @@ void func_0025F8F0(unk_0025F8F0_0 *arg0, unk_0025F8F0_0 *arg1, s32 arg2, f32 arg
         *(u32 *)D_00633310 = 0x3F400000;
         *(u32 *)D_00633300 = 0x3F800000;
     }
-    temp = func_001273A8(arg3);
+    temp = fptoui(arg3);
     while (temp--) {
         f32 unk_00;
         f32 unk_04;

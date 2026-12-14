@@ -1,7 +1,7 @@
 /* profile: o0_301_p */
 #include "common.h"
 
-u16 func_001273A8(f32);
+u16 fptoui(f32);
 void func_001AAF30(u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern u8 D_005AB882[];
@@ -24,14 +24,14 @@ void func_001A9A90(u8 arg0, u8 arg1) {
         temp_s6++;
     }
     if (D_005AB882[0] == 1) {
-        temp_s3 = func_001273A8(100.0f / (f32)arg1);
-        temp_s4 = func_001273A8(100.0f / (f32)temp_s6);
+        temp_s3 = fptoui(100.0f / (f32)arg1);
+        temp_s4 = fptoui(100.0f / (f32)temp_s6);
     } else if (temp_s6 > arg1) {
-        temp_s4 = func_001273A8(100.0f / (f32)temp_s6);
+        temp_s4 = fptoui(100.0f / (f32)temp_s6);
         temp_s3 = temp_s4;
         temp_s5 = (u16)((100 - temp_s3 * arg1) / 2);
     } else {
-        temp_s3 = func_001273A8(100.0f / (f32)arg1);
+        temp_s3 = fptoui(100.0f / (f32)arg1);
         temp_s4 = temp_s3;
         temp_s7 = (u16)((100 - temp_s4 * temp_s6) / 2);
     }

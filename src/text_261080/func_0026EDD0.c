@@ -37,7 +37,7 @@ typedef struct {
 
 s32 rand(void);
 s32 AGO2_MEM_Alloc(s32);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 u8 *func_00267EB0(s32);
 extern char D_0034EB50[];
 extern u32 D_003602C0;
@@ -106,8 +106,8 @@ s32 func_0026EDD0(u32 arg0, unk_func_0026EDD0_1 *arg1, f32 *arg2, f32 *arg3, f32
         r = 10.0f + 90.0f * (f32)rand() / 2147483648.0f;
         x = -r + (r + r) * (f32)rand() / 2147483648.0f;
         y = -r + (r + r) * (f32)rand() / 2147483648.0f;
-        p->unk_28 = func_001273A8(0.2f + (f32)rand() / 2147483648.0f);
-        p->unk_2C = func_001273A8(-10.0f + 20.0f * (f32)rand() / 2147483648.0f);
+        p->unk_28 = fptoui(0.2f + (f32)rand() / 2147483648.0f);
+        p->unk_2C = fptoui(-10.0f + 20.0f * (f32)rand() / 2147483648.0f);
         p->unk_00 = x + (arg2[0] + r * arg3[0]);
         p->unk_04 = y + (arg2[1] + r * arg3[1]);
         p->unk_08 = 15.0f + (arg2[2] + r * arg3[2]);

@@ -10,7 +10,7 @@ typedef struct {
 } unk_func_0016D960_0;
 
 f32 func_00114E58(f32);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 extern f32 *D_0035FBBC;
 extern f32 D_0035FBC0;
 
@@ -53,7 +53,7 @@ void func_0016D960(unk_func_0016D960_0 *arg0, unk_func_0016D960_0 *arg1,
     f0 = arg1->unk_20;
     a = 1.5564321f;
     b = 3.465988f;
-    index = func_001273A8(1024.0f * func_00114E58(a * f0 + b * arg3));
+    index = fptoui(1024.0f * func_00114E58(a * f0 + b * arg3));
     if (ABS(left) < 1e-7f || ABS(right) < 1e-7f) {
         arg0->unk_30 = 1;
     } else {

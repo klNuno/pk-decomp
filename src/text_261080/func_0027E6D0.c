@@ -5,7 +5,7 @@ void func_0027D260();
 void func_0027B9D0();
 s32 func_0010E5A0();
 u32 func_0012ABC0();
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 void func_0012ABD0(s32);
 void func_0010E2E0(s32, s32, s32 *);
 s32 func_0027E030(s32, s32, s32);
@@ -30,7 +30,7 @@ s32 func_0027E6D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_0027B9D0();
     while (retries != 0 && !(D_00360394 = func_0010E5A0(arg0, arg1, (void *)arg2, 0, 0x63, D_007AD240) ? 0 : 1)) {
         if (--retries != 0) {
-            func_0012ABD0(func_001273A8(func_0012ABC0() / 1000.0f));
+            func_0012ABD0(fptoui(func_0012ABC0() / 1000.0f));
         }
     }
     if (D_00360394) {

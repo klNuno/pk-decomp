@@ -11,7 +11,7 @@ typedef struct {
 } unk_func_0021DB70_0;
 
 s32 *fn_p_stEvalTree(s32, s32 *, unk_func_0021DB70_0 *);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 f32 func_0015A730(s32);
 void func_0015BEC0(s32, s32 *, s32 *);
 void func_0015C880(s32, s32 *, s32 *);
@@ -30,33 +30,33 @@ s32 *func_0021DB70(s32 arg0, s32 *arg1, unk_func_0021DB70_0 *arg2)
     switch (op) {
     case 0x70:
         arg1 = fn_p_stEvalTree(arg0, arg1, arg2);
-        temp = func_001273A8(UNK_FLOAT(arg2)) & 0xFF;
+        temp = fptoui(UNK_FLOAT(arg2)) & 0xFF;
         func_0015BEC0(temp, &unk_00, &unk_04);
         arg2->unk_00.unk_00 = func_0019D550(func_0015A730(unk_00));
         arg2->unk_0C = 6;
         break;
     case 0x71:
         arg1 = fn_p_stEvalTree(arg0, arg1, arg2);
-        temp = func_001273A8(UNK_FLOAT(arg2)) & 0xFF;
+        temp = fptoui(UNK_FLOAT(arg2)) & 0xFF;
         func_0015BEC0(temp, &unk_00, &unk_04);
         arg2->unk_00.unk_00 = func_0019D550(func_0015A730(unk_04));
         arg2->unk_0C = 6;
         break;
     case 0x6F:
         arg1 = fn_p_stEvalTree(arg0, arg1, arg2);
-        temp = func_001273A8(UNK_FLOAT(arg2)) & 0xFF;
+        temp = fptoui(UNK_FLOAT(arg2)) & 0xFF;
         func_0015BEC0(temp, &unk_00, &unk_04);
         break;
     case 0x46:
         arg1 = fn_p_stEvalTree(arg0, arg1, arg2);
-        temp = func_001273A8(UNK_FLOAT(arg2)) & 0xFF;
+        temp = fptoui(UNK_FLOAT(arg2)) & 0xFF;
         func_0015C880(temp, &unk_00, &unk_04);
         arg2->unk_00.unk_00 = func_0019D550(func_0015A730(unk_00));
         arg2->unk_0C = 6;
         break;
     case 0x47:
         arg1 = fn_p_stEvalTree(arg0, arg1, arg2);
-        temp = func_001273A8(UNK_FLOAT(arg2)) & 0xFF;
+        temp = fptoui(UNK_FLOAT(arg2)) & 0xFF;
         func_0015C880(temp, &unk_00, &unk_04);
         arg2->unk_00.unk_00 = func_0019D550(func_0015A730(unk_04));
         arg2->unk_0C = 6;

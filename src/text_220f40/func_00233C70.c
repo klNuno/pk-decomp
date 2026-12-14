@@ -28,7 +28,7 @@ unk_func_00233C70_2 *HIE_fn_hGetSuperObjectObject(s32);
 s32 fn_p_stBrainGetMind(s32);
 unk_func_00233C70_0 *fn_p_stEvalTree(s32, unk_func_00233C70_0 *, unk_func_00233C70_1 *);
 unk_func_00233C70_0 *fn_p_stOperatorGetPerso(s32, unk_func_00233C70_0 *, s32 *);
-u8 func_001273A8(f32);
+u8 fptoui(f32);
 void func_0015C650(u8, s8, s8);
 void func_0015C690(u8, s8, s8);
 void func_0015C6D0(u8, s8, s8);
@@ -67,7 +67,7 @@ unk_func_00233C70_0 *func_00233C70(s32 arg0, unk_func_00233C70_0 *arg1) {
     switch (temp5) {
     case 0x181:
         arg1 = fn_p_stEvalTree(arg0, arg1, &spA0);
-        temp0 = func_001273A8(TEMP_FLOAT(spA0));
+        temp0 = fptoui(TEMP_FLOAT(spA0));
         if (temp0 > 0xF) {
             temp0 = 0;
         }
@@ -75,7 +75,7 @@ unk_func_00233C70_0 *func_00233C70(s32 arg0, unk_func_00233C70_0 *arg1) {
         break;
     case 0x17F:
         arg1 = fn_p_stEvalTree(arg0, arg1, &spA0);
-        temp0 = func_001273A8(TEMP_FLOAT(spA0));
+        temp0 = fptoui(TEMP_FLOAT(spA0));
         if (temp0 > 0xF) {
             temp0 = 0;
         }
@@ -111,7 +111,7 @@ unk_func_00233C70_0 *func_00233C70(s32 arg0, unk_func_00233C70_0 *arg1) {
         break;
     case 0x180:
         arg1 = fn_p_stEvalTree(arg0, arg1, &spA0);
-        temp0 = func_001273A8(TEMP_FLOAT(spA0));
+        temp0 = fptoui(TEMP_FLOAT(spA0));
         if (temp0 > 0xF) {
             temp0 = 0;
         }
@@ -155,7 +155,7 @@ unk_func_00233C70_0 *func_00233C70(s32 arg0, unk_func_00233C70_0 *arg1) {
         break;
     case 0x17E:
         arg1 = fn_p_stEvalTree(arg0, arg1, &spA0);
-        temp0 = func_001273A8(TEMP_FLOAT(spA0));
+        temp0 = fptoui(TEMP_FLOAT(spA0));
         if (temp0 > 0xF) {
             temp0 = 0;
         }

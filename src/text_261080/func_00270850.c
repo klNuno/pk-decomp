@@ -39,7 +39,7 @@ typedef struct {
 } unk_func_00270850_3;
 
 void *memset(void *, s32, u32);
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 extern f32 D_00360238;
 extern u32 D_003602C0;
 extern unk_func_00270850_2 D_0075B4C0[];
@@ -68,7 +68,7 @@ unk_func_00270850_0 *func_00270850(u32 arg0, f32 *arg1, f32 *arg2, f32 arg4, f32
     out = &D_0075BA40[D_003602C0];
     memset(out, 0, 0xD0);
     out->unk_00 = 0;
-    out->unk_28 = func_001273A8(D_00360238);
+    out->unk_28 = fptoui(D_00360238);
     out->unk_30 = 1.0f;
     out->unk_04 = arg0;
     out->unk_38[0] = arg1[0];

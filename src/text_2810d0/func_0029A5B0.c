@@ -5,7 +5,7 @@ typedef struct {
     s32 unk_14;
 } unk_func_0029A5B0_0;
 
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 void func_0029A940(unk_func_0029A5B0_0 *);
 void func_0029B950(unk_func_0029A5B0_0 *);
 unk_func_0029A5B0_0 **func_0029DFA0(s32);
@@ -30,7 +30,7 @@ void func_0029A5B0(s32 arg0, s32 arg1, u8 *arg2) {
             arg2 += 4;
             break;
         case 0x1406:
-            var_s1 = func_001273A8(*(f32 *)arg2);
+            var_s1 = fptoui(*(f32 *)arg2);
             arg2 += 4;
             break;
         case 0x1409:

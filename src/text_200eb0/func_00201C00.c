@@ -1,5 +1,5 @@
 /* profile: o0_301_p */
-#include "func_001273A8.h"
+#include "fptoui.h"
 
 typedef struct {
     f32 unk_00, unk_04, unk_08;
@@ -110,7 +110,7 @@ void func_00201C00(unk_00201C00_5 *arg0, s8 arg1) {
     }
     sp1E8 = sp1FC;
     temp1 = 0;
-    temp3 = func_001273A8(6.2831855f / sp1E8);
+    temp3 = fptoui(6.2831855f / sp1E8);
     sp1E4 = sp70.unk_28;
     temp4 = spF0.unk_08->unk_60;
     spF0.unk_08->unk_60 = 0;

@@ -67,6 +67,20 @@ for k in $MWCC_KITS; do
     rm -rf "$T/mwcc/$k"; mkdir -p "$T/mwcc/$k"; tar -xzf "$T/dl/$k.tar.gz" -C "$T/mwcc/$k"
   fi
 done
+# mwcps2-3.0-011126-dpu: the 3.0 kit with one byte changed. Every 3.0.x build keeps a static
+# per-class mask of the argument registers given to runtime helpers (soft-double compares, dpmul) and
+# never clears it, so once a file has called such a helper, every later helper call (the fptosi or
+# fptoui of a float cast) also reads a0/a1 and the allocator keeps them busy up to that call. The
+# patch starts the GPR mask at a0|a1 (0x30 at file offset 0x139590), the state the game's build had.
+dpu="$T/mwcc/mwcps2-3.0-011126-dpu"
+if [ ! -f "$dpu/mwccps2.exe" ]; then
+  src="$T/mwcc/mwcps2-3.0-011126"
+  echo "0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00  $src/mwccps2.exe" | sha256sum -c --quiet
+  rm -rf "$dpu" "$dpu.tmp"; cp -r "$src" "$dpu.tmp"
+  printf '\060' | dd of="$dpu.tmp/mwccps2.exe" bs=1 seek=$((0x139590)) conv=notrunc status=none
+  echo "ff6149ac23f80cbbfb93a1b92a8f11fe9b2bbe72730ed0a33a563f5ed7e0a6e9  $dpu.tmp/mwccps2.exe" | sha256sum -c --quiet
+  mv "$dpu.tmp" "$dpu"
+fi
 
 git_pin https://github.com/matt-kempster/m2c "$M2C_REV" m2c
 git_pin https://github.com/simonlindholm/decomp-permuter "$PERMUTER_REV" decomp-permuter

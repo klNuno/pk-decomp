@@ -13,7 +13,7 @@ typedef union {
     s32 unk_00_words[4];
 } unk_func_002C2410_1;
 
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 extern unk_func_002C2410_1 D_007B8010;
 extern s8 D_007B0900[];
 extern unk_func_002C2410_0 D_007B09D2[];
@@ -76,7 +76,7 @@ void func_002C2410(s32 arg0, f32 *arg1) {
         f32 a = arg1[0];
         switch (arg0) {
         case 0xB65:
-            D_007B800C[0] = func_001273A8(a);
+            D_007B800C[0] = fptoui(a);
             break;
         case 0xB62:
             D_007B8020[0] = a;

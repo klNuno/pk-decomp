@@ -17,12 +17,12 @@ typedef struct {
     s32 unk_0C;
 } unk_func_001F20C0_1;
 
-u8 func_001273A8(f32);
+u8 fptoui(f32);
 
 void func_001F20C0(unk_func_001F20C0_0 *arg0, unk_func_001F20C0_1 *arg1) {
-    arg1->unk_00 = func_001273A8(100.0f * arg0->unk_00);
-    arg1->unk_01 = func_001273A8(100.0f * arg0->unk_04);
-    arg1->unk_02 = func_001273A8(100.0f * arg0->unk_08);
-    arg1->unk_03 = func_001273A8(100.0f * arg0->unk_0C);
+    arg1->unk_00 = fptoui(100.0f * arg0->unk_00);
+    arg1->unk_01 = fptoui(100.0f * arg0->unk_04);
+    arg1->unk_02 = fptoui(100.0f * arg0->unk_08);
+    arg1->unk_03 = fptoui(100.0f * arg0->unk_0C);
     arg1->unk_0C = 0x28;
 }

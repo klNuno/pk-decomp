@@ -11,7 +11,7 @@ typedef struct {
 } unk_func_002346F0_0;
 
 s32 *fn_p_stEvalTree(s32, s32 *, unk_func_002346F0_0 *);
-u8 func_001273A8(f32);
+u8 fptoui(f32);
 f32 func_0015A730(s32);
 void func_0015C650(u8, s8, s8);
 void func_0015C690(u8, s8, s8);
@@ -36,7 +36,7 @@ s32 *func_002346F0(s32 arg0, s32 *arg1) {
     s32 temp2;
 
     arg1 = fn_p_stEvalTree(arg0, arg1, &res);
-    index = func_001273A8(res.unk_0C == 8 ? res.unk_00.f : (f32)res.unk_00.i);
+    index = fptoui(res.unk_0C == 8 ? res.unk_00.f : (f32)res.unk_00.i);
     if (index > 15) {
         index = 0;
     }

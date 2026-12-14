@@ -11,7 +11,7 @@ typedef struct {
 } unk_func_00235AF0_0;
 
 s32 *fn_p_stEvalTree(s32, s32 *, unk_func_00235AF0_0 *);
-u8 func_001273A8(f32);
+u8 fptoui(f32);
 extern u8 D_00331410[];
 
 s32 *func_00235AF0(s32 arg0, s32 *arg1) {
@@ -19,7 +19,7 @@ s32 *func_00235AF0(s32 arg0, s32 *arg1) {
     u8 idx;
 
     arg1 = fn_p_stEvalTree(arg0, arg1, &res);
-    idx = func_001273A8(res.unk_0C == 8 ? res.unk_00.f : (f32)res.unk_00.i);
+    idx = fptoui(res.unk_0C == 8 ? res.unk_00.f : (f32)res.unk_00.i);
     if (idx > 15) {
         idx = 0;
     }

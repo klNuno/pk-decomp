@@ -17,7 +17,7 @@ typedef struct unk_func_00258DC0_0 {
     u32 unk_4C;
 } unk_func_00258DC0_0;
 
-s32 func_001273A8(f32);
+s32 fptoui(f32);
 extern s32 D_00360288;
 extern u32 D_0036028C;
 extern unk_func_00258DC0_0 D_0062C5C0[];
@@ -59,7 +59,7 @@ void func_00258DC0(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4, f32 arg5
     p->unk_38 = arg10;
     p->unk_48 = 255.0f;
     p->unk_3C = arg3;
-    p->unk_40 = func_001273A8(arg11);
+    p->unk_40 = fptoui(arg11);
     p->unk_44 = 0;
     if (arg4 & 2) {
         p->unk_44 |= 2;

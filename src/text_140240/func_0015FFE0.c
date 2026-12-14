@@ -14,7 +14,7 @@ typedef struct {
 } unk_0015FFE0_0;
 
 extern s32 D_0035F9E0;
-u8 func_001273A8(f32);
+u8 fptoui(f32);
 
 static inline f32 func_0015FFE0_0(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4)
 {
@@ -37,7 +37,7 @@ u8 func_0015FFE0(unk_0015FFE0_0 *arg0, u32 arg1)
         return 0;
     }
     if (arg1 >= temp0 && arg1 <= (temp2 = temp0 + arg0->unk_0C)) {
-        return func_001273A8(func_0015FFE0_0(arg1, temp0, temp2, arg0->unk_08, arg0->unk_10));
+        return fptoui(func_0015FFE0_0(arg1, temp0, temp2, arg0->unk_08, arg0->unk_10));
     }
     {
         u32 temp6, temp5;
@@ -47,6 +47,6 @@ u8 func_0015FFE0(unk_0015FFE0_0 *arg0, u32 arg1)
             return arg0->unk_10;
         }
         temp6 = temp4 + temp5;
-        return func_001273A8(func_0015FFE0_0(arg1, temp6, temp1, arg0->unk_10, arg0->unk_18));
+        return fptoui(func_0015FFE0_0(arg1, temp6, temp1, arg0->unk_10, arg0->unk_18));
     }
 }

@@ -1,4 +1,4 @@
-#include "func_001273A8.h"
+#include "fptoui.h"
 
 typedef struct {
     s32 unk_00;
@@ -17,6 +17,6 @@ void func_002E0040(void *arg0, f32 *arg1) {
 
     func_002DE7C0(&sp20, arg0);
     if (func_002DE470(&sp20) != 0) {
-        func_002DE050(&sp20, (f32)func_001273A8(func_00114EA0(*arg1)));
+        func_002DE050(&sp20, (f32)fptoui(func_00114EA0(*arg1)));
     }
 }
