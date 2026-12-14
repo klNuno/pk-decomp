@@ -25,3 +25,5 @@ opt_noprop mwcps2-3.0.3-020716 -c -g -opt level=3 -farcall off -sdatathreshold 8
 opt_300_noprop mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "opt_propagation off"
 # opt_300_ffs: the 3.0 kit with fast_fptosi on: an (s32) cast of a float is an inline trunc.w.s instead of a call to fptosi, while delay slots fill as in the older kits
 opt_300_ffs mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "fast_fptosi on"
+# opt_300_nounroll: the 3.0 kit with loop unrolling off: a counted loop the newer builds unroll by 8 stays one compare-and-branch loop
+opt_300_nounroll mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "opt_unroll_loops off"
