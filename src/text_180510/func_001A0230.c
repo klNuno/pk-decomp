@@ -17,7 +17,7 @@ unk_Q_1 *HIE_fn_hGetSuperObjectObject();
 u16 func_00165650();
 void func_00165610();
 s32 func_00129C50();
-s32 func_00127318(f32);
+s32 fptosi(f32);
 void func_00169240();
 
 void func_001A0230(s32 arg0) {
@@ -37,7 +37,7 @@ void func_001A0230(s32 arg0) {
             v.unk_00 = v.unk_00;
             v.unk_04 = v.unk_04;
             v.unk_08 = v.unk_08;
-            func_00169240(func_00129C50(0), (u8)(u8)func_00127318(255.0f * v.unk_00) | ((u16)(u8)(u8)func_00127318(255.0f * v.unk_04) << 8) | ((u8)(u8)func_00127318(255.0f * v.unk_08) << 16));
+            func_00169240(func_00129C50(0), (u8)(u8)fptosi(255.0f * v.unk_00) | ((u16)(u8)(u8)fptosi(255.0f * v.unk_04) << 8) | ((u8)(u8)fptosi(255.0f * v.unk_08) << 16));
             return;
         }
     }

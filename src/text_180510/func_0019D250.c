@@ -11,7 +11,7 @@ extern f32 D_005AB850[];
 extern f32 func_001001F0(u64);
 extern f32 func_00114C68(f32);
 extern s64 func_00123F28(f32);
-extern s32 func_00127318(f32);
+extern s32 fptosi(f32);
 extern s32 func_001273A8(f32);
 extern s32 func_0019D550(f32);
 
@@ -29,7 +29,7 @@ s32 func_0019D250(void) {
         if (temp0 == 0) {
             temp0 = 30;
         } else if (!((f32)temp0 <= 8.0f * temp3)) {
-            temp0 = func_00127318(8.0f * temp3);
+            temp0 = fptosi(8.0f * temp3);
         }
         return temp0;
     }

@@ -23,3 +23,5 @@ opt_noexc mwcps2-3.0.3-020716 -c -g -opt level=3 -farcall off -sdatathreshold 8 
 opt_300_noexc mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -Cpp_exceptions off
 opt_noprop mwcps2-3.0.3-020716 -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "opt_propagation off"
 opt_300_noprop mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "opt_propagation off"
+# opt_300_ffs: the 3.0 kit with fast_fptosi on: an (s32) cast of a float is an inline trunc.w.s instead of a call to fptosi, while delay slots fill as in the older kits
+opt_300_ffs mwcps2-3.0-011126  -c -g -opt level=3 -farcall off -sdatathreshold 8 -pragma "dividefix on" -inline deferred -O3,p -pragma "fast_fptosi on"

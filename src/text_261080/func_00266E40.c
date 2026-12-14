@@ -3,7 +3,7 @@
 
 f32 func_00114D70(f32);
 f32 func_00115110(f32);
-s32 func_00127318(f32);
+s32 fptosi(f32);
 s32 func_001273A8(f32);
 void func_00259170(unk_func_00266E40_0 *, unk_func_00266E40_0 *, unk_func_00266E40_0 *);
 void func_002592B0(unk_func_00266E40_0 *, unk_func_00266E40_0 *, unk_func_00266E40_0 *);
@@ -68,7 +68,7 @@ unk_func_00266E40_1 *func_00266E40(u32 arg0, unk_func_00266E40_0 *arg1,
     temp0->unk_78 = D_003602B8;
     temp0->unk_6C = arg4;
     temp0->unk_70 = arg3;
-    temp4 = (f32)func_00127318(D_0035FAC8);
+    temp4 = (f32)fptosi(D_0035FAC8);
     temp0->unk_04.unk_00 = func_001273A8(temp4 + D_003602AC);
     temp0->unk_5C = D_003602B0;
     temp0->unk_74 = 255.0f;

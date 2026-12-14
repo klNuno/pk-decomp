@@ -27,7 +27,7 @@ typedef struct unk_func_00159250_3 {
 } unk_func_00159250_3;
 
 f32 func_001E60E0(f32);
-s32 func_00127318(f32);
+s32 fptosi(f32);
 extern unk_func_00159250_0 *D_0035F968;
 extern f32 *D_0035F96C;
 extern unk_func_00159250_3 D_00367ABC[];
@@ -101,7 +101,7 @@ u8 func_00159250(unk_func_00159250_0 *arg0) {
             break;
         }
         value = 100.0f * func_001E60E0(x * x + y * y);
-        rounded = func_00127318(value);
+        rounded = fptosi(value);
         ret = (rounded >= lo && rounded <= hi) ? 1 : 0;
         if (ret == 1) {
             D_0035F96C[7] = value;

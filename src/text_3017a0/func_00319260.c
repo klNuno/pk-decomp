@@ -24,7 +24,7 @@ typedef struct unk_func_00319260_2 {
 
 f32 func_00310970(f32);
 f32 func_001E60E0(f32);
-f64 func_001274A8(f32);
+f64 fptodp(f32);
 f64 func_00125970(f64, f64);
 f64 func_00125C18(f64, f64);
 f32 int2dB__Fi(f64);
@@ -53,9 +53,9 @@ void func_00319260(unk_func_00319260_1 *arg0, unk_func_00319260_2 *arg1, unk_fun
         if (!(len <= arg0->unk_1C)) {
             {
                 f64 two;
-                f64 d = func_001274A8(len - arg0->unk_1C);
+                f64 d = fptodp(len - arg0->unk_1C);
                 two = 2.0;
-                k = int2dB__Fi(func_00125C18(d, func_00125970(two, func_001274A8(len))));
+                k = int2dB__Fi(func_00125C18(d, func_00125970(two, fptodp(len))));
             }
             kx = k * dx;
             ky = k * dy;

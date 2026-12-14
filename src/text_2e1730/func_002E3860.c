@@ -12,7 +12,7 @@ typedef struct unk_func_002E3860_1 {
 void func_002EA580(unk_func_002E3860_1 *, unk_func_002E3860_0 *);
 u8 func_002EA240(unk_func_002E3860_1 *);
 void func_002DC6D0(unk_func_002E3860_0 *, f32 *);
-s32 func_001274A8(f32);
+s32 fptodp(f32);
 void func_0011CBB0(char *, char *, s32);
 s32 *func_002CDB60(s32 *, const char *, void *);
 void func_002E9CC0(unk_func_002E3860_1 *, void *);
@@ -37,7 +37,7 @@ void func_002E3860(unk_func_002E3860_0 *arg0) {
     temp = func_002EA240(&sp20);
     func_002DC6D0(arg0, &sp44);
     if (temp != 0) {
-        func_0011CBB0(sp38, D_0035BA18, func_001274A8(sp44));
+        func_0011CBB0(sp38, D_0035BA18, fptodp(sp44));
         func_002E3860_inl(&sp48, sp38);
         func_002E9CC0(&sp20, &sp48);
         c4sdk_malloc(&sp48, 0);

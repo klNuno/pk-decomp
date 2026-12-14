@@ -17,7 +17,7 @@ char *fn_szGetStringFromTextOrStringParam(unk_Q_0 *);
 char *func_0011DB00(char *, char *);
 void func_0011D588(char *, char *, s32);
 void func_0011CBB0(char *, char *, ...);
-s64 func_001274A8(f32);
+s64 fptodp(f32);
 void func_001E6190(char *, char *);
 char *strcpy(char *, char *);
 extern char D_0034E3C0[];
@@ -67,7 +67,7 @@ s32 *func_00227300(s32 arg0, s32 *arg1) {
             break;
         case 8:
             fval = sp90.unk_00.unk_00_f;
-            func_0011CBB0(sp170, D_0034E3D0, func_001274A8(fval));
+            func_0011CBB0(sp170, D_0034E3D0, fptodp(fval));
             func_001E6190(spA0, sp170);
             break;
         case 9:

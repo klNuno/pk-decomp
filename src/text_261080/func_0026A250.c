@@ -28,7 +28,7 @@ extern f32 func_001E60E0(f32);
 extern f32 func_00114D70(f32);
 extern f32 func_00115110(f32);
 extern s32 rand(void);
-extern s32 func_00127318(f32);
+extern s32 fptosi(f32);
 extern char D_0034EB50[];
 
 s32 func_0026A250(s32 arg0, unk_func_0026A250_1 *arg1, s32 arg2, f32 *arg3,
@@ -108,8 +108,8 @@ s32 func_0026A250(s32 arg0, unk_func_0026A250_1 *arg1, s32 arg2, f32 *arg3,
                     temp->unk_5C = 1.0f;
                     temp->unk_60 = 1.0f;
                 } else if (2.0f == arg5) {
-                    s32 k = func_00127318(2.0f * (f32)rand() / 2147483648.0f);
-                    s32 l = func_00127318(2.0f * (f32)rand() / 2147483648.0f);
+                    s32 k = fptosi(2.0f * (f32)rand() / 2147483648.0f);
+                    s32 l = fptosi(2.0f * (f32)rand() / 2147483648.0f);
                     f32 u = 0.5f * (f32)k;
                     f32 v = 0.5f * (f32)l;
                     temp->unk_54 = u;
@@ -117,8 +117,8 @@ s32 func_0026A250(s32 arg0, unk_func_0026A250_1 *arg1, s32 arg2, f32 *arg3,
                     temp->unk_5C = 0.5f + u;
                     temp->unk_60 = 0.5f + v;
                 } else if (3.0f == arg5) {
-                    s32 k = func_00127318(4.0f * (f32)rand() / 2147483648.0f);
-                    s32 l = func_00127318(4.0f * (f32)rand() / 2147483648.0f);
+                    s32 k = fptosi(4.0f * (f32)rand() / 2147483648.0f);
+                    s32 l = fptosi(4.0f * (f32)rand() / 2147483648.0f);
                     f32 u = 0.25f * (f32)k;
                     f32 v = 0.25f * (f32)l;
                     temp->unk_54 = u;

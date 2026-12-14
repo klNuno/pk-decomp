@@ -10,7 +10,7 @@ typedef struct {
 
 f32 func_00114D70(f32);
 f32 func_00115110(f32);
-s32 func_00127318(f32);
+s32 fptosi(f32);
 void func_0017D3D0(f32 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern f32 D_00360238;
 extern f32 D_00337110[];
@@ -37,8 +37,8 @@ void func_002582E0(s32 arg0, unk_Q_0 *arg1) {
         v[1] = arg1->unk_04 + c * r;
         v[2] = 0.5f + arg1->unk_08;
         t = D_00360238 + 0.234f * i;
-        t = t - func_00127318(t);
-        k = func_00127318(16.0f * t);
+        t = t - fptosi(t);
+        k = fptosi(16.0f * t);
         if (k == 16) {
             k = 0;
         }

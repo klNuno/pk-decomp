@@ -27,7 +27,7 @@ typedef struct {
 } unk_002002F0_3;
 
 unk_002002F0_3 *HIE_fn_hGetSuperObjectObject(s32);
-s32 func_00127318(f32);
+s32 fptosi(f32);
 s32 func_0012C650(unk_002002F0_0 *, unk_002002F0_0 *, s32);
 s32 func_0019E900(s32);
 s32 func_0019E920(s32);
@@ -60,17 +60,17 @@ s32 func_002002F0(unk_002002F0_2 *arg0, unk_002002F0_0 *arg1, unk_002002F0_0 *ar
     temp5 = (s8)unk_F4;
     unk_B0 = *arg1;
     unk_C0 = *arg2;
-    unk_DC = func_00127318(1000.0f * unk_B0.unk_00);
+    unk_DC = fptosi(1000.0f * unk_B0.unk_00);
     unk_B0.unk_00 = (f32)unk_DC / 1000.0f;
-    unk_E0 = func_00127318(1000.0f * unk_B0.unk_04);
+    unk_E0 = fptosi(1000.0f * unk_B0.unk_04);
     unk_B0.unk_04 = (f32)unk_E0 / 1000.0f;
-    unk_E4 = func_00127318(1000.0f * unk_B0.unk_08);
+    unk_E4 = fptosi(1000.0f * unk_B0.unk_08);
     unk_B0.unk_08 = (f32)unk_E4 / 1000.0f;
-    unk_E8 = func_00127318(1000.0f * unk_C0.unk_00);
+    unk_E8 = fptosi(1000.0f * unk_C0.unk_00);
     unk_C0.unk_00 = (f32)unk_E8 / 1000.0f;
-    unk_EC = func_00127318(1000.0f * unk_C0.unk_04);
+    unk_EC = fptosi(1000.0f * unk_C0.unk_04);
     unk_C0.unk_04 = (f32)unk_EC / 1000.0f;
-    unk_F0 = func_00127318(1000.0f * unk_C0.unk_08);
+    unk_F0 = fptosi(1000.0f * unk_C0.unk_08);
     unk_C0.unk_08 = (f32)unk_F0 / 1000.0f;
 
     temp4 = arg0->unk_1C;

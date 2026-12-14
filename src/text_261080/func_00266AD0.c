@@ -15,7 +15,7 @@ typedef struct {
     u8 pad_01[0x2F];
 } unk_func_00266AD0_2;
 
-s32 func_00127318(f32);
+s32 fptosi(f32);
 extern s8 D_00360218;
 extern unk_func_00266AD0_0 D_00630D20[];
 extern unk_func_00266AD0_0 D_00630D24[];
@@ -56,7 +56,7 @@ void func_00266AD0(s32 arg0, u32 arg1, void *arg2, void *arg3, f32 arg4, u32 arg
     D_00630D2C[arg1].unk_00 = b[1];
     D_00630D30[arg1].unk_00 = a[2];
     D_00630D34[arg1].unk_00 = arg5;
-    D_00630D38[arg1].unk_00 = func_00127318(arg4);
+    D_00630D38[arg1].unk_00 = fptosi(arg4);
     if (arg0 == 0) {
         D_00630D3C[arg1].unk_00 = 0xFF;
     } else {

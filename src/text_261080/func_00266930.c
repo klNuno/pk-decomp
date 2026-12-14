@@ -17,21 +17,21 @@ typedef struct unk_func_00266930_0 {
 } unk_func_00266930_0;
 
 extern unk_func_00266930_0 D_00630D20[];
-s32 func_00127318(f32);
+s32 fptosi(f32);
 
 void func_00266930(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 arg5) {
     s32 i;
     f32 x;
 
     x = arg0[0];
-    i = func_00127318(arg5);
+    i = fptosi(arg5);
     D_00630D20[i].unk_00 = x;
     D_00630D20[i].unk_04 = arg0[1];
     D_00630D20[i].unk_08 = arg1[0];
     D_00630D20[i].unk_0C = arg1[1];
     D_00630D20[i].unk_10 = arg0[2] - 1.5707964f;
     D_00630D20[i].unk_14 = arg2;
-    D_00630D20[i].unk_18 = func_00127318(arg1[2]);
+    D_00630D20[i].unk_18 = fptosi(arg1[2]);
     D_00630D20[i].unk_1C = 0xFF;
     if (D_00630D20[i].unk_0C < 0.0f) {
         D_00630D20[i].unk_18 = 0;

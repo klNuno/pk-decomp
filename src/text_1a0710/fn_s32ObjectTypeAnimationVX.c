@@ -8,12 +8,12 @@ typedef struct unk_fn_s32ObjectTypeAnimationVX_0 {
 } unk_fn_s32ObjectTypeAnimationVX_0;
 
 void fn_bObjectTypeAnimationVelocity();
-s32 func_00127318(f32);
+s32 fptosi(f32);
 
 s32 fn_s32ObjectTypeAnimationVX(s32 arg0) {
     unk_fn_s32ObjectTypeAnimationVX_0 temp;
 
     temp.unk_00 = 0.0f;
     fn_bObjectTypeAnimationVelocity(arg0, -1, &temp);
-    return func_00127318(65536.0f * temp.unk_00);
+    return fptosi(65536.0f * temp.unk_00);
 }

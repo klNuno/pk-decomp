@@ -21,7 +21,7 @@ typedef struct {
     u8 pad_C4[0xC];
 } unk_func_0026C2E0_0;
 
-s32 func_00127318(f32);
+s32 fptosi(f32);
 extern u32 D_003602C0;
 extern unk_func_0026C2E0_0 D_0075BA40[];
 
@@ -33,7 +33,7 @@ s32 func_0026C2E0(void *arg0, unk_func_0026C2E0_0 *arg1, f32 arg2) {
     i = 0;
     found = 0;
     while (i < D_003602C0 && found == 0) {
-        if (arg1->unk_04 == D_0075BA40[i].unk_04 && func_00127318(arg2) == func_00127318(D_0075BA40[i].unk_C0)) {
+        if (arg1->unk_04 == D_0075BA40[i].unk_04 && fptosi(arg2) == fptosi(D_0075BA40[i].unk_C0)) {
             found = 1;
         } else {
             i++;

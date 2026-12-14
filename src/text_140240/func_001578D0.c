@@ -19,7 +19,7 @@ typedef struct {
 } unk_func_001578D0_2;
 
 void *HMU_fn_p_vMalloc(u32, s32);
-s16 func_00127318(f32);
+s16 fptosi(f32);
 
 unk_func_001578D0_2 *func_001578D0(unk_func_001578D0_2 *arg0, unk_func_001578D0_2 *arg1, s16 arg2, f32 arg3)
 {
@@ -57,10 +57,10 @@ unk_func_001578D0_2 *func_001578D0(unk_func_001578D0_2 *arg0, unk_func_001578D0_
     q_08 = arg1->unk_04[arg2].unk_08;
     temp = 1.0f - arg3;
     for (i = 0; i < count; i++) {
-        out_04[i].unk_00 = func_00127318(temp * p_04[i].unk_00 + arg3 * q_04[i].unk_00);
-        out_04[i].unk_02 = func_00127318(temp * p_04[i].unk_02 + arg3 * q_04[i].unk_02);
-        out_04[i].unk_04 = func_00127318(temp * p_04[i].unk_04 + arg3 * q_04[i].unk_04);
-        out_04[i].unk_06 = func_00127318(temp * p_04[i].unk_06 + arg3 * q_04[i].unk_06);
+        out_04[i].unk_00 = fptosi(temp * p_04[i].unk_00 + arg3 * q_04[i].unk_00);
+        out_04[i].unk_02 = fptosi(temp * p_04[i].unk_02 + arg3 * q_04[i].unk_02);
+        out_04[i].unk_04 = fptosi(temp * p_04[i].unk_04 + arg3 * q_04[i].unk_04);
+        out_04[i].unk_06 = fptosi(temp * p_04[i].unk_06 + arg3 * q_04[i].unk_06);
         out_08[i] = temp * p_08[i] + arg3 * q_08[i];
     }
     return out;

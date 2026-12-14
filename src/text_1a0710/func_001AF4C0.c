@@ -34,7 +34,7 @@ typedef struct {
 
 unk_001AF4C0_3 *HIE_fn_hGetSuperObjectObject(s32);
 void func_0011CBB0(char *, const char *, ...);
-f64 func_001274A8(f32);
+f64 fptodp(f32);
 unk_001AF4C0_4 *func_00138760(s32);
 f32 func_00151360(f32);
 void func_00155EC0(s32, unk_001AF4C0_0 *);
@@ -81,40 +81,40 @@ void func_001AF4C0(void) {
         temp_s2 = 0x140;
         temp_s0 = 0;
         temp_s3 = &temp_s1->unk_00;
-        func_0011CBB0(sp180, D_0034B4B0, func_001274A8(temp_s3->unk_00),
-                      func_001274A8(temp_s3->unk_04), func_001274A8(temp_s3->unk_08));
+        func_0011CBB0(sp180, D_0034B4B0, fptodp(temp_s3->unk_00),
+                      fptodp(temp_s3->unk_04), fptodp(temp_s3->unk_08));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
         temp_s3 = &temp_s1->unk_0C;
-        func_0011CBB0(sp180, D_0034B4D0, func_001274A8(temp_s3->unk_00),
-                      func_001274A8(temp_s3->unk_04), func_001274A8(temp_s3->unk_08));
+        func_0011CBB0(sp180, D_0034B4D0, fptodp(temp_s3->unk_00),
+                      fptodp(temp_s3->unk_04), fptodp(temp_s3->unk_08));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
-        func_0011CBB0(sp180, D_0034B4F0, func_001274A8(temp_s1->unk_18),
-                      func_001274A8(temp_s1->unk_1C), func_001274A8(temp_s1->unk_20),
-                      func_001274A8(temp_s1->unk_24));
+        func_0011CBB0(sp180, D_0034B4F0, fptodp(temp_s1->unk_18),
+                      fptodp(temp_s1->unk_1C), fptodp(temp_s1->unk_20),
+                      fptodp(temp_s1->unk_24));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
-        func_0011CBB0(sp180, D_0034B520, func_001274A8(temp_s1->unk_28),
-                      func_001274A8(temp_s1->unk_2C));
+        func_0011CBB0(sp180, D_0034B520, fptodp(temp_s1->unk_28),
+                      fptodp(temp_s1->unk_2C));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
-        func_0011CBB0(sp180, D_0034B540, func_001274A8(temp_s1->unk_30),
-                      func_001274A8(temp_s1->unk_34));
+        func_0011CBB0(sp180, D_0034B540, fptodp(temp_s1->unk_30),
+                      fptodp(temp_s1->unk_34));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
-        func_0011CBB0(sp180, D_0034B560, func_001274A8(temp_s1->unk_60),
-                      func_001274A8(temp_s1->unk_64));
+        func_0011CBB0(sp180, D_0034B560, fptodp(temp_s1->unk_60),
+                      fptodp(temp_s1->unk_64));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
         if (temp_s1->unk_68 != 0) {
             func_001B5370(temp_s5, &sp200, &sp210, &sp220);
-            func_0011CBB0(sp180, D_0034B580, func_001274A8(sp200.unk_00),
-                          func_001274A8(sp200.unk_04), func_001274A8(sp200.unk_08));
+            func_0011CBB0(sp180, D_0034B580, fptodp(sp200.unk_00),
+                          fptodp(sp200.unk_04), fptodp(sp200.unk_08));
             func_00164F50(sp180, temp_s2, temp_s0);
             temp_s0 += 0x10;
         }
-        func_0011CBB0(sp180, D_0034B5A0, func_001274A8((f32)D_005AB848[0] / 1000.0f));
+        func_0011CBB0(sp180, D_0034B5A0, fptodp((f32)D_005AB848[0] / 1000.0f));
         func_00164F50(sp180, temp_s2, temp_s0);
         temp_s0 += 0x10;
         if (temp_s4 != NULL) {
@@ -123,7 +123,7 @@ void func_001AF4C0(void) {
             ((s32 *)&sp1F0)[2] = ((s32 *)&temp_s4->unk_F8)[2];
             temp_f = func_001E60E0(func_00151360(sp1F0.unk_08) +
                                   (func_00151360(sp1F0.unk_00) + func_00151360(sp1F0.unk_04)));
-            func_0011CBB0(sp180, D_0034B5C0, func_001274A8(temp_f));
+            func_0011CBB0(sp180, D_0034B5C0, fptodp(temp_f));
             func_00164F50(sp180, temp_s2, temp_s0);
             temp_s0 += 0x10;
         }
@@ -139,9 +139,9 @@ void func_001AF4C0(void) {
                 sp250.unk_04 -= sp240.unk_04;
                 sp250.unk_08 -= sp240.unk_08;
                 func_0011CBB0(sp180, D_0034B5E0,
-                    func_001274A8(func_001E60E0(func_00151360(sp230.unk_08) +
+                    fptodp(func_001E60E0(func_00151360(sp230.unk_08) +
                                   (func_00151360(sp230.unk_00) + func_00151360(sp230.unk_04)))),
-                    func_001274A8(func_001E60E0(func_00151360(sp250.unk_08) +
+                    fptodp(func_001E60E0(func_00151360(sp250.unk_08) +
                                   (func_00151360(sp250.unk_00) + func_00151360(sp250.unk_04)))));
             }
             func_00164F50(sp180, temp_s2, temp_s0);

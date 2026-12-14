@@ -24,7 +24,7 @@ typedef struct unk_func_00268CC0_0 {
     f32 unk_C4;
 } unk_func_00268CC0_0;
 
-s32 func_00127318(f32);
+s32 fptosi(f32);
 f32 func_00115110(f32);
 f32 func_00114D70(f32);
 extern f32 D_00360240;
@@ -34,7 +34,7 @@ void func_00268CC0(unk_func_00268CC0_0 *arg0) {
     if (arg0->unk_B0 < 0.0f) {
         arg0->unk_B4 = 2.0f;
     }
-    switch (func_00127318(arg0->unk_B4)) {
+    switch (fptosi(arg0->unk_B4)) {
     case 1:
         break;
     case 0:

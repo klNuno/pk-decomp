@@ -5,7 +5,7 @@ typedef struct unk_func_001891A0_0 {
     s32 unk_1CC;
 } unk_func_001891A0_0;
 
-s32 func_00127318(f32);
+s32 fptosi(f32);
 extern f32 D_00333380[];
 extern f32 D_00333384[];
 extern f32 D_00333388[];
@@ -36,7 +36,7 @@ void func_001891A0(f32 *arg0, f32 arg1, f32 arg2) {
             D_00333388[0] = t;
         }
     }
-    D_0035FD8C = (u8)func_00127318(255.0f * D_00333380[0]) + ((u8)func_00127318(255.0f * D_00333384[0]) << 8) + ((u8)func_00127318(255.0f * D_00333388[0]) << 16);
+    D_0035FD8C = (u8)fptosi(255.0f * D_00333380[0]) + ((u8)fptosi(255.0f * D_00333384[0]) << 8) + ((u8)fptosi(255.0f * D_00333388[0]) << 16);
     if (arg1 != arg2) {
         D_0035FD78 = 1.0f / (arg1 - arg2);
     } else {

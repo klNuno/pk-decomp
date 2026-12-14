@@ -53,7 +53,7 @@ extern unk_func_00252570_0 D_006053D0;
 extern f32 D_006053D4[];
 extern f32 D_006053D8[];
 
-s32 func_00127318(f32);
+s32 fptosi(f32);
 f32 func_00151360(f32);
 f32 func_001E60E0(f32);
 s32 func_0024DE90(s32, s32);
@@ -143,7 +143,7 @@ void func_00252570(unk_func_00252570_1 *arg0)
     func_00257510(&sp110, arg0->unk_104);
     if (!arg0->unk_2AC && temp0) {
         sp148 = func_00257A60(&sp100, &sp110);
-        arg0->unk_224 = func_00127318(sp148 / 1.5707964f);
+        arg0->unk_224 = fptosi(sp148 / 1.5707964f);
         sp148 = 1.5707964f * (f32)arg0->unk_224;
         UNK_00252570_0(&arg0->unk_178, &sp110);
         UNK_00252570_0(&arg0->unk_184, &sp110);

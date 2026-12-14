@@ -53,7 +53,7 @@ unk_00237780_0 *HIE_fn_hGetSuperObjectObject(unk_00237780_1 *);
 s32 *fn_p_stEvalTree(unk_00237780_1 *, s32 *, unk_00237780_2 *);
 s32 fn_ucGetProcedureUltraOperator(s32);
 void fn_vGetUltraOperatorPerso(s32, unk_00237780_1 *, unk_00237780_1 **);
-s32 func_00127318(f32);
+s32 fptosi(f32);
 void func_0012D940(unk_00237780_1 *);
 void func_0012DE60(s32);
 void func_0012E130(unk_00237780_1 *);
@@ -182,16 +182,16 @@ s32 *func_00237780(unk_00237780_1 *arg0, s32 *arg1) {
         temp24 = temp0.unk_04;
 
         temp15 = temp21 / 1000.0f;
-        temp21 = func_00127318((f32)D_005AB790.unk_360[temp18].unk_10 +
+        temp21 = fptosi((f32)D_005AB790.unk_360[temp18].unk_10 +
                              (f32)D_005AB790.unk_360[temp18].unk_08 * temp15);
         temp15 = temp23 / 1000.0f;
-        temp23 = func_00127318((f32)D_005AB790.unk_360[temp18].unk_10 +
+        temp23 = fptosi((f32)D_005AB790.unk_360[temp18].unk_10 +
                              (f32)D_005AB790.unk_360[temp18].unk_08 * temp15);
         temp15 = temp22 / 1000.0f;
-        temp22 = func_00127318((f32)D_005AB790.unk_360[temp18].unk_18 +
+        temp22 = fptosi((f32)D_005AB790.unk_360[temp18].unk_18 +
                              (f32)D_005AB790.unk_360[temp18].unk_0C * temp15);
         temp15 = temp24 / 1000.0f;
-        temp24 = func_00127318((f32)D_005AB790.unk_360[temp18].unk_18 +
+        temp24 = fptosi((f32)D_005AB790.unk_360[temp18].unk_18 +
                              (f32)D_005AB790.unk_360[temp18].unk_0C * temp15);
         temp16 = func_0012E150(temp2.unk_1C, temp21, temp22, temp23, temp24);
         return arg1;

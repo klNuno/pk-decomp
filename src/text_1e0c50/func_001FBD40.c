@@ -17,7 +17,7 @@ s32 fn_ucGetProcedureUltraOperator();
 void fn_vGetUltraOperatorPerso();
 unk_func_001FBD40_1 *HIE_fn_hGetSuperObjectObject();
 s32 *fn_p_stEvalTree();
-s16 func_00127318(f32);
+s16 fptosi(f32);
 extern f32 D_005AD8A0[];
 extern s16 D_005AD8E0[];
 extern f32 D_005AD8EC[];
@@ -45,12 +45,12 @@ s32 *func_001FBD40(s32 arg0, s32 *arg1) {
     val = sp50.f;
     if (a == 0x27) {
         obj = HIE_fn_hGetSuperObjectObject(sp68)->unk_10;
-        if (func_00127318(val) & 2) {
+        if (fptosi(val) & 2) {
             obj->unk_74 &= 0xFE;
-            D_005AD91C[0] &= ~func_00127318(val);
+            D_005AD91C[0] &= ~fptosi(val);
             return arg1;
         }
-        D_005AD91C[0] |= func_00127318(val);
+        D_005AD91C[0] |= fptosi(val);
         return arg1;
     }
     if (a < 0x11) {
@@ -58,7 +58,7 @@ s32 *func_001FBD40(s32 arg0, s32 *arg1) {
         return arg1;
     }
     if (a < 0x17) {
-        D_005AD8E0[a - 0x11] = func_00127318(val);
+        D_005AD8E0[a - 0x11] = fptosi(val);
         return arg1;
     }
     if (a < 0x1E) {
@@ -69,7 +69,7 @@ s32 *func_001FBD40(s32 arg0, s32 *arg1) {
         return arg1;
     }
     if (a == 0x28) {
-        D_005AD91C[0] &= ~func_00127318(val);
+        D_005AD91C[0] &= ~fptosi(val);
         return arg1;
     }
     if (a < 0x2C) {

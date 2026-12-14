@@ -33,7 +33,7 @@ extern f32 D_00330F90[];
 f32 func_00114E58(f32);
 f32 func_001157B8(f32, f32);
 f32 func_001E60E0(f32);
-s32 func_00127318(f32);
+s32 fptosi(f32);
 extern unk_func_00158F50_0 *D_0035F968;
 extern f32 *D_0035F96C;
 extern unk_func_00158F50_3 D_00367ABC[];
@@ -109,9 +109,9 @@ u8 func_00158F50(unk_func_00158F50_0 *arg0) {
         }
         value = 100.0f * func_001E60E0(x * x + y * y);
         angle = func_001157B8(func_00114E58(y), func_00114E58(x));
-        value /= D_00330F90[func_00127318(57.29578f * (0.7853982f - func_00114E58(angle - 0.7853982f)))];
+        value /= D_00330F90[fptosi(57.29578f * (0.7853982f - func_00114E58(angle - 0.7853982f)))];
         value = MIN(100.0f, MAX(0.0f, value));
-        rounded = func_00127318(value);
+        rounded = fptosi(value);
         ret = (rounded >= lo && rounded <= hi) ? 1 : 0;
         if (ret == 1) {
             D_0035F96C[7] = value;

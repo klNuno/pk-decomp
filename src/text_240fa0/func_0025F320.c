@@ -16,7 +16,7 @@ typedef struct {
     f32 unk_74;
 } unk_func_0025F320_1;
 
-extern s32 func_00127318(f32);
+extern s32 fptosi(f32);
 extern f32 func_00114D70(f32);
 extern f32 func_00115110(f32);
 extern s32 rand(void);
@@ -50,7 +50,7 @@ void func_0025F320(unk_func_0025F320_0 *arg0, unk_func_0025F320_0 *arg1, s32 arg
         D_00633300[0] = 1.53f;
     }
     r = arg1->unk_00;
-    n = func_00127318(arg3);
+    n = fptosi(arg3);
     for (i = 0; i < n; i++) {
         unk_func_0025F320_0 sp80;
         unk_func_0025F320_0 sp90;

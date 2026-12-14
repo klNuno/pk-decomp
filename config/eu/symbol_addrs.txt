@@ -220,3 +220,6 @@ func_002EC970 = 0x2EC970; // type:func  separate function after the tail jump of
 func_002ED3C0 = 0x2ED3C0; // type:func  separate function after the tail jump of func_002ED390
 __floatdisf = 0x1241E8; // type:func  s64-to-float runtime, MWCC emits this call for an (f32) cast of an s64 and the game calls 0x1241E8 at those sites
 __udivdi3 = 0x124990; // type:func  MWCC emits __udivdi3 for u64 division at 0x19D1F8. The callee divides unsigned 64-bit operands and returns the quotient in v0.
+fptodp = 0x1274A8; // type:func  float-to-double runtime, MWCC emits this call to widen an f32 to f64 and the game calls 0x1274A8 at those sites
+_dpflt = 0x100150; // type:func  double-precision compare runtime, MWCC emits this call for an f64 compare and the game calls 0x100150 at those sites
+fptosi = 0x127318; // type:func  float-to-int runtime, the 3.0 kit emits this call for an (s32) cast of an f32 and the game calls 0x127318 at those sites
