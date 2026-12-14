@@ -14,7 +14,7 @@ typedef struct {
 } unk_func_002A1FE0_0;
 
 unk_func_002A1FE0_0 *func_0029DA50(s32);
-f32 int2dB__Fi(s32);
+f32 dptofp(s32);
 void func_002A1FC0();
 
 void func_002A1FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -22,9 +22,9 @@ void func_002A1FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     unk_func_002A1FE0_0 *temp = func_0029DA50(0x10);
 
     p = &temp->unk_08;
-    p->unk_00 = int2dB__Fi(arg0);
-    p->unk_04 = int2dB__Fi(arg1);
-    p->unk_08 = int2dB__Fi(arg2);
-    p->unk_0C = int2dB__Fi(arg3);
+    p->unk_00 = dptofp(arg0);
+    p->unk_04 = dptofp(arg1);
+    p->unk_08 = dptofp(arg2);
+    p->unk_0C = dptofp(arg3);
     temp->unk_00 = func_002A1FC0;
 }

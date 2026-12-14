@@ -14,7 +14,7 @@ typedef struct unk_func_00291B70_1 {
 
 void func_0028D0A0();
 void func_00297760();
-f32 int2dB__Fi();
+f32 dptofp();
 void func_002C96D0();
 extern unk_func_00291B70_1 D_007B8420;
 extern unk_func_00291B70_1 D_007B8430;
@@ -77,10 +77,10 @@ extern unk_func_00291B70_1 *D_007B8EE0[];
 void func_00291B70(s64 *arg0, s64 *arg1) {
     f32 x0, y0, x1, y1;
 
-    y1 = int2dB__Fi(arg1[1]);
-    x1 = int2dB__Fi(arg1[0]);
-    y0 = int2dB__Fi(arg0[1]);
-    x0 = int2dB__Fi(arg0[0]);
+    y1 = dptofp(arg1[1]);
+    x1 = dptofp(arg1[0]);
+    y0 = dptofp(arg0[1]);
+    x0 = dptofp(arg0[0]);
     func_00297760(9);
     VTX(x0, y0, 0)
     VTX(x1, y0, 0)

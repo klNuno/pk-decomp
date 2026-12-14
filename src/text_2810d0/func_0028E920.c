@@ -35,7 +35,7 @@ void func_001019B8();
 void func_00101B58(void *, void *, f32);
 s32 func_00114228(f64);
 void func_002C9350();
-f32 int2dB__Fi(s32);
+f32 dptofp(s32);
 void *memcpy(void *, const void *, s32);
 extern f32 D_007B07C0[];
 extern unk_func_0028E920_1 D_007B2370;
@@ -92,7 +92,7 @@ void func_0028E920(u32 arg0, s32 arg1, unk_func_0028E920_3 *arg2) {
             break;
         case 0x1206:
             p->unk_54 = D_007B07C0[0];
-            p->unk_58 = int2dB__Fi(func_00114228((f64)(0.017453292f * D_007B07C0[0])));
+            p->unk_58 = dptofp(func_00114228((f64)(0.017453292f * D_007B07C0[0])));
             break;
         case 0x1207:
             p->unk_5C = D_007B07C0[0];

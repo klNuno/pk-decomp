@@ -14,7 +14,7 @@ typedef struct {
     f32 unk_0C;
 } unk_func_002A8D10_1;
 
-f32 int2dB__Fi(s64);
+f32 dptofp(s64);
 void func_0029D8F0();
 extern u8 D_007B8488[];
 extern unk_func_002A8D10_1 D_007B8490;
@@ -24,10 +24,10 @@ void func_002A8D10(unk_func_002A8D10_0 *arg0) {
     f32 temp_f21;
     f32 temp_f22;
 
-    temp_f22 = int2dB__Fi(arg0->unk_18);
-    temp_f21 = int2dB__Fi(arg0->unk_10);
-    temp_f20 = int2dB__Fi(arg0->unk_08);
-    D_007B8490.unk_00 = int2dB__Fi(arg0->unk_00);
+    temp_f22 = dptofp(arg0->unk_18);
+    temp_f21 = dptofp(arg0->unk_10);
+    temp_f20 = dptofp(arg0->unk_08);
+    D_007B8490.unk_00 = dptofp(arg0->unk_00);
     D_007B8490.unk_04 = temp_f20;
     D_007B8490.unk_08 = temp_f21;
     D_007B8490.unk_0C = temp_f22;

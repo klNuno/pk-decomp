@@ -12,7 +12,7 @@ typedef struct unk_func_002945E0_1 {
     __int128 unk_00;
 } unk_func_002945E0_1;
 
-f32 int2dB__Fi();
+f32 dptofp();
 void func_0028D0A0();
 void func_002C96D0();
 extern unk_func_002945E0_1 D_007B8420;
@@ -42,8 +42,8 @@ void func_002945E0(s32 arg0, s32 arg1) {
         }
         func_002C96D0(0);
     }
-    D_007B8ECC[0]->unk_00 = int2dB__Fi(arg0);
-    D_007B8ECC[0]->unk_04 = int2dB__Fi(arg1);
+    D_007B8ECC[0]->unk_00 = dptofp(arg0);
+    D_007B8ECC[0]->unk_04 = dptofp(arg1);
     D_007B8ECC[0]->unk_08 = 0.0f;
     w = 0x3F800000;
     s0 = &D_007B8450;

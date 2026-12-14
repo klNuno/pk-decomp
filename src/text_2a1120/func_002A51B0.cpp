@@ -6,7 +6,7 @@ typedef struct unk_func_002A51B0_0 {
     f32 unk_08;
 } unk_func_002A51B0_0;
 
-f32 int2dB(int);
+extern "C" f32 dptofp(s32);
 
 extern "C" {
 unk_func_002A51B0_0 *func_0029DA50(...);
@@ -14,7 +14,7 @@ void func_002A5160(...);
 
 void func_002A51B0(s32 arg0) {
     unk_func_002A51B0_0 *temp = func_0029DA50(4);
-    temp->unk_08 = int2dB(arg0);
+    temp->unk_08 = dptofp(arg0);
     temp->unk_00 = (void *)func_002A5160;
 }
 }

@@ -7,7 +7,7 @@ typedef struct unk_func_0029FC10_0 {
     f32 unk_0C;
 } unk_func_0029FC10_0;
 
-f32 int2dB__Fi(s64);
+f32 dptofp(s64);
 void func_0029D9A0(s32, s32, void *);
 extern u8 D_007B2370[];
 extern u8 D_007B8488[];
@@ -19,10 +19,10 @@ void func_0029FC10(s32 arg0, s64 *arg1) {
     f32 z;
     f32 w;
 
-    w = int2dB__Fi(arg1[3]);
-    z = int2dB__Fi(arg1[2]);
-    y = int2dB__Fi(arg1[1]);
-    x = int2dB__Fi(arg1[0]);
+    w = dptofp(arg1[3]);
+    z = dptofp(arg1[2]);
+    y = dptofp(arg1[1]);
+    x = dptofp(arg1[0]);
     D_007B84D0[arg0].unk_00 = x;
     D_007B84D0[arg0].unk_04 = y;
     D_007B84D0[arg0].unk_08 = z;

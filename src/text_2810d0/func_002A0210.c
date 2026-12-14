@@ -5,7 +5,7 @@ typedef struct {
     f32 unk_6160[1][4];
 } unk_func_002A0210_0;
 
-f32 int2dB__Fi();
+f32 dptofp();
 void func_0029D9A0(s32, s32, f32 *);
 extern unk_func_002A0210_0 D_007B2370;
 extern u8 D_007B8488[];
@@ -15,9 +15,9 @@ void func_002A0210(s32 arg0, s64 *arg1) {
     f32 b;
     f32 a;
 
-    a = int2dB__Fi(arg1[2]);
-    b = int2dB__Fi(arg1[1]);
-    D_007B84D0[arg0][0] = int2dB__Fi(arg1[0]);
+    a = dptofp(arg1[2]);
+    b = dptofp(arg1[1]);
+    D_007B84D0[arg0][0] = dptofp(arg1[0]);
     D_007B84D0[arg0][1] = b;
     D_007B84D0[arg0][2] = a;
     if (D_007B8488[0] == 0) {

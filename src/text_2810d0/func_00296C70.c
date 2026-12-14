@@ -13,16 +13,16 @@ typedef struct unk_func_00296C70_1 {
     f32 unk_0C;
 } unk_func_00296C70_1;
 
-f32 int2dB__Fi();
+f32 dptofp();
 extern unk_func_00296C70_1 D_007B8420;
 
 void func_00296C70(unk_func_00296C70_0 *arg0) {
     f32 temp2;
     f32 temp;
 
-    temp = int2dB__Fi(arg0->unk_10);
-    temp2 = int2dB__Fi(arg0->unk_08);
-    D_007B8420.unk_00 = int2dB__Fi(arg0->unk_00);
+    temp = dptofp(arg0->unk_10);
+    temp2 = dptofp(arg0->unk_08);
+    D_007B8420.unk_00 = dptofp(arg0->unk_00);
     D_007B8420.unk_04 = temp2;
     D_007B8420.unk_08 = temp;
     D_007B8420.unk_0C = 1.0f;

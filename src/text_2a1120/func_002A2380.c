@@ -14,7 +14,7 @@ typedef struct unk_func_002A2380_1 {
     f32 unk_14;
 } unk_func_002A2380_1;
 
-f32 int2dB__Fi(f64);
+f32 dptofp(f64);
 unk_func_002A2380_1 *func_0029DA50(s32);
 void func_002A2360();
 
@@ -24,10 +24,10 @@ void func_002A2380(unk_func_002A2380_0 *arg0, unk_func_002A2380_0 *arg1) {
     f32 temp_f21;
     f32 temp_f22;
     f32 temp_f23;
-    temp_f23 = int2dB__Fi(arg1->unk_08);
-    temp_f22 = int2dB__Fi(arg1->unk_00);
-    temp_f21 = int2dB__Fi(arg0->unk_08);
-    temp_f20 = int2dB__Fi(arg0->unk_00);
+    temp_f23 = dptofp(arg1->unk_08);
+    temp_f22 = dptofp(arg1->unk_00);
+    temp_f21 = dptofp(arg0->unk_08);
+    temp_f20 = dptofp(arg0->unk_00);
     temp_v0 = func_0029DA50(0x10);
     temp_v0->unk_08 = temp_f20;
     temp_v0->unk_0C = temp_f21;

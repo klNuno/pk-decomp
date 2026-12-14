@@ -12,7 +12,7 @@ typedef struct unk_func_002932B0_1 {
     __int128 unk_00;
 } unk_func_002932B0_1;
 
-f32 int2dB__Fi();
+f32 dptofp();
 void func_0028D0A0();
 void func_002C96D0();
 extern unk_func_002932B0_1 D_007B8420;
@@ -37,8 +37,8 @@ void func_002932B0(s64 *arg0) {
     f32 x, y;
     unk_func_002932B0_1 *q;
 
-    y = int2dB__Fi(arg0[1]);
-    x = int2dB__Fi(arg0[0]);
+    y = dptofp(arg0[1]);
+    x = dptofp(arg0[0]);
     if (D_007B8EC8[0] >= D_007B8EC4[0]) {
         if (D_007B8EBC[0] == 7) {
             func_0028D0A0();

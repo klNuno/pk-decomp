@@ -14,15 +14,15 @@ typedef struct unk_func_002AD8F0_1 {
     f32 unk_0C;
 } unk_func_002AD8F0_1;
 
-f32 int2dB__Fi();
+f32 dptofp();
 void func_002AD610(unk_func_002AD8F0_1 *);
 
 void func_002AD8F0(unk_func_002AD8F0_0 *arg0) {
     unk_func_002AD8F0_1 temp;
 
-    temp.unk_00 = int2dB__Fi(arg0->unk_00);
-    temp.unk_04 = int2dB__Fi(arg0->unk_08);
-    temp.unk_08 = int2dB__Fi(arg0->unk_10);
-    temp.unk_0C = int2dB__Fi(arg0->unk_18);
+    temp.unk_00 = dptofp(arg0->unk_00);
+    temp.unk_04 = dptofp(arg0->unk_08);
+    temp.unk_08 = dptofp(arg0->unk_10);
+    temp.unk_0C = dptofp(arg0->unk_18);
     func_002AD610(&temp);
 }

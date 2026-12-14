@@ -22,13 +22,13 @@ typedef struct unk_func_00318DC0_2 {
     unk_func_00318DC0_0 *unk_04;
 } unk_func_00318DC0_2;
 
-s32 func_00100130(f64, f64);
+s32 _dpfgt(f64, f64);
 f64 func_001258B0(f64, f64);
 f64 func_00125908(u64, f64);
-f64 func_00125C18(f64, f64);
+f64 dpdiv(f64, f64);
 f32 func_001E60E0(f32);
 f32 func_00310970(f32);
-f32 int2dB__Fi(f64);
+f32 dptofp(f64);
 
 void func_00318DC0(unk_func_00318DC0_1 *arg0, void *arg1, void *arg2, unk_func_00318DC0_2 *arg3,
                    unk_func_00318DC0_2 *arg4, unk_func_00318DC0_2 *arg5) {
@@ -72,10 +72,10 @@ void func_00318DC0(unk_func_00318DC0_1 *arg0, void *arg1, void *arg2, unk_func_0
 
         if (temp10 == 0 && temp11 == 4) {
             temp = -temp;
-            if ((f64)temp < 0.9 && func_00100130((f64)temp6, 0.0)) {
+            if ((f64)temp < 0.9 && _dpfgt((f64)temp6, 0.0)) {
                 u64 temp21 = 0x3FECCCCCCCCCCCCDUL;
                 temp6 = -temp6;
-                temp6 *= int2dB__Fi(func_001258B0(1.0, func_00125C18(func_00125908(temp21, (f64)temp), 3.0)));
+                temp6 *= dptofp(func_001258B0(1.0, dpdiv(func_00125908(temp21, (f64)temp), 3.0)));
             }
         }
 

@@ -7,7 +7,7 @@ public:
 };
 
 extern "C" {
-f32 int2dB__Fi(s64);
+f32 dptofp(s64);
 unk_fn_bSetVolumeModifier__FPCci_0 *fs_roGetInst__Q24usnd16CGlobalVarAccessFv(void);
 void func_002CD680(void *, f32);
 extern s64 D_00341700[];
@@ -26,7 +26,7 @@ bool fn_bSetVolumeModifier(const char *arg0, int arg1) {
         if (arg1 > 0x7F) {
             arg1 = 0x7F;
         }
-        func_002CD680(p, int2dB__Fi(D_00341700[arg1]));
+        func_002CD680(p, dptofp(D_00341700[arg1]));
         ret = true;
     }
     return ret;

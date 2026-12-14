@@ -12,7 +12,7 @@ typedef struct {
     unk_func_0029EE80_0 unk_08;
 } unk_func_0029EE80_1;
 
-f32 int2dB(int);
+extern "C" f32 dptofp(s32);
 
 extern "C" {
 unk_func_0029EE80_1 *func_0029DA50(s32);
@@ -24,9 +24,9 @@ void func_0029EE80(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_s1 = func_0029DA50(0xC);
     temp_s0 = &temp_s1->unk_08;
-    temp_s0->unk_00 = int2dB(arg0);
-    temp_s0->unk_04 = int2dB(arg1);
-    temp_s0->unk_08 = int2dB(arg2);
+    temp_s0->unk_00 = dptofp(arg0);
+    temp_s0->unk_04 = dptofp(arg1);
+    temp_s0->unk_08 = dptofp(arg2);
     temp_s1->unk_00 = (void *)func_0029EE70;
 }
 }

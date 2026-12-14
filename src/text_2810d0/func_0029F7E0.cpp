@@ -26,7 +26,7 @@ s32 func_0029DB20(s64 *, s32);
 void func_0029F7C0();
 void func_0029F8A0();
 void func_0029F7E0(s32 arg0, s32 arg1, s64 *arg2);
-f32 int2dB__Fi(...);
+f32 dptofp(...);
 }
 
 void func_0029F7E0(s32 arg0, s32 arg1, s64 *arg2) {
@@ -43,7 +43,7 @@ void func_0029F7E0(s32 arg0, s32 arg1, s64 *arg2) {
         r->unk_08 = func_0029DB20(arg2, 0x20);
         p->unk_00 = (void *)func_0029F8A0;
     } else {
-        temp = int2dB__Fi(*arg2);
+        temp = dptofp(*arg2);
         q = (unk_func_0029F7E0_2 *)func_0029DA50(0xC);
         q->unk_08 = arg0;
         q->unk_0C = arg1;

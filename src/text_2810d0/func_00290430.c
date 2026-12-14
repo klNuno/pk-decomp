@@ -14,7 +14,7 @@ typedef struct unk_func_00290430_1 {
 
 void func_0028D0A0();
 void func_00297760();
-f32 int2dB__Fi();
+f32 dptofp();
 void func_002C96D0();
 extern unk_func_00290430_1 D_007B8420;
 extern unk_func_00290430_1 D_007B8430;
@@ -76,10 +76,10 @@ extern unk_func_00290430_1 *D_007B8EE0[];
 
 void func_00290430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00297760(9);
-    VTX(int2dB__Fi(arg0), int2dB__Fi(arg1), 0)
-    VTX(int2dB__Fi(arg2), int2dB__Fi(arg1), 0)
-    VTX(int2dB__Fi(arg2), int2dB__Fi(arg3), 0)
-    VTX(int2dB__Fi(arg0), int2dB__Fi(arg3), 0)
+    VTX(dptofp(arg0), dptofp(arg1), 0)
+    VTX(dptofp(arg2), dptofp(arg1), 0)
+    VTX(dptofp(arg2), dptofp(arg3), 0)
+    VTX(dptofp(arg0), dptofp(arg3), 0)
     if (D_007B8EBC[0] == 7) {
         func_0028D0A0();
     }
